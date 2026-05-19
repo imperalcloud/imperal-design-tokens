@@ -1,0 +1,13 @@
+/* @imperal/design-tokens — single-entry bundle.
+   Import this from your app's globals.css to get tokens + semantic utilities + theme bridge in one go.
+
+   Usage:
+     @import "@imperal/design-tokens";
+   or
+     @import "@imperal/design-tokens/tokens.css";
+     @import "@imperal/design-tokens/semantic-utilities.css";
+     @import "@imperal/design-tokens/theme-bridge.css";
+*/
+@import "./tokens.css";
+@import "./semantic-utilities.css";
+@import "./theme-bridge.css";

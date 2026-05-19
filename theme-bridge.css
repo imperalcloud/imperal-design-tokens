@@ -1,0 +1,13 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Imperal — Theme Bridge (interim)
+ * ───────────────────────────────────────────────────────────────────────────
+ * Translates hardcoded Tailwind utility classes (text-white, bg-zinc-900,
+ * text-zinc-400 …) into semantic-token-driven colors per active theme.
+ *
+ * Why this file exists: most components were authored against a dark-only
+ * mock and hardcoded gray/zinc scales rather than the `.bg-app` / `.text-body`
+ * utilities. Until those callsites migrate, this layer keeps both themes
+ * legible. New components MUST use semantic utilities from
+ * src/styles/semantic-utilities.css — ESLint enforces.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+

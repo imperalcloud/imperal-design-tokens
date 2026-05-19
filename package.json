@@ -1,11 +1,15 @@
 {
   "name": "@imperal/design-tokens",
-  "version": "0.1.0",
-  "description": "Shared DUI design tokens (Tailwind v4 @theme inline ready). Mirror of imperal-panel/src/styles/tokens.css.",
+  "version": "0.2.0",
+  "description": "Shared DUI design tokens + semantic utilities + theme bridge. Mirror of imperal-panel/src/styles/*.",
   "exports": {
-    "./tokens.css": "./tokens.css"
+    ".": "./index.css",
+    "./tokens.css": "./tokens.css",
+    "./semantic-utilities.css": "./semantic-utilities.css",
+    "./theme-bridge.css": "./theme-bridge.css",
+    "./index.css": "./index.css"
   },
-  "files": ["tokens.css", "README.md"],
+  "files": ["index.css", "tokens.css", "semantic-utilities.css", "theme-bridge.css", "README.md"],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/",
     "access": "restricted"
