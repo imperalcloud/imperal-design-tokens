@@ -411,9 +411,11 @@
     --imp-color-text-subtle:     var(--imp-gray-600);
     --imp-color-text-on-primary: #ffffff;
 
-    --imp-color-border-subtle: var(--imp-gray-800);
+    /* Must match the explicit dark block exactly: border-subtle stays lighter
+     * than surface-2, otherwise card hairlines vanish in OS-dark mode. */
+    --imp-color-border-subtle: #32323a;
     --imp-color-border:        var(--imp-gray-700);
-    --imp-color-border-strong: var(--imp-gray-600);
+    --imp-color-border-strong: #56565f;
   }
 }
 
