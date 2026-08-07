@@ -1,42 +1,36 @@
 # @imperal/design-tokens
 
-Shared DUI design tokens between `panel.imperal.io`, `imperal.io`, and future surfaces.
+Canonical design-token source for Imperal declarative UI surfaces.
 
 ## Source of truth
 
-The canonical `tokens.css` lives in `imperal-panel/src/styles/tokens.css` on `whm-strapi-master:/opt/imperal-panel/`. This repo is a mirror, kept in sync via a GitHub Action in `imperal-panel` (planned, not yet wired — see plan Task 10).
+This repository is the source of truth. The Imperal Panel, `@imperal/ui-kit`, docs, and other surfaces must consume these files rather than maintain copies.
 
-## Usage (Tailwind v4)
+During local development consumers use a local `file:` dependency. Registry publication is intentionally deferred.
 
-In your `app/layout.tsx`:
+## Files
 
-```ts
-import '@imperal/design-tokens/tokens.css';
-```
+- `tokens.css` — primitive, semantic, theme, density, motion, and component tokens.
+- `semantic-utilities.css` — shared semantic utility classes consumed by DUI components.
+- `theme-bridge.css` — compatibility bridge for host-surface variables.
+- `index.css` — imports all three files.
 
-In your global CSS:
+## Usage
 
 ```css
-@import "tailwindcss";
-@theme inline {
-  /* Tailwind v4 reads CSS variables from tokens.css automatically */
-}
+@import "@imperal/design-tokens";
+```
+
+Or import individual layers:
+
+```css
+@import "@imperal/design-tokens/tokens.css";
+@import "@imperal/design-tokens/semantic-utilities.css";
+@import "@imperal/design-tokens/theme-bridge.css";
 ```
 
 ## Versioning
 
-- **Patch** bump: every sync from `imperal-panel` (additive or whitespace).
-- **Minor** bump: token semantics change (renamed variable).
-- **Major** bump: token removal.
-
-## Status (2026-05-19)
-
-- Mirror of `imperal-panel` tokens.css at version 0.1.0 (initial extract, 492 lines)
-- Not yet published to GitHub Packages (operator-deferred)
-- Sync GitHub Action in `imperal-panel` not yet wired (plan Task 10)
-
-Consumers should use a local `file:` path during development:
-
-```json
-"@imperal/design-tokens": "file:../imperal-design-tokens"
-```
+- Patch: additive fixes that preserve token semantics.
+- Minor: compatible additions or deliberate semantic changes.
+- Major: token removal or incompatible renaming.
