@@ -154,3 +154,66 @@
     gap: var(--imp-page-gap);
   }
 }
+
+/* Component-state utilities — canonical, theme-aware building blocks. */
+@layer utilities {
+  .text-primary { color: var(--imp-color-primary); }
+  .text-success { color: var(--imp-color-success); }
+  .text-warning { color: var(--imp-color-warning); }
+  .text-danger  { color: var(--imp-color-danger); }
+  .text-info    { color: var(--imp-color-info); }
+
+  .border-primary { border-color: var(--imp-color-primary); }
+  .border-success { border-color: var(--imp-color-success); }
+  .border-warning { border-color: var(--imp-color-warning); }
+  .border-danger  { border-color: var(--imp-color-danger); }
+  .border-info    { border-color: var(--imp-color-info); }
+
+  .field-gap { gap: var(--imp-space-1); }
+  .control-base {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--imp-color-border);
+    border-radius: var(--imp-radius-md);
+    background: var(--imp-color-surface-1);
+    color: var(--imp-color-text);
+    padding: .625rem .75rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    transition: border-color var(--imp-duration-fast), box-shadow var(--imp-duration-fast), background-color var(--imp-duration-fast);
+  }
+  .control-base::placeholder { color: var(--imp-color-text-subtle); }
+  .control-base:hover:not(:disabled) { border-color: var(--imp-color-border-strong); }
+  .control-base:focus-visible { outline: 2px solid var(--imp-color-focus-ring); outline-offset: 2px; }
+  .control-base:disabled { cursor: not-allowed; opacity: .55; }
+  .control-error { border-color: var(--imp-color-danger); }
+
+  .button-base {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    border-radius: var(--imp-radius-md);
+    padding-inline: 1rem;
+    font-weight: 600;
+    transition: filter var(--imp-duration-fast), background-color var(--imp-duration-fast), border-color var(--imp-duration-fast), color var(--imp-duration-fast);
+  }
+  .button-base:hover:not(:disabled) { filter: brightness(1.08); }
+  .button-base:focus-visible { outline: 2px solid var(--imp-color-focus-ring); outline-offset: 2px; }
+  .button-base:disabled { cursor: not-allowed; opacity: .55; }
+  .button-secondary { background: var(--imp-color-surface-3); border: 1px solid var(--imp-color-border); color: var(--imp-color-text); }
+  .button-ghost { background: transparent; border: 1px solid transparent; color: var(--imp-color-text-muted); }
+  .button-ghost:hover:not(:disabled) { background: var(--imp-color-surface-2); color: var(--imp-color-text); }
+  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border: 1px solid color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger); }
+
+  .icon-btn-sm { min-width: 2.75rem; min-height: 2.75rem; border-radius: var(--imp-radius-md); }
+  .focus-ring:focus-visible { outline: 2px solid var(--imp-color-focus-ring); outline-offset: 2px; }
+  .overflow-wrap-anywhere { overflow-wrap: anywhere; }
+}
+
+@media (pointer: fine) {
+  @layer utilities {
+    .button-base[data-size="sm"], .icon-btn-sm { min-height: 2rem; min-width: 2rem; }
+  }
+}
