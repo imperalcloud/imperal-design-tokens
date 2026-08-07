@@ -1,7 +1,7 @@
 {
   "name": "@imperal/design-tokens",
   "version": "0.2.0",
-  "description": "Shared DUI design tokens + semantic utilities + theme bridge. Mirror of imperal-panel/src/styles/*.",
+  "description": "Canonical Imperal DUI design tokens, semantic utilities, and theme bridge.",
   "exports": {
     ".": "./index.css",
     "./tokens.css": "./tokens.css",
@@ -9,7 +9,13 @@
     "./theme-bridge.css": "./theme-bridge.css",
     "./index.css": "./index.css"
   },
-  "files": ["index.css", "tokens.css", "semantic-utilities.css", "theme-bridge.css", "README.md"],
+  "files": [
+    "index.css",
+    "tokens.css",
+    "semantic-utilities.css",
+    "theme-bridge.css",
+    "README.md"
+  ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/",
     "access": "restricted"
