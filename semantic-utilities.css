@@ -14,6 +14,7 @@
   /* Surfaces (backgrounds) */
   .bg-app     { background-color: var(--imp-color-surface-0); }
   .bg-panel   { background-color: var(--imp-color-surface-1); }
+  .bg-surface { background-color: var(--imp-color-surface-1); }
   .bg-card    { background-color: var(--imp-color-surface-2); }
   .bg-raised  { background-color: var(--imp-color-surface-3); }
   .bg-code    { background-color: var(--imp-code-bg); }
@@ -26,8 +27,14 @@
 
   /* Borders */
   .border-hair    { border-color: var(--imp-color-border-subtle); }
+  .border-subtle  { border-color: var(--imp-color-border-subtle); }
   .border-default { border-color: var(--imp-color-border); }
   .border-strong  { border-color: var(--imp-color-border-strong); }
+  .hover\:border-hair:hover    { border-color: var(--imp-color-border-subtle); }
+  .hover\:border-subtle:hover  { border-color: var(--imp-color-border-subtle); }
+  .hover\:border-default:hover { border-color: var(--imp-color-border); }
+  .hover\:border-strong:hover  { border-color: var(--imp-color-border-strong); }
+  .hover\:border-primary:hover { border-color: var(--imp-color-primary); }
 
   /* Focus ring */
   .ring-focus { --tw-ring-color: var(--imp-color-focus-ring); }
