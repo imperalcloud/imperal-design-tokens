@@ -16,6 +16,10 @@
     "theme-bridge.css",
     "README.md"
   ],
+  "scripts": {
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "test": "npm run check:contrast"
+  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/",
     "access": "restricted"

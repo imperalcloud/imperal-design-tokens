@@ -112,8 +112,8 @@
   .field-gap { gap: var(--imp-field-gap); }
   .form-gap  { gap: var(--imp-form-gap); }
 
-  /* Focus outline */
-  .focus-ring {
+  /* Focus outline — applies ONLY on keyboard focus-visible, never at rest */
+  .focus-ring:focus-visible {
     outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring);
     outline-offset: var(--imp-focus-ring-offset);
   }
@@ -251,7 +251,6 @@
   .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border: 1px solid color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger); }
 
   .icon-btn-sm { min-width: 2.75rem; min-height: 2.75rem; border-radius: var(--imp-radius-md); }
-  .focus-ring:focus-visible { outline: 2px solid var(--imp-color-focus-ring); outline-offset: 2px; }
   .overflow-wrap-anywhere { overflow-wrap: anywhere; }
 
   /* ═══ Surfaces — the canonical container treatment ════════════════════════
@@ -271,15 +270,18 @@
     background-color: var(--imp-color-surface-card);
     border: var(--imp-card-border-w) solid var(--imp-card-border-color);
     border-radius: var(--imp-card-radius);
-    /* Contain children: nothing can paint outside the rounded hairline. */
-    min-width: 0;
-    max-width: 100%;
   }
 
   .surface,
-  .surface-raised { box-shadow: var(--imp-elevation-0); }
+  .surface-raised {
+    /* Contain children: nothing can paint outside the rounded hairline. */
+    min-width: 0;
+    max-width: 100%;
+    box-shadow: var(--imp-elevation-0);
+  }
 
-  /* Floating layers earn depth — they must detach from the page behind them. */
+  /* Floating layers earn depth — they must detach from the page behind them,
+   * and must NOT inherit max-width: 100% from a narrow relative trigger. */
   .surface-overlay {
     box-shadow: var(--imp-elevation-overlay);
   }
