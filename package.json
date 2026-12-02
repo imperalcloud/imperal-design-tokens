@@ -28,5 +28,5 @@
     "type": "git",
     "url": "git+https://github.com/imperalcloud/imperal-design-tokens.git"
   },
-  "license": "UNLICENSED"
+  "license": "Apache-2.0"
 }
