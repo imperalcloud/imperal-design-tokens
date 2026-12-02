@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * @imperal/design-tokens — Preset: webbee-code-desktop (starter)
+ * ───────────────────────────────────────────────────────────────────────────
+ * Exact visual parity with current webbee-code-desktop (0px diff at tint=0).
+ *
+ * Allowed levers only (enforced by scripts/check-contrast.mjs):
+ *   1. Accent       — inherited from canonical tokens.css
+ *   2. Density      — 1
+ *   3. Radius       — 1
+ *   4. Heading font — var(--imp-font-sans) (Geist)
+ *   5. Surface tint — hue 285.8, tint 0 (exact neutral literals)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --imp-density-factor: 1;
+  --imp-radius-scale: 1;
+  --imp-font-heading: var(--imp-font-sans);
+  --imp-surface-hue: 285.8;
+  --imp-surface-tint: 0;
+}

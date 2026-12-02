@@ -1,19 +1,24 @@
 {
   "name": "@imperal/design-tokens",
-  "version": "0.3.0",
-  "description": "Canonical Imperal DUI design tokens, semantic utilities, and theme bridge.",
+  "version": "0.4.0",
+  "description": "Canonical Imperal DUI design tokens, semantic utilities, presets, and theme bridge.",
   "exports": {
     ".": "./index.css",
+    "./package.json": "./package.json",
     "./tokens.css": "./tokens.css",
     "./semantic-utilities.css": "./semantic-utilities.css",
     "./theme-bridge.css": "./theme-bridge.css",
-    "./index.css": "./index.css"
+    "./index.css": "./index.css",
+    "./presets/panel.css": "./presets/panel.css",
+    "./presets/desktop.css": "./presets/desktop.css",
+    "./presets/site.css": "./presets/site.css"
   },
   "files": [
     "index.css",
     "tokens.css",
     "semantic-utilities.css",
     "theme-bridge.css",
+    "presets",
     "README.md"
   ],
   "scripts": {

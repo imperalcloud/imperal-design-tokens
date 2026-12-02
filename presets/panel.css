@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * @imperal/design-tokens — Preset: imperal-panel (starter)
+ * ───────────────────────────────────────────────────────────────────────────
+ * Exact visual parity with current imperal-panel (0px diff at tint=0).
+ * Agency customization (AgencyTheme) remains a first-class feature via
+ * ThemeRoot.tsx on top of this preset.
+ *
+ * Allowed levers only (enforced by scripts/check-contrast.mjs):
+ *   1. Accent       — inherited from canonical tokens.css
+ *   2. Density      — 1
+ *   3. Radius       — 1
+ *   4. Heading font — var(--imp-font-sans)
+ *   5. Surface tint — hue 285.8, tint 0 (exact neutral literals)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --imp-density-factor: 1;
+  --imp-radius-scale: 1;
+  --imp-font-heading: var(--imp-font-sans);
+  --imp-surface-hue: 285.8;
+  --imp-surface-tint: 0;
+}

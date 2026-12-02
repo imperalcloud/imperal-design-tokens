@@ -99,8 +99,9 @@
   --imp-space-32: 8rem;
 
   /* Typography */
-  --imp-font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --imp-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --imp-font-sans:    'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --imp-font-heading: var(--imp-font-sans);
+  --imp-font-mono:    'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --imp-text-xs:   0.75rem;   /* 12px */
   --imp-text-sm:   0.875rem;  /* 14px */
@@ -173,9 +174,11 @@
   --imp-blur-md: 8px;
   --imp-blur-lg: 16px;
 
-  /* Density & radius factors (agency-overridable via <html style>) */
+  /* Density, radius & surface-tint preset levers (overridable via presets/*.css or ThemeRoot) */
   --imp-density-factor: 1;
   --imp-radius-scale:   1;
+  --imp-surface-hue:    285.8;
+  --imp-surface-tint:   0;
 
   --imp-radius-sm:   calc(0.25rem  * var(--imp-radius-scale));
   --imp-radius-md:   calc(0.375rem * var(--imp-radius-scale));
@@ -338,32 +341,33 @@
    * lighter. surface-2 is the hover/selected layer (`hover:bg-gray-800` maps
    * to it) — pure white here is what made menu hover vanish, taking the label
    * with it. Keep each step visibly separated from the page. */
-  --imp-color-surface-0: #f6f7f9;
-  --imp-color-surface-1: #ffffff;
-  --imp-color-surface-2: #eceef2;
-  --imp-color-surface-3: #dfe1e7;
+  --imp-color-surface-0: color-mix(in srgb, #f6f7f9, oklch(0.9759 0.014 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-1: color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-2: color-mix(in srgb, #eceef2, oklch(0.9487 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-3: color-mix(in srgb, #dfe1e7, oklch(0.9099 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Warm-neutral ink: near-black for body, genuinely readable secondary & subtle (WCAG AA >= 4.5:1). */
-  --imp-color-text:            #18181b;
-  --imp-color-text-muted:      #4b4b56;
-  --imp-color-text-subtle:     #62626f;
-  --imp-color-text-on-primary: #ffffff;
+  --imp-color-text:                  #18181b;
+  --imp-color-text-muted:            #4b4b56;
+  --imp-color-text-subtle:           #62626f;
+  --imp-color-text-on-primary:       #ffffff;
+  --imp-color-text-on-primary-hover: #ffffff;
 
-  --imp-color-border-subtle: #e6e7ea;
+  --imp-color-border-subtle: color-mix(in srgb, #e6e7ea, oklch(0.9281 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Card palette — light mirror of the dark contract: white sheet on a
    * tinted page, with a hairline that is actually visible against both. */
-  --imp-color-surface-card:      #ffffff;
-  --imp-color-border-card:       #e2e3e8;
-  --imp-color-border-card-hover: #c9cad2;
+  --imp-color-surface-card:      color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card:       color-mix(in srgb, #e2e3e8, oklch(0.9165 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card-hover: color-mix(in srgb, #c9cad2, oklch(0.8406 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Day mirror: the well is faintly tinted against the white card. */
-  --imp-color-surface-input:      #fbfbfc;
-  --imp-color-border-input:       #dcdde3;
-  --imp-color-border-input-hover: #c9cad2;
+  --imp-color-surface-input:      color-mix(in srgb, #fbfbfc, oklch(0.9884 0.008 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-input:       color-mix(in srgb, #dcdde3, oklch(0.8980 0.026 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-input-hover: color-mix(in srgb, #c9cad2, oklch(0.8406 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-text-placeholder:   #666673;
-  --imp-color-border:        #d7d8de;
-  --imp-color-border-strong: #b6b7c0;
+  --imp-color-border:        color-mix(in srgb, #d7d8de, oklch(0.8832 0.028 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-strong: color-mix(in srgb, #b6b7c0, oklch(0.7814 0.036 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Light surfaces need far less ambient darkness, and a bright inner edge. */
   --imp-elevation-overlay: 0 12px 32px -12px rgb(9 9 11 / 0.16);
@@ -371,9 +375,9 @@
   --imp-color-focus-ring: rgb(from var(--imp-color-primary) r g b / 0.4);
 
   /* WorkspaceShell surfaces */
-  --imp-shell-header-bg: #ffffff;
-  --imp-shell-rail-bg:   #f2f3f6;
-  --imp-shell-dock-bg:   #ffffff;
+  --imp-shell-header-bg: color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-rail-bg:   color-mix(in srgb, #f2f3f6, oklch(0.9642 0.016 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-dock-bg:   color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Agent & session states (work | wait | fail | idle) — WCAG AA verified */
   --imp-status-work-ink:    #166534;
@@ -471,51 +475,58 @@
   --imp-graph-edge-default: var(--imp-color-border);
 
   --imp-code-bg: rgb(from var(--imp-color-surface-2) r g b / 0.5);
+
+  /* Terminal palette (xterm / PTY surfaces) */
+  --imp-term-bg:        #fafafa;
+  --imp-term-fg:        #18181b;
+  --imp-term-cursor:    var(--imp-color-primary);
+  --imp-term-selection: rgb(from var(--imp-color-primary) r g b / 0.22);
 }
 
 /* ─── Dark — DEFAULT theme (also explicit data-theme="dark") ──────────── */
 :root,
 :root[data-theme="dark"] {
   --imp-color-primary:       var(--imp-blue-600);
-  --imp-color-primary-hover: var(--imp-blue-500);
+  --imp-color-primary-hover: var(--imp-blue-700);
   --imp-color-accent:        var(--imp-blue-400);
   --imp-color-success:       var(--imp-green-400);
   --imp-color-warning:       var(--imp-yellow-400);
   --imp-color-danger:        var(--imp-red-400);
   --imp-color-info:          var(--imp-blue-300);
 
-  --imp-color-surface-0: var(--imp-gray-950);
-  --imp-color-surface-1: var(--imp-gray-900);
-  --imp-color-surface-2: var(--imp-gray-800);
-  --imp-color-surface-3: var(--imp-gray-700);
+  --imp-color-surface-0: color-mix(in srgb, var(--imp-gray-950), oklch(0.1408 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-1: color-mix(in srgb, var(--imp-gray-900), oklch(0.2103 0.026 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-2: color-mix(in srgb, var(--imp-gray-800), oklch(0.2739 0.028 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-3: color-mix(in srgb, var(--imp-gray-700), oklch(0.3703 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
-  --imp-color-text:            var(--imp-gray-50);
-  --imp-color-text-muted:      var(--imp-gray-400);
-  --imp-color-text-subtle:     #8e8e98;
-  --imp-color-text-on-primary: #ffffff;
+  --imp-color-text:                  var(--imp-gray-50);
+  --imp-color-text-muted:            var(--imp-gray-400);
+  --imp-color-text-subtle:           #8e8e98;
+  --imp-color-text-on-primary:       #ffffff;
+  --imp-color-text-on-primary-hover: #ffffff;
 
   /* border-subtle MUST stay lighter than surface-2 (--imp-gray-800), otherwise
    * a card's hairline is the same colour as the card and disappears. */
-  --imp-color-border-subtle: #32323a;
-  --imp-color-border:        var(--imp-gray-700);
-  --imp-color-border-strong: #56565f;
+  --imp-color-border-subtle: color-mix(in srgb, #32323a, oklch(0.3203 0.040 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border:        color-mix(in srgb, var(--imp-gray-700), oklch(0.3703 0.048 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-strong: color-mix(in srgb, #56565f, oklch(0.4564 0.055 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Card palette — a deep near-black card on the page black, separated by a
    * whisper-thin hairline rather than by shadow. Quiet, modern, legible. */
-  --imp-color-surface-card:      #141415;
-  --imp-color-border-card:       #1c1c21;
-  --imp-color-border-card-hover: #2a2a32;
+  --imp-color-surface-card:      color-mix(in srgb, #141415, oklch(0.1917 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Fields read as wells sunk into the card. */
-  --imp-color-surface-input:      hsl(240 6% 5% / 1);
-  --imp-color-border-input:       #1c1c21;
-  --imp-color-border-input-hover: #2a2a32;
+  --imp-color-surface-input:      color-mix(in srgb, hsl(240 6% 5% / 1), oklch(0.1553 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-input:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-input-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-text-placeholder:   hsl(240 5% 50% / 1);
 
   /* WorkspaceShell surfaces */
-  --imp-shell-header-bg: #111113;
-  --imp-shell-rail-bg:   #0d0d10;
-  --imp-shell-dock-bg:   #111113;
+  --imp-shell-header-bg: color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-rail-bg:   color-mix(in srgb, #0d0d10, oklch(0.1605 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-dock-bg:   color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Agent & session states (work | wait | fail | idle) — WCAG AA verified */
   --imp-status-work-ink:    #86efac;
@@ -588,47 +599,54 @@
   --imp-msg-agent-border:#23232a;
   --imp-msg-tool-bg:     #101013;
   --imp-msg-tool-border: #23232a;
+
+  /* Terminal palette (xterm / PTY surfaces) */
+  --imp-term-bg:        var(--imp-color-surface-0);
+  --imp-term-fg:        #f4f4f5;
+  --imp-term-cursor:    var(--imp-blue-500);
+  --imp-term-selection: rgb(from var(--imp-blue-500) r g b / 0.30);
 }
 
 /* ─── Auto mode — respect OS preference when no data-theme attribute ─────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --imp-color-primary:       var(--imp-blue-600);
-    --imp-color-primary-hover: var(--imp-blue-500);
+    --imp-color-primary-hover: var(--imp-blue-700);
     --imp-color-accent:        var(--imp-blue-400);
     --imp-color-success:       var(--imp-green-400);
     --imp-color-warning:       var(--imp-yellow-400);
     --imp-color-danger:        var(--imp-red-400);
     --imp-color-info:          var(--imp-blue-300);
 
-    --imp-color-surface-0: var(--imp-gray-950);
-    --imp-color-surface-1: var(--imp-gray-900);
-    --imp-color-surface-2: var(--imp-gray-800);
-    --imp-color-surface-3: var(--imp-gray-700);
+    --imp-color-surface-0: color-mix(in srgb, var(--imp-gray-950), oklch(0.1408 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-surface-1: color-mix(in srgb, var(--imp-gray-900), oklch(0.2103 0.026 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-surface-2: color-mix(in srgb, var(--imp-gray-800), oklch(0.2739 0.028 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-surface-3: color-mix(in srgb, var(--imp-gray-700), oklch(0.3703 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
-    --imp-color-text:            var(--imp-gray-50);
-    --imp-color-text-muted:      var(--imp-gray-400);
-    --imp-color-text-subtle:     #8e8e98;
-    --imp-color-text-on-primary: #ffffff;
+    --imp-color-text:                  var(--imp-gray-50);
+    --imp-color-text-muted:            var(--imp-gray-400);
+    --imp-color-text-subtle:           #8e8e98;
+    --imp-color-text-on-primary:       #ffffff;
+    --imp-color-text-on-primary-hover: #ffffff;
 
     /* Must match the explicit dark block exactly: border-subtle stays lighter
      * than surface-2, otherwise card hairlines vanish in OS-dark mode. */
-    --imp-color-border-subtle: #32323a;
-    --imp-color-border:        var(--imp-gray-700);
-    --imp-color-border-strong: #56565f;
+    --imp-color-border-subtle: color-mix(in srgb, #32323a, oklch(0.3203 0.040 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border:        color-mix(in srgb, var(--imp-gray-700), oklch(0.3703 0.048 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-strong: color-mix(in srgb, #56565f, oklch(0.4564 0.055 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
-    --imp-color-surface-card:      #141415;
-    --imp-color-border-card:       #1c1c21;
-    --imp-color-border-card-hover: #2a2a32;
+    --imp-color-surface-card:      color-mix(in srgb, #141415, oklch(0.1917 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-card:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-card-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
-    --imp-color-surface-input:      hsl(240 6% 5% / 1);
-    --imp-color-border-input:       #1c1c21;
-    --imp-color-border-input-hover: #2a2a32;
+    --imp-color-surface-input:      color-mix(in srgb, hsl(240 6% 5% / 1), oklch(0.1553 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-input:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-input-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
     --imp-color-text-placeholder:   hsl(240 5% 50% / 1);
 
-    --imp-shell-header-bg: #111113;
-    --imp-shell-rail-bg:   #0d0d10;
-    --imp-shell-dock-bg:   #111113;
+    --imp-shell-header-bg: color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-shell-rail-bg:   color-mix(in srgb, #0d0d10, oklch(0.1605 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-shell-dock-bg:   color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
     --imp-status-work-ink:    #86efac;
     --imp-status-work-bg:     #0d261a;
@@ -696,6 +714,11 @@
     --imp-msg-agent-border:#23232a;
     --imp-msg-tool-bg:     #101013;
     --imp-msg-tool-border: #23232a;
+
+    --imp-term-bg:        var(--imp-color-surface-0);
+    --imp-term-fg:        #f4f4f5;
+    --imp-term-cursor:    var(--imp-blue-500);
+    --imp-term-selection: rgb(from var(--imp-blue-500) r g b / 0.30);
   }
 }
 
@@ -723,10 +746,11 @@
   --color-surface-2: var(--imp-color-surface-2);
   --color-surface-3: var(--imp-color-surface-3);
 
-  --color-text:            var(--imp-color-text);
-  --color-text-muted:      var(--imp-color-text-muted);
-  --color-text-subtle:     var(--imp-color-text-subtle);
-  --color-text-on-primary: var(--imp-color-text-on-primary);
+  --color-text:                  var(--imp-color-text);
+  --color-text-muted:            var(--imp-color-text-muted);
+  --color-text-subtle:           var(--imp-color-text-subtle);
+  --color-text-on-primary:       var(--imp-color-text-on-primary);
+  --color-text-on-primary-hover: var(--imp-color-text-on-primary-hover);
 
   --color-border-subtle: var(--imp-color-border-subtle);
   --color-border:        var(--imp-color-border);
@@ -798,6 +822,7 @@
   --color-yellow-400:  var(--imp-color-warning);
   --color-yellow-500:  var(--imp-color-warning);
 
-  --font-sans: var(--imp-font-sans);
-  --font-mono: var(--imp-font-mono);
+  --font-sans:    var(--imp-font-sans);
+  --font-heading: var(--imp-font-heading);
+  --font-mono:    var(--imp-font-mono);
 }

@@ -1,0 +1,49 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * @imperal/design-tokens — Preset: imperal.io (starter)
+ * ───────────────────────────────────────────────────────────────────────────
+ * Marketing site preset: signature primary blue with Imperal gold hover and
+ * Inter heading typography. Surface tint starts at 0 (Phase A = 0px diff).
+ *
+ * Allowed levers only (enforced by scripts/check-contrast.mjs):
+ *   1. Accent       — primary #2563eb, hover/accent gold (#eab308 dark / #a16207 light)
+ *                     paired with WCAG AA text-on-primary-hover (#09090b dark / #ffffff light)
+ *   2. Density      — 1
+ *   3. Radius       — 1
+ *   4. Heading font — Inter (via --font-sans fallback)
+ *   5. Surface tint — hue 265 (sapphire), tint 0 (exact neutral base in Phase A)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --imp-density-factor: 1;
+  --imp-radius-scale: 1;
+  --imp-font-heading: var(--font-sans), 'Inter', system-ui, -apple-system, sans-serif;
+  --imp-surface-hue: 265;
+  --imp-surface-tint: 0;
+}
+
+:root[data-theme="light"] {
+  --imp-color-primary:               #2563eb;
+  --imp-color-primary-hover:         #a16207;
+  --imp-color-accent:                #a16207;
+  --imp-color-text-on-primary:       #ffffff;
+  --imp-color-text-on-primary-hover: #ffffff;
+}
+
+:root,
+:root[data-theme="dark"] {
+  --imp-color-primary:               #2563eb;
+  --imp-color-primary-hover:         #eab308;
+  --imp-color-accent:                #eab308;
+  --imp-color-text-on-primary:       #ffffff;
+  --imp-color-text-on-primary-hover: #09090b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --imp-color-primary:               #2563eb;
+    --imp-color-primary-hover:         #eab308;
+    --imp-color-accent:                #eab308;
+    --imp-color-text-on-primary:       #ffffff;
+    --imp-color-text-on-primary-hover: #09090b;
+  }
+}

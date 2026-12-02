@@ -48,7 +48,13 @@
   .bg-info    { background-color: var(--imp-color-info);    color: var(--imp-color-text-on-primary); }
 
   /* Primary hover pair — used by Pill / button wrappers */
-  .hover\:bg-primary-hover:hover { background-color: var(--imp-color-primary-hover); }
+  .hover\:bg-primary-hover:hover {
+    background-color: var(--imp-color-primary-hover);
+    color: var(--imp-color-text-on-primary-hover);
+  }
+
+  /* Heading typography utility (4th preset lever) */
+  .font-heading { font-family: var(--imp-font-heading); }
 
   /* ─── Element-level utilities (consume element tokens from tokens.css) ─── */
 
