@@ -19,14 +19,76 @@
   --imp-font-heading: var(--font-sans), 'Inter', system-ui, -apple-system, sans-serif;
   --imp-surface-hue: 265;
   --imp-surface-tint: 0;
+
+  /* Site prod brand scales (exact Tailwind v4 amber, emerald, blue & rose oklch) */
+  --imp-yellow-50:  oklch(98.7% 0.022 95.277);
+  --imp-yellow-100: oklch(96.2% 0.059 95.617);
+  --imp-yellow-200: oklch(92.4% 0.12 95.746);
+  --imp-yellow-300: oklch(87.9% 0.169 91.605);
+  --imp-yellow-400: oklch(82.8% 0.189 84.429);
+  --imp-yellow-500: oklch(76.9% 0.188 70.08);
+  --imp-yellow-600: oklch(66.6% 0.179 58.318);
+  --imp-yellow-700: oklch(55.5% 0.163 48.998);
+  --imp-yellow-800: oklch(47.3% 0.137 46.201);
+  --imp-yellow-900: oklch(41.4% 0.112 45.904);
+  /* Exact Tailwind v4 yellow-950 (DemoConfirmationCard write-header surface) */
+  --imp-yellow-950: oklch(28.6% 0.066 53.813);
+
+  --imp-green-50:   oklch(97.9% 0.021 166.113);
+  --imp-green-100:  oklch(95% 0.052 163.051);
+  --imp-green-200:  oklch(90.5% 0.093 164.15);
+  --imp-green-300:  oklch(84.5% 0.143 164.978);
+  --imp-green-400:  oklch(76.5% 0.177 163.223);
+  --imp-green-500:  oklch(69.6% 0.17 162.48);
+  --imp-green-600:  oklch(59.6% 0.145 163.225);
+  --imp-green-700:  oklch(50.8% 0.118 165.612);
+  --imp-green-800:  oklch(43.2% 0.095 166.913);
+  --imp-green-900:  oklch(37.8% 0.077 168.94);
+  --imp-green-950:  oklch(26.2% 0.051 172.552);
+
+  /* Site prod rose-400 (ModeSwitcher X icon on dark stage; keep base --imp-red-600 for light WCAG AA danger) */
+  --imp-red-400:    oklch(71.2% 0.194 13.428);
+
+  /* Site prod Tailwind v4 blue-400 (#50a2ff — marketplace Pay-per-use text & ModeSwitcher blue tab) */
+  --imp-blue-400:   oklch(70.7% 0.165 254.624);
+
+  /* Site L-shell header, rail & dark stage surfaces (exact imperal.io prod palette) */
+  --imp-shell-header-bg:        #07090f;
+  --imp-shell-rail-bg:          #07090f;
+  --imp-shell-border:           #151926;
+  --imp-shell-text:             #f4f4f6;
+  --imp-shell-surface-0:        #060911;
+  --imp-shell-surface-1:        #0b101b;
+  --imp-shell-surface-2:        #101522;
+  --imp-shell-surface-3:        #121828;
+  --imp-shell-scrim:            #070b12;
+  --imp-shell-nav-bg:           #080c14;
+  --imp-shell-pill-bg:          #090d16;
+  --imp-shell-portal-mid:       #0a0f1a;
+  --imp-shell-ink-white:        #ffffff;
+  --imp-shell-ink-black:        #000000;
+  --imp-shell-term-out:         #d4d4d8;
+  --imp-shell-term-dim:         #d4d4d8;
+  --imp-shell-term-placeholder: #a1a1aa;
+  --imp-shell-slate-100:        #f1f5f9;
+  --imp-shell-slate-200:        #e2e8f0;
+  --imp-shell-slate-300:        #cad5e2;
+  --imp-shell-slate-400:        #90a1b9;
 }
 
 :root[data-theme="light"] {
   --imp-color-primary:               #2563eb;
   --imp-color-primary-hover:         #a16207;
   --imp-color-accent:                #a16207;
+  --imp-color-success:               #15803d;
+  --imp-color-warning:               #a16207;
+  --imp-color-info:                  #2563eb;
   --imp-color-text-on-primary:       #ffffff;
   --imp-color-text-on-primary-hover: #ffffff;
+  --imp-shell-header-bg:             #07090f;
+  --imp-shell-rail-bg:               #07090f;
+  --imp-shell-border:                #151926;
+  --imp-shell-text:                  #f4f4f6;
 }
 
 :root,
@@ -34,8 +96,15 @@
   --imp-color-primary:               #2563eb;
   --imp-color-primary-hover:         #eab308;
   --imp-color-accent:                #eab308;
+  --imp-color-success:               #4ade80;
+  --imp-color-warning:               #facc15;
+  --imp-color-info:                  #93c5fd;
   --imp-color-text-on-primary:       #ffffff;
   --imp-color-text-on-primary-hover: #09090b;
+  --imp-shell-header-bg:             #07090f;
+  --imp-shell-rail-bg:               #07090f;
+  --imp-shell-border:                #151926;
+  --imp-shell-text:                  #f4f4f6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -43,7 +112,14 @@
     --imp-color-primary:               #2563eb;
     --imp-color-primary-hover:         #eab308;
     --imp-color-accent:                #eab308;
+    --imp-color-success:               #4ade80;
+    --imp-color-warning:               #facc15;
+    --imp-color-info:                  #93c5fd;
     --imp-color-text-on-primary:       #ffffff;
     --imp-color-text-on-primary-hover: #09090b;
+    --imp-shell-header-bg:             #07090f;
+    --imp-shell-rail-bg:               #07090f;
+    --imp-shell-border:                #151926;
+    --imp-shell-text:                  #f4f4f6;
   }
 }

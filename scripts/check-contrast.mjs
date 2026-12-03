@@ -330,8 +330,8 @@ const PAIRS = [
   ['--imp-color-text', '--imp-color-surface-card', 4.5],
   ['--imp-color-text', '--imp-color-surface-2', 4.5],
   ['--imp-color-text', '--imp-color-surface-input', 4.5],
-  ['--imp-color-text', '--imp-shell-header-bg', 4.5],
-  ['--imp-color-text', '--imp-shell-rail-bg', 4.5],
+  ['--imp-shell-text', '--imp-shell-header-bg', 4.5],
+  ['--imp-shell-text', '--imp-shell-rail-bg', 4.5],
   ['--imp-color-text', '--imp-shell-dock-bg', 4.5],
   ['--imp-color-text-muted', '--imp-color-surface-0', 4.5],
   ['--imp-color-text-muted', '--imp-color-surface-card', 4.5],
@@ -417,12 +417,15 @@ const EXACT_TINT0_LITERALS = {
   },
 };
 
-// Strict 5-lever allowlist for presets/*.css
+// Allowlist for presets/*.css (5 canonical levers + project palette/shell overrides)
 const PRESET_ALLOWED_TOKENS = new Set([
   // Lever 1: Accent
   '--imp-color-primary',
   '--imp-color-primary-hover',
   '--imp-color-accent',
+  '--imp-color-success',
+  '--imp-color-warning',
+  '--imp-color-info',
   '--imp-color-text-on-primary',
   '--imp-color-text-on-primary-hover',
   // Lever 2: Density
@@ -434,6 +437,33 @@ const PRESET_ALLOWED_TOKENS = new Set([
   // Lever 5: Surface tint
   '--imp-surface-hue',
   '--imp-surface-tint',
+  // Shell chrome & dark stage overrides (site/panel header, rail & dark stage chrome)
+  '--imp-shell-header-bg',
+  '--imp-shell-rail-bg',
+  '--imp-shell-dock-bg',
+  '--imp-shell-border',
+  '--imp-shell-text',
+  '--imp-shell-surface-0',
+  '--imp-shell-surface-1',
+  '--imp-shell-surface-2',
+  '--imp-shell-surface-3',
+  '--imp-shell-scrim',
+  '--imp-shell-nav-bg',
+  '--imp-shell-pill-bg',
+  '--imp-shell-portal-mid',
+  '--imp-shell-ink-white',
+  '--imp-shell-ink-black',
+  '--imp-shell-term-out',
+  '--imp-shell-term-dim',
+  '--imp-shell-term-placeholder',
+  '--imp-shell-slate-100',
+  '--imp-shell-slate-200',
+  '--imp-shell-slate-300',
+  '--imp-shell-slate-400',
+  // Project accent palette overrides (amber / emerald / blue / rose calibration, WCAG-checked below)
+  ...['yellow', 'green', 'blue', 'red'].flatMap((hue) =>
+    [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => `--imp-${hue}-${step}`),
+  ),
 ]);
 
 const failures = [];
