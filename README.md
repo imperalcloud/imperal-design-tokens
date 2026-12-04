@@ -1,30 +1,75 @@
-# @imperal/design-tokens
+<div align="center">
 
-Canonical design-token source for Imperal declarative UI surfaces.
+# 🐝 Imperal Design Tokens (`@imperal/design-tokens`)
 
-## Source of truth
+### Part of Imperal - The Ecosystem for AI, Agents, and People
 
-This repository is the source of truth. The Imperal Panel, `@imperal/ui-kit`, docs, and other surfaces must consume these files rather than maintain copies.
+**One source of colors, type, spacing, motion and themes for every Imperal surface: the web workspace, the UI kit, the site, the docs and the desktop.**
 
-During local development consumers use a local `file:` dependency. Registry publication is intentionally deferred.
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CSS](https://img.shields.io/badge/CSS-custom%20properties-264de4?logo=css3&logoColor=white)](tokens.css)
+[![Release](https://img.shields.io/github/v/tag/imperalcloud/imperal-design-tokens?label=release&color=FFB800)](https://github.com/imperalcloud/imperal-design-tokens/tags)
+[![Imperal Ecosystem](https://img.shields.io/badge/Imperal-Ecosystem-FFB800)](https://imperal.io)
 
-## Files
+[UI Kit](https://github.com/imperalcloud/imperal-ui-kit) · [Imperal Panel](https://github.com/imperalcloud/imperal-panel) · [imperal.io](https://imperal.io) · [Documentation](https://docs.imperal.io)
 
-- `tokens.css` — primitive, semantic, theme, density, motion, surface-tint (5th lever), terminal (`--imp-term-*`), and component tokens.
-- `semantic-utilities.css` — shared semantic utility classes consumed by DUI components.
-- `theme-bridge.css` — compatibility bridge for host-surface variables.
-- `presets/panel.css`, `presets/desktop.css`, `presets/site.css` — starter presets restricted to the 5 canonical levers (`accent`, `density`, `radius`, `font-heading`, `surface hue/tint`).
-- `index.css` — imports `tokens.css`, `semantic-utilities.css`, and `theme-bridge.css`.
+</div>
 
-## Presets (5 levers)
+---
 
-Presets may only configure five levers (enforced by `npm test` / `scripts/check-contrast.mjs`):
+## 🌐 Where it fits
+
+This repository is the single source of truth for Imperal's look. The [Imperal web workspace](https://github.com/imperalcloud/imperal-panel), [`@imperal/ui-kit`](https://github.com/imperalcloud/imperal-ui-kit), [imperal.io](https://imperal.io) and the docs consume these files instead of keeping copies, so one change here reaches every surface people use.
+
+---
+
+## 📦 Installation
+
+Install a tagged release straight from this repository:
+
+```bash
+npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.4.2"
+```
+
+---
+
+## 🚀 Usage
+
+```css
+@import "@imperal/design-tokens";
+```
+
+Or import single layers:
+
+```css
+@import "@imperal/design-tokens/tokens.css";
+@import "@imperal/design-tokens/semantic-utilities.css";
+@import "@imperal/design-tokens/theme-bridge.css";
+```
+
+---
+
+## 🗂️ Files
+
+| File | What it holds |
+| :--- | :--- |
+| `tokens.css` | Primitive, semantic, theme, density, motion, surface-tint, terminal (`--imp-term-*`) and component tokens |
+| `semantic-utilities.css` | Shared semantic utility classes used by the UI kit components |
+| `theme-bridge.css` | A compatibility bridge for host-surface variables |
+| `presets/panel.css`, `presets/desktop.css`, `presets/site.css` | Starter presets for each surface |
+| `index.css` | Imports `tokens.css`, `semantic-utilities.css` and `theme-bridge.css` |
+
+---
+
+## 🎨 Presets: five levers
+
+A preset may set only five levers (checked by `npm test`, which runs `scripts/check-contrast.mjs`):
 
 1. **Accent:** `--imp-color-primary`, `--imp-color-primary-hover`, `--imp-color-accent`, `--imp-color-text-on-primary`, `--imp-color-text-on-primary-hover`
 2. **Density:** `--imp-density-factor` (`0.80..1.20`)
 3. **Radius:** `--imp-radius-scale` (`0.50..1.50`)
 4. **Heading font:** `--imp-font-heading`
-5. **Surface tint:** `--imp-surface-hue` (`0..360`), `--imp-surface-tint` (`0..1`) — implemented via `color-mix(in srgb, <canonical base literal>, oklch(L Cmax hue) calc(clamp(0, tint, 1) * 100%))` so `tint = 0` preserves every base HEX verbatim while `tint = 1` keeps WCAG AA contrast across all 360° hues.
+5. **Surface tint:** `--imp-surface-hue` (`0..360`), `--imp-surface-tint` (`0..1`), mixed with `color-mix(in srgb, <base>, oklch(L Cmax hue) calc(clamp(0, tint, 1) * 100%))`, so `tint = 0` keeps every base color exactly and `tint = 1` keeps WCAG AA contrast across all 360° hues.
 
 Import a preset after the base tokens:
 
@@ -33,22 +78,40 @@ Import a preset after the base tokens:
 @import "@imperal/design-tokens/presets/site.css";
 ```
 
-## Usage
+---
 
-```css
-@import "@imperal/design-tokens";
-```
+## 🔢 Versioning
 
-Or import individual layers:
+- **Patch:** additive fixes that keep token meaning.
+- **Minor:** compatible additions or deliberate meaning changes.
+- **Major:** token removal or incompatible renaming.
 
-```css
-@import "@imperal/design-tokens/tokens.css";
-@import "@imperal/design-tokens/semantic-utilities.css";
-@import "@imperal/design-tokens/theme-bridge.css";
-```
+---
 
-## Versioning
+## 🌐 The Imperal Ecosystem
 
-- Patch: additive fixes that preserve token semantics.
-- Minor: compatible additions or deliberate semantic changes.
-- Major: token removal or incompatible renaming.
+Imperal is one ecosystem that unites AI, agents, and people. The design tokens give all of it one look.
+
+| Part | What it is | License |
+| :--- | :--- | :--- |
+| [Imperal Cloud](https://imperal.io) | The platform: accounts, memory, apps and the marketplace | Service |
+| [imperal-panel](https://github.com/imperalcloud/imperal-panel) | The open web workspace for people and agents | AGPL-3.0 |
+| [Webbee Code](https://github.com/imperalcloud/webbee-code) | The open-source terminal coding agent | GPL-3.0-or-later |
+| [imperal-mcp](https://github.com/imperalcloud/imperal-mcp) | Memory, a code map, undo and a fact check for Claude Code, Cursor, Codex, Gemini CLI and other MCP clients | GPL-3.0-only |
+| [imperal-sdk](https://github.com/imperalcloud/imperal-sdk) | The Python SDK for apps and extensions | AGPL-3.0-only |
+| [@imperal/ui-kit](https://github.com/imperalcloud/imperal-ui-kit) | The React renderer for declarative UI | Apache-2.0 |
+| **[@imperal/design-tokens](https://github.com/imperalcloud/imperal-design-tokens)** 📍 you are here | Shared design tokens and theme presets | Apache-2.0 |
+| [ICNLI](https://icnli.org) | The open protocol of the ecosystem | CC BY-SA 4.0 |
+
+---
+
+## 📜 License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). Report security issues to support@imperal.io.
+
+<div align="center">
+
+**Imperal - The Ecosystem for AI, Agents, and People.**
+*Created by Valentin Scerbacov and built at [Imperal](https://imperal.io).* 🐝
+
+</div>

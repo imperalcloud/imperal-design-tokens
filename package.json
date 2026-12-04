@@ -19,7 +19,8 @@
     "semantic-utilities.css",
     "theme-bridge.css",
     "presets",
-    "README.md"
+    "README.md",
+    "NOTICE"
   ],
   "scripts": {
     "check:contrast": "node scripts/check-contrast.mjs",
