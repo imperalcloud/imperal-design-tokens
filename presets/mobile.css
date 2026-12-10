@@ -19,4 +19,20 @@
   --imp-font-heading: var(--imp-font-sans);
   --imp-surface-hue: 285.8;
   --imp-surface-tint: 0;
+
+  /* Mobile safe-area, touch-target & layout chrome */
+  --imp-safe-top: env(safe-area-inset-top, 0px);
+  --imp-safe-right: env(safe-area-inset-right, 0px);
+  --imp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --imp-safe-left: env(safe-area-inset-left, 0px);
+  --imp-mobile-header-height: 56px;
+  --imp-mobile-tabbar-height: 60px;
+  --imp-touch-target-min: 44px;
+
+  /* Bottom-sheet chrome (0 hex — alpha sRGB channels) */
+  --imp-sheet-radius: 22px;
+  --imp-sheet-handle-w: 40px;
+  --imp-sheet-handle-h: 4.5px;
+  --imp-sheet-backdrop: rgb(0 0 0 / 0.52);
+  --imp-sheet-shadow: 0 -16px 48px rgb(0 0 0 / 0.36);
 }

@@ -18,69 +18,69 @@
 /* ─── Tier 1 — Primitives (immutable foundation) ─────────────────────────── */
 :root {
   /* Gray */
-  --imp-gray-50:  #fafafa;
-  --imp-gray-100: #f4f4f5;
-  --imp-gray-200: #e4e4e7;
-  --imp-gray-300: #d4d4d8;
-  --imp-gray-400: #a1a1aa;
-  --imp-gray-500: #71717a;
-  --imp-gray-600: #52525b;
-  --imp-gray-700: #3f3f46;
-  --imp-gray-800: #27272a;
-  --imp-gray-900: #18181b;
-  --imp-gray-950: #09090b;
+  --imp-gray-50:  oklch(0.9851 0 0);
+  --imp-gray-100: oklch(0.96743 0.00133 286.375);
+  --imp-gray-200: oklch(0.91973 0.00403 286.32);
+  --imp-gray-300: oklch(0.87111 0.00545 286.286);
+  --imp-gray-400: oklch(0.71181 0.01294 286.067);
+  --imp-gray-500: oklch(0.55166 0.01381 285.938);
+  --imp-gray-600: oklch(0.44186 0.01462 285.786);
+  --imp-gray-700: oklch(0.37032 0.01188 285.805);
+  --imp-gray-800: oklch(0.27394 0.00548 286.033);
+  --imp-gray-900: oklch(0.21033 0.00586 285.885);
+  --imp-gray-950: oklch(0.14077 0.00439 285.823);
 
   /* Blue */
-  --imp-blue-50:  #eff6ff;
-  --imp-blue-100: #dbeafe;
-  --imp-blue-200: #bfdbfe;
-  --imp-blue-300: #93c5fd;
-  --imp-blue-400: #60a5fa;
-  --imp-blue-500: #3b82f6;
-  --imp-blue-600: #2563eb;
-  --imp-blue-700: #1d4ed8;
-  --imp-blue-800: #1e40af;
-  --imp-blue-900: #1e3a8a;
-  --imp-blue-950: #172554;
+  --imp-blue-50:  oklch(0.97048 0.01418 254.604);
+  --imp-blue-100: oklch(0.93192 0.03159 255.585);
+  --imp-blue-200: oklch(0.88234 0.05706 254.128);
+  --imp-blue-300: oklch(0.80907 0.0956 251.813);
+  --imp-blue-400: oklch(0.71374 0.14338 254.624);
+  --imp-blue-500: oklch(0.62308 0.18801 259.815);
+  --imp-blue-600: oklch(0.54615 0.21521 262.881);
+  --imp-blue-700: oklch(0.4882 0.21717 264.376);
+  --imp-blue-800: oklch(0.42445 0.18087 265.638);
+  --imp-blue-900: oklch(0.37906 0.13776 265.522);
+  --imp-blue-950: oklch(0.28226 0.08745 267.935);
 
   /* Green */
-  --imp-green-50:  #f0fdf4;
-  --imp-green-100: #dcfce7;
-  --imp-green-200: #bbf7d0;
-  --imp-green-300: #86efac;
-  --imp-green-400: #4ade80;
-  --imp-green-500: #22c55e;
-  --imp-green-600: #16a34a;
-  --imp-green-700: #15803d;
-  --imp-green-800: #166534;
-  --imp-green-900: #14532d;
-  --imp-green-950: #052e16;
+  --imp-green-50:  oklch(0.98193 0.01806 155.826);
+  --imp-green-100: oklch(0.96241 0.04338 156.743);
+  --imp-green-200: oklch(0.92502 0.08055 155.995);
+  --imp-green-300: oklch(0.87116 0.13627 154.449);
+  --imp-green-400: oklch(0.80035 0.18206 151.711);
+  --imp-green-500: oklch(0.72275 0.19201 149.579);
+  --imp-green-600: oklch(0.62705 0.16991 149.214);
+  --imp-green-700: oklch(0.5273 0.1371 150.07);
+  --imp-green-800: oklch(0.44792 0.10832 151.328);
+  --imp-green-900: oklch(0.39253 0.08962 152.535);
+  --imp-green-950: oklch(0.26636 0.06285 152.934);
 
   /* Red */
-  --imp-red-50:  #fef2f2;
-  --imp-red-100: #fee2e2;
-  --imp-red-200: #fecaca;
-  --imp-red-300: #fca5a5;
-  --imp-red-400: #f87171;
-  --imp-red-500: #ef4444;
-  --imp-red-600: #dc2626;
-  --imp-red-700: #b91c1c;
-  --imp-red-800: #991b1b;
-  --imp-red-900: #7f1d1d;
-  --imp-red-950: #450a0a;
+  --imp-red-50:  oklch(0.97053 0.01295 17.38);
+  --imp-red-100: oklch(0.93564 0.0309 17.717);
+  --imp-red-200: oklch(0.88454 0.05926 18.334);
+  --imp-red-300: oklch(0.80769 0.10349 19.571);
+  --imp-red-400: oklch(0.71063 0.16615 22.216);
+  --imp-red-500: oklch(0.63683 0.20785 25.331);
+  --imp-red-600: oklch(0.5771 0.21516 27.325);
+  --imp-red-700: oklch(0.50542 0.19049 27.518);
+  --imp-red-800: oklch(0.44369 0.16132 26.899);
+  --imp-red-900: oklch(0.39584 0.13307 25.723);
+  --imp-red-950: oklch(0.25752 0.08856 26.042);
 
   /* Yellow */
-  --imp-yellow-50:  #fefce8;
-  --imp-yellow-100: #fef9c3;
-  --imp-yellow-200: #fef08a;
-  --imp-yellow-300: #fde047;
-  --imp-yellow-400: #facc15;
-  --imp-yellow-500: #eab308;
-  --imp-yellow-600: #ca8a04;
-  --imp-yellow-700: #a16207;
-  --imp-yellow-800: #854d0e;
-  --imp-yellow-900: #713f12;
-  --imp-yellow-950: #422006;
+  --imp-yellow-50:  oklch(0.9873 0.02623 102.212);
+  --imp-yellow-100: oklch(0.97292 0.06935 103.193);
+  --imp-yellow-200: oklch(0.9451 0.1243 101.54);
+  --imp-yellow-300: oklch(0.90524 0.16568 98.111);
+  --imp-yellow-400: oklch(0.860559 0.173115 91.9357);
+  --imp-yellow-500: oklch(0.795243 0.161668 86.0468);
+  --imp-yellow-600: oklch(0.68064 0.142283 75.834);
+  --imp-yellow-700: oklch(0.553781 0.120683 66.4416);
+  --imp-yellow-800: oklch(0.47619 0.10337 61.907);
+  --imp-yellow-900: oklch(0.421 0.0897 57.71);
+  --imp-yellow-950: oklch(0.28565 0.06393 53.813);
 
   /* Spacing (Tailwind-compatible × 0.25rem) */
   --imp-space-0:  0;
@@ -328,8 +328,8 @@
   --imp-shell-nav-bg:           var(--imp-gray-950);
   --imp-shell-pill-bg:          var(--imp-gray-950);
   --imp-shell-portal-mid:       var(--imp-gray-950);
-  --imp-shell-ink-white:        #ffffff;
-  --imp-shell-ink-black:        #000000;
+  --imp-shell-ink-white:        oklch(1 0 0);
+  --imp-shell-ink-black:        oklch(0 0 0);
   --imp-shell-term-out:         var(--imp-gray-400);
   --imp-shell-term-dim:         var(--imp-gray-500);
   --imp-shell-term-placeholder: var(--imp-gray-600);
@@ -373,7 +373,7 @@
   /* Day theme — mirrors the dark theme's logic instead of inverting it.
    * The PAGE is the tinted layer and CARDS are pure white, so a card reads as
    * a lifted sheet of paper. (Previously the page and the card were both
-   * #ffffff — contrast 1.0 — so cards were invisible and everything relied on
+   * pure white — contrast 1.0 — so cards were invisible and everything relied on
    * one washed-out grey line, which is what made light mode feel flat.) */
   /* Surface ramp. In DARK the ramp climbs (page darkest -> raised lightest),
    * so `bg-gray-800`/hover states read as "lifted". In LIGHT it must climb the
@@ -381,106 +381,106 @@
    * lighter. surface-2 is the hover/selected layer (`hover:bg-gray-800` maps
    * to it) — pure white here is what made menu hover vanish, taking the label
    * with it. Keep each step visibly separated from the page. */
-  --imp-color-surface-0: color-mix(in srgb, #f6f7f9, oklch(0.9759 0.014 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-surface-1: color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-surface-2: color-mix(in srgb, #eceef2, oklch(0.9487 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-surface-3: color-mix(in srgb, #dfe1e7, oklch(0.9099 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-0: color-mix(in srgb, oklch(0.97594 0.00287 264.542), oklch(0.9759 0.014 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-1: color-mix(in srgb, oklch(1 0 0), oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-2: color-mix(in srgb, oklch(0.94873 0.00578 264.532), oklch(0.9487 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-3: color-mix(in srgb, oklch(0.90994 0.00841 271.322), oklch(0.9099 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Warm-neutral ink: near-black for body, genuinely readable secondary & subtle (WCAG AA >= 4.5:1). */
-  --imp-color-text:                  #18181b;
-  --imp-color-text-muted:            #4b4b56;
-  --imp-color-text-subtle:           #62626f;
+  --imp-color-text:                  oklch(0.21033 0.00586 285.885);
+  --imp-color-text-muted:            oklch(0.41695 0.01816 285.586);
+  --imp-color-text-subtle:           oklch(0.50078 0.02049 285.637);
 
-  --imp-color-border-subtle: color-mix(in srgb, #e6e7ea, oklch(0.9281 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-subtle: color-mix(in srgb, oklch(0.92806 0.00418 271.367), oklch(0.9281 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Card palette — light mirror of the dark contract: white sheet on a
    * tinted page, with a hairline that is actually visible against both. */
-  --imp-color-surface-card:      color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-card:       color-mix(in srgb, #e2e3e8, oklch(0.9165 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-card-hover: color-mix(in srgb, #c9cad2, oklch(0.8406 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-card:      color-mix(in srgb, oklch(1 0 0), oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card:       color-mix(in srgb, oklch(0.9165 0.00683 277.157), oklch(0.9165 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card-hover: color-mix(in srgb, oklch(0.8406 0.0111 280.44), oklch(0.8406 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Day mirror: the well is faintly tinted against the white card. */
-  --imp-color-surface-input:      color-mix(in srgb, #fbfbfc, oklch(0.9884 0.008 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-text-placeholder:   #666673;
-  --imp-color-border:        color-mix(in srgb, #d7d8de, oklch(0.8832 0.028 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-strong: color-mix(in srgb, #b6b7c0, oklch(0.7814 0.036 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-input:      color-mix(in srgb, oklch(0.98837 0.00132 286.376), oklch(0.9884 0.008 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-text-placeholder:   oklch(0.51486 0.02034 285.664);
+  --imp-color-border:        color-mix(in srgb, oklch(0.88321 0.00825 278.622), oklch(0.8832 0.028 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-strong: color-mix(in srgb, oklch(0.78138 0.01271 281.021), oklch(0.7814 0.036 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Light surfaces need far less ambient darkness, and a bright inner edge. */
   --imp-elevation-overlay: 0 12px 32px -12px rgb(9 9 11 / 0.16);
 
 
   /* WorkspaceShell surfaces */
-  --imp-shell-header-bg: color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-shell-rail-bg:   color-mix(in srgb, #f2f3f6, oklch(0.9642 0.016 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-shell-dock-bg:   color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-header-bg: color-mix(in srgb, oklch(1 0 0), oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-rail-bg:   color-mix(in srgb, oklch(0.96424 0.00414 271.369), oklch(0.9642 0.016 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-dock-bg:   color-mix(in srgb, oklch(1 0 0), oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-shell-border:    var(--imp-color-border-subtle);
   --imp-shell-text:      var(--imp-color-text);
 
   /* Agent & session states (work | wait | fail | idle) — WCAG AA verified */
-  --imp-status-work-ink:    #166534;
-  --imp-status-work-bg:     #ecfdf3;
-  --imp-status-work-border: #bbf7d0;
-  --imp-status-work-dot:    #16a34a;
+  --imp-status-work-ink:    oklch(0.44792 0.10832 151.328);
+  --imp-status-work-bg:     oklch(0.97877 0.02214 160.244);
+  --imp-status-work-border: oklch(0.92502 0.08055 155.995);
+  --imp-status-work-dot:    oklch(0.62705 0.16991 149.214);
 
-  --imp-status-wait-ink:    #92400e;
-  --imp-status-wait-bg:     #fffbeb;
-  --imp-status-wait-border: #fde68a;
-  --imp-status-wait-dot:    #d97706;
+  --imp-status-wait-ink:    oklch(0.4732 0.1247 46.2);
+  --imp-status-wait-bg:     oklch(0.98688 0.0214 95.277);
+  --imp-status-wait-border: oklch(0.92428 0.11513 95.746);
+  --imp-status-wait-dot:    oklch(0.66584 0.157422 58.3183);
 
-  --imp-status-fail-ink:    #991b1b;
-  --imp-status-fail-bg:     #fef2f2;
-  --imp-status-fail-border: #fecaca;
-  --imp-status-fail-dot:    #dc2626;
+  --imp-status-fail-ink:    oklch(0.44369 0.16132 26.899);
+  --imp-status-fail-bg:     oklch(0.97053 0.01295 17.38);
+  --imp-status-fail-border: oklch(0.88454 0.05926 18.334);
+  --imp-status-fail-dot:    oklch(0.5771 0.21516 27.325);
 
-  --imp-status-idle-ink:    #4b4b56;
-  --imp-status-idle-bg:     #f1f2f5;
-  --imp-status-idle-border: #dcdde3;
-  --imp-status-idle-dot:    #71717a;
+  --imp-status-idle-ink:    oklch(0.41695 0.01816 285.586);
+  --imp-status-idle-bg:     oklch(0.96124 0.00414 271.369);
+  --imp-status-idle-border: oklch(0.89851 0.00821 278.625);
+  --imp-status-idle-dot:    oklch(0.55166 0.01381 285.938);
 
   /* GateCard (confirmations & requires_panel_release money gates) */
-  --imp-gate-bg:           #ffffff;
-  --imp-gate-border:       #cbd5e1;
-  --imp-gate-accent:       #1d4ed8;
-  --imp-gate-money-bg:     #fff7ed;
-  --imp-gate-money-border: #fdba74;
-  --imp-gate-money-ink:    #9a3412;
+  --imp-gate-bg:           oklch(1 0 0);
+  --imp-gate-border:       oklch(0.86898 0.01985 252.894);
+  --imp-gate-accent:       oklch(0.4882 0.21717 264.376);
+  --imp-gate-money-bg:     oklch(0.97962 0.01577 73.684);
+  --imp-gate-money-border: oklch(0.83657 0.11654 66.29);
+  --imp-gate-money-ink:    oklch(0.4698 0.14305 37.304);
 
   /* Canvas v2 (agents & boards: blue | violet | green | amber | red | gray) */
-  --imp-canvas-bg:             #f4f5f8;
-  --imp-canvas-dot:            #d4d6de;
-  --imp-canvas-link:           #64748b;
-  --imp-canvas-link-hover:     #1d4ed8;
-  --imp-canvas-link-label-bg:  #ffffff;
-  --imp-canvas-link-label-ink: #334155;
+  --imp-canvas-bg:             oklch(0.97024 0.00413 271.37);
+  --imp-canvas-dot:            oklch(0.8769 0.01116 274.877);
+  --imp-canvas-link:           oklch(0.55439 0.04072 257.417);
+  --imp-canvas-link-hover:     oklch(0.4882 0.21717 264.376);
+  --imp-canvas-link-label-bg:  oklch(1 0 0);
+  --imp-canvas-link-label-ink: oklch(0.3717 0.03916 257.287);
 
-  --imp-board-blue-bg:       #eff6ff;
-  --imp-board-blue-border:   #93c5fd;
-  --imp-board-violet-bg:     #f5f3ff;
-  --imp-board-violet-border: #c4b5fd;
-  --imp-board-green-bg:      #f0fdf4;
-  --imp-board-green-border:  #86efac;
-  --imp-board-amber-bg:      #fffbeb;
-  --imp-board-amber-border:  #fcd34d;
-  --imp-board-red-bg:        #fef2f2;
-  --imp-board-red-border:    #fca5a5;
-  --imp-board-gray-bg:       #f4f4f5;
-  --imp-board-gray-border:   #d4d4d8;
+  --imp-board-blue-bg:       oklch(0.97048 0.01418 254.604);
+  --imp-board-blue-border:   oklch(0.80907 0.0956 251.813);
+  --imp-board-violet-bg:     oklch(0.96914 0.01606 293.756);
+  --imp-board-violet-border: oklch(0.81116 0.10129 293.571);
+  --imp-board-green-bg:      oklch(0.98193 0.01806 155.826);
+  --imp-board-green-border:  oklch(0.87116 0.13627 154.449);
+  --imp-board-amber-bg:      oklch(0.98688 0.0214 95.277);
+  --imp-board-amber-border:  oklch(0.87897 0.15342 91.605);
+  --imp-board-red-bg:        oklch(0.97053 0.01295 17.38);
+  --imp-board-red-border:    oklch(0.80769 0.10349 19.571);
+  --imp-board-gray-bg:       oklch(0.96743 0.00133 286.375);
+  --imp-board-gray-border:   oklch(0.87111 0.00545 286.286);
 
   /* DiffView */
-  --imp-diff-add-bg:   #ecfdf3;
-  --imp-diff-add-ink:  #14532d;
-  --imp-diff-del-bg:   #fef2f2;
-  --imp-diff-del-ink:  #7f1d1d;
-  --imp-diff-hunk-bg:  #eff6ff;
-  --imp-diff-hunk-ink: #1e3a8a;
+  --imp-diff-add-bg:   oklch(0.97877 0.02214 160.244);
+  --imp-diff-add-ink:  oklch(0.39253 0.08962 152.535);
+  --imp-diff-del-bg:   oklch(0.97053 0.01295 17.38);
+  --imp-diff-del-ink:  oklch(0.39584 0.13307 25.723);
+  --imp-diff-hunk-bg:  oklch(0.97048 0.01418 254.604);
+  --imp-diff-hunk-ink: oklch(0.37906 0.13776 265.522);
 
   /* MessageFeed */
-  --imp-msg-user-bg:     #eff6ff;
-  --imp-msg-user-border: #bfdbfe;
-  --imp-msg-agent-bg:    #ffffff;
-  --imp-msg-agent-border:#e2e3e8;
-  --imp-msg-tool-bg:     #f4f5f7;
-  --imp-msg-tool-border: #e2e3e8;
+  --imp-msg-user-bg:     oklch(0.97048 0.01418 254.604);
+  --imp-msg-user-border: oklch(0.88234 0.05706 254.128);
+  --imp-msg-agent-bg:    oklch(1 0 0);
+  --imp-msg-agent-border:oklch(0.9165 0.00683 277.157);
+  --imp-msg-tool-bg:     oklch(0.96995 0.00287 264.542);
+  --imp-msg-tool-border: oklch(0.9165 0.00683 277.157);
 
   /* Tier 3 — Component escape hatches */
   --imp-progress-track: rgb(from var(--imp-color-surface-2) r g b / 0.6);
@@ -498,8 +498,8 @@
   --imp-code-bg: rgb(from var(--imp-color-surface-2) r g b / 0.5);
 
   /* Terminal palette (xterm / PTY surfaces) */
-  --imp-term-bg:        #fafafa;
-  --imp-term-fg:        #18181b;
+  --imp-term-bg:        oklch(0.9851 0 0);
+  --imp-term-fg:        oklch(0.21033 0.00586 285.885);
   --imp-term-cursor:    var(--imp-color-primary);
   --imp-term-selection: rgb(from var(--imp-color-primary) r g b / 0.22);
 }
@@ -543,100 +543,100 @@
 
   --imp-color-text:                  var(--imp-gray-50);
   --imp-color-text-muted:            var(--imp-gray-400);
-  --imp-color-text-subtle:           #8e8e98;
+  --imp-color-text-subtle:           oklch(0.64995 0.01472 285.983);
 
   /* border-subtle MUST stay lighter than surface-2 (--imp-gray-800), otherwise
    * a card's hairline is the same colour as the card and disappears. */
-  --imp-color-border-subtle: color-mix(in srgb, #32323a, oklch(0.3203 0.040 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-subtle: color-mix(in srgb, oklch(0.32033 0.0141 285.577), oklch(0.3203 0.040 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-border:        color-mix(in srgb, var(--imp-gray-700), oklch(0.3703 0.048 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-strong: color-mix(in srgb, #56565f, oklch(0.4564 0.055 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-strong: color-mix(in srgb, oklch(0.45638 0.0145 285.811), oklch(0.4564 0.055 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Card palette — a deep near-black card on the page black, separated by a
    * whisper-thin hairline rather than by shadow. Quiet, modern, legible. */
-  --imp-color-surface-card:      color-mix(in srgb, #141415, oklch(0.1917 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-card:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-card-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-surface-card:      color-mix(in srgb, oklch(0.19168 0.00199 286.21), oklch(0.1917 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card:       color-mix(in srgb, oklch(0.2286 0.0096 285.62), oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-card-hover: color-mix(in srgb, oklch(0.28833 0.01449 285.455), oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
   /* Fields read as wells sunk into the card. */
   --imp-color-surface-input:      color-mix(in srgb, hsl(240 6% 5% / 1), oklch(0.1553 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-text-placeholder:   hsl(240 5% 50% / 1);
 
   /* WorkspaceShell surfaces */
-  --imp-shell-header-bg: color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-shell-rail-bg:   color-mix(in srgb, #0d0d10, oklch(0.1605 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-shell-dock-bg:   color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-header-bg: color-mix(in srgb, oklch(0.17853 0.00407 285.981), oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-rail-bg:   color-mix(in srgb, oklch(0.16048 0.00628 285.671), oklch(0.1605 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-shell-dock-bg:   color-mix(in srgb, oklch(0.17853 0.00407 285.981), oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-shell-border:    var(--imp-color-border-subtle);
   --imp-shell-text:      var(--imp-color-text);
 
   /* Agent & session states (work | wait | fail | idle) — WCAG AA verified */
-  --imp-status-work-ink:    #86efac;
-  --imp-status-work-bg:     #0d261a;
-  --imp-status-work-border: #1e4d33;
-  --imp-status-work-dot:    #4ade80;
+  --imp-status-work-ink:    oklch(0.87116 0.13627 154.449);
+  --imp-status-work-bg:     oklch(0.24441 0.03904 160.625);
+  --imp-status-work-border: oklch(0.37956 0.06845 156.615);
+  --imp-status-work-dot:    oklch(0.80035 0.18206 151.711);
 
-  --imp-status-wait-ink:    #fde68a;
-  --imp-status-wait-bg:     #2a200a;
-  --imp-status-wait-border: #5c4314;
-  --imp-status-wait-dot:    #facc15;
+  --imp-status-wait-ink:    oklch(0.92428 0.11513 95.746);
+  --imp-status-wait-bg:     oklch(0.24977 0.03829 84.845);
+  --imp-status-wait-border: oklch(0.40082 0.07092 79.632);
+  --imp-status-wait-dot:    oklch(0.860559 0.173115 91.9357);
 
-  --imp-status-fail-ink:    #fca5a5;
-  --imp-status-fail-bg:     #2c1012;
-  --imp-status-fail-border: #632227;
-  --imp-status-fail-dot:    #f87171;
+  --imp-status-fail-ink:    oklch(0.80769 0.10349 19.571);
+  --imp-status-fail-bg:     oklch(0.21744 0.04633 17.295);
+  --imp-status-fail-border: oklch(0.35192 0.09409 18.818);
+  --imp-status-fail-dot:    oklch(0.71063 0.16615 22.216);
 
-  --imp-status-idle-ink:    #b4b4be;
-  --imp-status-idle-bg:     #1c1c21;
-  --imp-status-idle-border: #32323a;
-  --imp-status-idle-dot:    #71717a;
+  --imp-status-idle-ink:    oklch(0.773 0.01408 286.066);
+  --imp-status-idle-bg:     oklch(0.2286 0.0096 285.62);
+  --imp-status-idle-border: oklch(0.32033 0.0141 285.577);
+  --imp-status-idle-dot:    oklch(0.55166 0.01381 285.938);
 
   /* GateCard (confirmations & requires_panel_release money gates) */
-  --imp-gate-bg:           #14161c;
-  --imp-gate-border:       #2b3447;
-  --imp-gate-accent:       #60a5fa;
-  --imp-gate-money-bg:     #29180d;
-  --imp-gate-money-border: #6b3b17;
-  --imp-gate-money-ink:    #fdba74;
+  --imp-gate-bg:           oklch(0.2008 0.01242 270.73);
+  --imp-gate-border:       oklch(0.32527 0.03614 264.808);
+  --imp-gate-accent:       oklch(0.71374 0.14338 254.624);
+  --imp-gate-money-bg:     oklch(0.22858 0.03373 53.177);
+  --imp-gate-money-border: oklch(0.40492 0.08339 54.285);
+  --imp-gate-money-ink:    oklch(0.83657 0.11654 66.29);
 
   /* Canvas v2 (agents & boards: blue | violet | green | amber | red | gray) */
-  --imp-canvas-bg:             #0b0b0e;
-  --imp-canvas-dot:            #24242b;
-  --imp-canvas-link:           #71717a;
-  --imp-canvas-link-hover:     #60a5fa;
-  --imp-canvas-link-label-bg:  #141418;
-  --imp-canvas-link-label-ink: #d4d4d8;
+  --imp-canvas-bg:             oklch(0.15102 0.00638 285.611);
+  --imp-canvas-dot:            oklch(0.26329 0.01297 285.475);
+  --imp-canvas-link:           oklch(0.55166 0.01381 285.938);
+  --imp-canvas-link-hover:     oklch(0.71374 0.14338 254.624);
+  --imp-canvas-link-label-bg:  oklch(0.19306 0.008 285.626);
+  --imp-canvas-link-label-ink: oklch(0.87111 0.00545 286.286);
 
-  --imp-board-blue-bg:       #0f1b2e;
-  --imp-board-blue-border:   #254878;
-  --imp-board-violet-bg:     #1c152e;
-  --imp-board-violet-border: #463278;
-  --imp-board-green-bg:      #0d2419;
-  --imp-board-green-border:  #1e5237;
-  --imp-board-amber-bg:      #261c0b;
-  --imp-board-amber-border:  #594115;
-  --imp-board-red-bg:        #291114;
-  --imp-board-red-border:    #63242a;
-  --imp-board-gray-bg:       #18181c;
-  --imp-board-gray-border:   #32323a;
+  --imp-board-blue-bg:       oklch(0.2217 0.0412 259.27);
+  --imp-board-blue-border:   oklch(0.40072 0.09102 256.803);
+  --imp-board-violet-bg:     oklch(0.21833 0.04827 294.991);
+  --imp-board-violet-border: oklch(0.37804 0.11475 293.307);
+  --imp-board-green-bg:      oklch(0.2376 0.0364 161.02);
+  --imp-board-green-border:  oklch(0.39527 0.07243 157.775);
+  --imp-board-amber-bg:      oklch(0.23395 0.03253 79.375);
+  --imp-board-amber-border:  oklch(0.39258 0.067935 79.3455);
+  --imp-board-red-bg:        oklch(0.21473 0.04 13.099);
+  --imp-board-red-border:    oklch(0.35557 0.09128 17.314);
+  --imp-board-gray-bg:       oklch(0.21079 0.00782 285.71);
+  --imp-board-gray-border:   oklch(0.32033 0.0141 285.577);
 
   /* DiffView */
-  --imp-diff-add-bg:   #0d261a;
-  --imp-diff-add-ink:  #86efac;
-  --imp-diff-del-bg:   #2c1012;
-  --imp-diff-del-ink:  #fca5a5;
-  --imp-diff-hunk-bg:  #121d33;
-  --imp-diff-hunk-ink: #93c5fd;
+  --imp-diff-add-bg:   oklch(0.24441 0.03904 160.625);
+  --imp-diff-add-ink:  oklch(0.87116 0.13627 154.449);
+  --imp-diff-del-bg:   oklch(0.21744 0.04633 17.295);
+  --imp-diff-del-ink:  oklch(0.80769 0.10349 19.571);
+  --imp-diff-hunk-bg:  oklch(0.23287 0.04559 263.149);
+  --imp-diff-hunk-ink: oklch(0.80907 0.0956 251.813);
 
   /* MessageFeed */
-  --imp-msg-user-bg:     #142038;
-  --imp-msg-user-border: #243b63;
-  --imp-msg-agent-bg:    #141415;
-  --imp-msg-agent-border:#23232a;
-  --imp-msg-tool-bg:     #101013;
-  --imp-msg-tool-border: #23232a;
+  --imp-msg-user-bg:     oklch(0.24593 0.04904 263.118);
+  --imp-msg-user-border: oklch(0.3546 0.07573 260.797);
+  --imp-msg-agent-bg:    oklch(0.19168 0.00199 286.21);
+  --imp-msg-agent-border:oklch(0.25913 0.01302 285.456);
+  --imp-msg-tool-bg:     oklch(0.17442 0.00615 285.745);
+  --imp-msg-tool-border: oklch(0.25913 0.01302 285.456);
 
   /* Terminal palette (xterm / PTY surfaces) */
   --imp-term-bg:        var(--imp-color-surface-0);
-  --imp-term-fg:        #f4f4f5;
+  --imp-term-fg:        oklch(0.96743 0.00133 286.375);
   --imp-term-cursor:    var(--imp-blue-500);
   --imp-term-selection: rgb(from var(--imp-blue-500) r g b / 0.30);
 }
@@ -680,90 +680,90 @@
 
     --imp-color-text:                  var(--imp-gray-50);
     --imp-color-text-muted:            var(--imp-gray-400);
-    --imp-color-text-subtle:           #8e8e98;
+    --imp-color-text-subtle:           oklch(0.64995 0.01472 285.983);
 
     /* Must match the explicit dark block exactly: border-subtle stays lighter
      * than surface-2, otherwise card hairlines vanish in OS-dark mode. */
-    --imp-color-border-subtle: color-mix(in srgb, #32323a, oklch(0.3203 0.040 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-subtle: color-mix(in srgb, oklch(0.32033 0.0141 285.577), oklch(0.3203 0.040 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
     --imp-color-border:        color-mix(in srgb, var(--imp-gray-700), oklch(0.3703 0.048 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-color-border-strong: color-mix(in srgb, #56565f, oklch(0.4564 0.055 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-strong: color-mix(in srgb, oklch(0.45638 0.0145 285.811), oklch(0.4564 0.055 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
-    --imp-color-surface-card:      color-mix(in srgb, #141415, oklch(0.1917 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-color-border-card:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-color-border-card-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-surface-card:      color-mix(in srgb, oklch(0.19168 0.00199 286.21), oklch(0.1917 0.024 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-card:       color-mix(in srgb, oklch(0.2286 0.0096 285.62), oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-card-hover: color-mix(in srgb, oklch(0.28833 0.01449 285.455), oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
     --imp-color-surface-input:      color-mix(in srgb, hsl(240 6% 5% / 1), oklch(0.1553 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
     --imp-color-text-placeholder:   hsl(240 5% 50% / 1);
 
-    --imp-shell-header-bg: color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-shell-rail-bg:   color-mix(in srgb, #0d0d10, oklch(0.1605 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-shell-dock-bg:   color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-shell-header-bg: color-mix(in srgb, oklch(0.17853 0.00407 285.981), oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-shell-rail-bg:   color-mix(in srgb, oklch(0.16048 0.00628 285.671), oklch(0.1605 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-shell-dock-bg:   color-mix(in srgb, oklch(0.17853 0.00407 285.981), oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-shell-border:    var(--imp-color-border-subtle);
   --imp-shell-text:      var(--imp-color-text);
 
-    --imp-status-work-ink:    #86efac;
-    --imp-status-work-bg:     #0d261a;
-    --imp-status-work-border: #1e4d33;
-    --imp-status-work-dot:    #4ade80;
+    --imp-status-work-ink:    oklch(0.87116 0.13627 154.449);
+    --imp-status-work-bg:     oklch(0.24441 0.03904 160.625);
+    --imp-status-work-border: oklch(0.37956 0.06845 156.615);
+    --imp-status-work-dot:    oklch(0.80035 0.18206 151.711);
 
-    --imp-status-wait-ink:    #fde68a;
-    --imp-status-wait-bg:     #2a200a;
-    --imp-status-wait-border: #5c4314;
-    --imp-status-wait-dot:    #facc15;
+    --imp-status-wait-ink:    oklch(0.92428 0.11513 95.746);
+    --imp-status-wait-bg:     oklch(0.24977 0.03829 84.845);
+    --imp-status-wait-border: oklch(0.40082 0.07092 79.632);
+    --imp-status-wait-dot:    oklch(0.860559 0.173115 91.9357);
 
-    --imp-status-fail-ink:    #fca5a5;
-    --imp-status-fail-bg:     #2c1012;
-    --imp-status-fail-border: #632227;
-    --imp-status-fail-dot:    #f87171;
+    --imp-status-fail-ink:    oklch(0.80769 0.10349 19.571);
+    --imp-status-fail-bg:     oklch(0.21744 0.04633 17.295);
+    --imp-status-fail-border: oklch(0.35192 0.09409 18.818);
+    --imp-status-fail-dot:    oklch(0.71063 0.16615 22.216);
 
-    --imp-status-idle-ink:    #b4b4be;
-    --imp-status-idle-bg:     #1c1c21;
-    --imp-status-idle-border: #32323a;
-    --imp-status-idle-dot:    #71717a;
+    --imp-status-idle-ink:    oklch(0.773 0.01408 286.066);
+    --imp-status-idle-bg:     oklch(0.2286 0.0096 285.62);
+    --imp-status-idle-border: oklch(0.32033 0.0141 285.577);
+    --imp-status-idle-dot:    oklch(0.55166 0.01381 285.938);
 
-    --imp-gate-bg:           #14161c;
-    --imp-gate-border:       #2b3447;
-    --imp-gate-accent:       #60a5fa;
-    --imp-gate-money-bg:     #29180d;
-    --imp-gate-money-border: #6b3b17;
-    --imp-gate-money-ink:    #fdba74;
+    --imp-gate-bg:           oklch(0.2008 0.01242 270.73);
+    --imp-gate-border:       oklch(0.32527 0.03614 264.808);
+    --imp-gate-accent:       oklch(0.71374 0.14338 254.624);
+    --imp-gate-money-bg:     oklch(0.22858 0.03373 53.177);
+    --imp-gate-money-border: oklch(0.40492 0.08339 54.285);
+    --imp-gate-money-ink:    oklch(0.83657 0.11654 66.29);
 
-    --imp-canvas-bg:             #0b0b0e;
-    --imp-canvas-dot:            #24242b;
-    --imp-canvas-link:           #71717a;
-    --imp-canvas-link-hover:     #60a5fa;
-    --imp-canvas-link-label-bg:  #141418;
-    --imp-canvas-link-label-ink: #d4d4d8;
+    --imp-canvas-bg:             oklch(0.15102 0.00638 285.611);
+    --imp-canvas-dot:            oklch(0.26329 0.01297 285.475);
+    --imp-canvas-link:           oklch(0.55166 0.01381 285.938);
+    --imp-canvas-link-hover:     oklch(0.71374 0.14338 254.624);
+    --imp-canvas-link-label-bg:  oklch(0.19306 0.008 285.626);
+    --imp-canvas-link-label-ink: oklch(0.87111 0.00545 286.286);
 
-    --imp-board-blue-bg:       #0f1b2e;
-    --imp-board-blue-border:   #254878;
-    --imp-board-violet-bg:     #1c152e;
-    --imp-board-violet-border: #463278;
-    --imp-board-green-bg:      #0d2419;
-    --imp-board-green-border:  #1e5237;
-    --imp-board-amber-bg:      #261c0b;
-    --imp-board-amber-border:  #594115;
-    --imp-board-red-bg:        #291114;
-    --imp-board-red-border:    #63242a;
-    --imp-board-gray-bg:       #18181c;
-    --imp-board-gray-border:   #32323a;
+    --imp-board-blue-bg:       oklch(0.2217 0.0412 259.27);
+    --imp-board-blue-border:   oklch(0.40072 0.09102 256.803);
+    --imp-board-violet-bg:     oklch(0.21833 0.04827 294.991);
+    --imp-board-violet-border: oklch(0.37804 0.11475 293.307);
+    --imp-board-green-bg:      oklch(0.2376 0.0364 161.02);
+    --imp-board-green-border:  oklch(0.39527 0.07243 157.775);
+    --imp-board-amber-bg:      oklch(0.23395 0.03253 79.375);
+    --imp-board-amber-border:  oklch(0.39258 0.067935 79.3455);
+    --imp-board-red-bg:        oklch(0.21473 0.04 13.099);
+    --imp-board-red-border:    oklch(0.35557 0.09128 17.314);
+    --imp-board-gray-bg:       oklch(0.21079 0.00782 285.71);
+    --imp-board-gray-border:   oklch(0.32033 0.0141 285.577);
 
-    --imp-diff-add-bg:   #0d261a;
-    --imp-diff-add-ink:  #86efac;
-    --imp-diff-del-bg:   #2c1012;
-    --imp-diff-del-ink:  #fca5a5;
-    --imp-diff-hunk-bg:  #121d33;
-    --imp-diff-hunk-ink: #93c5fd;
+    --imp-diff-add-bg:   oklch(0.24441 0.03904 160.625);
+    --imp-diff-add-ink:  oklch(0.87116 0.13627 154.449);
+    --imp-diff-del-bg:   oklch(0.21744 0.04633 17.295);
+    --imp-diff-del-ink:  oklch(0.80769 0.10349 19.571);
+    --imp-diff-hunk-bg:  oklch(0.23287 0.04559 263.149);
+    --imp-diff-hunk-ink: oklch(0.80907 0.0956 251.813);
 
-    --imp-msg-user-bg:     #142038;
-    --imp-msg-user-border: #243b63;
-    --imp-msg-agent-bg:    #141415;
-    --imp-msg-agent-border:#23232a;
-    --imp-msg-tool-bg:     #101013;
-    --imp-msg-tool-border: #23232a;
+    --imp-msg-user-bg:     oklch(0.24593 0.04904 263.118);
+    --imp-msg-user-border: oklch(0.3546 0.07573 260.797);
+    --imp-msg-agent-bg:    oklch(0.19168 0.00199 286.21);
+    --imp-msg-agent-border:oklch(0.25913 0.01302 285.456);
+    --imp-msg-tool-bg:     oklch(0.17442 0.00615 285.745);
+    --imp-msg-tool-border: oklch(0.25913 0.01302 285.456);
 
     --imp-term-bg:        var(--imp-color-surface-0);
-    --imp-term-fg:        #f4f4f5;
+    --imp-term-fg:        oklch(0.96743 0.00133 286.375);
     --imp-term-cursor:    var(--imp-blue-500);
     --imp-term-selection: rgb(from var(--imp-blue-500) r g b / 0.30);
   }

@@ -20,5 +20,77 @@
       "warning": [0.8606, 0.1731, 91.94],
       "focusRing": "@primary"
     }
+  },
+  "pinned": {
+    "root": {
+      "--imp-shell-header-bg": [0.1404, 0.01383, 268.455],
+      "--imp-shell-rail-bg": [0.1404, 0.01383, 268.455],
+      "--imp-shell-border": [0.21585, 0.02642, 270.894],
+      "--imp-shell-text": [0.96772, 0.00265, 286.35],
+      "--imp-shell-surface-0": [0.14039, 0.01872, 265.603],
+      "--imp-shell-surface-1": [0.17382, 0.02436, 265.199],
+      "--imp-shell-surface-2": [0.19747, 0.02745, 267.726],
+      "--imp-shell-surface-3": [0.21159, 0.03312, 267.837],
+      "--imp-shell-scrim": [0.14867, 0.01682, 259.921],
+      "--imp-shell-nav-bg": [0.15421, 0.01854, 263.232],
+      "--imp-shell-pill-bg": [0.15963, 0.02033, 265.576],
+      "--imp-shell-portal-mid": [0.16927, 0.02452, 265.157],
+      "--imp-shell-ink-white": [1, 0, 0],
+      "--imp-shell-ink-black": [0, 0, 0],
+      "--imp-shell-term-out": [0.87111, 0.00545, 286.286],
+      "--imp-shell-term-dim": [0.87111, 0.00545, 286.286],
+      "--imp-shell-term-placeholder": [0.71181, 0.01294, 286.067],
+      "--imp-shell-slate-100": [0.96826, 0.00685, 247.896],
+      "--imp-shell-slate-200": [0.92876, 0.01262, 255.508],
+      "--imp-shell-slate-300": [0.86855, 0.02161, 252.514],
+      "--imp-shell-slate-400": [0.70382, 0.04017, 256.993]
+    },
+    "light": {
+      "--imp-shell-header-bg": [1, 0, 0],
+      "--imp-shell-rail-bg": [0.97594, 0.00287, 264.542],
+      "--imp-shell-border": [0.92163, 0.01001, 267.355],
+      "--imp-shell-text": [0.14077, 0.00439, 285.823],
+      "--imp-shell-surface-0": [0.97594, 0.00287, 264.542],
+      "--imp-shell-surface-1": [1, 0, 0],
+      "--imp-shell-surface-2": [0.94873, 0.00578, 264.532],
+      "--imp-shell-surface-3": [0.92163, 0.01001, 267.355],
+      "--imp-shell-scrim": [0.97594, 0.00287, 264.542],
+      "--imp-shell-nav-bg": [1, 0, 0],
+      "--imp-shell-pill-bg": [0.94873, 0.00578, 264.532],
+      "--imp-shell-portal-mid": [0.95729, 0.00743, 260.732],
+      "--imp-shell-ink-white": [0.14077, 0.00439, 285.823],
+      "--imp-shell-ink-black": [0, 0, 0],
+      "--imp-shell-slate-100": [0.21033, 0.00586, 285.885],
+      "--imp-shell-slate-200": [0.27394, 0.00548, 286.033],
+      "--imp-shell-slate-300": [0.37032, 0.01188, 285.805],
+      "--imp-shell-slate-400": [0.44186, 0.01462, 285.786]
+    },
+    "surfaceDark": {
+      "--imp-shell-header-bg": [0.1404, 0.01383, 268.455],
+      "--imp-shell-rail-bg": [0.1404, 0.01383, 268.455],
+      "--imp-shell-border": [0.21585, 0.02642, 270.894],
+      "--imp-shell-text": [0.96772, 0.00265, 286.35],
+      "--imp-shell-surface-0": [0.14039, 0.01872, 265.603],
+      "--imp-shell-surface-1": [0.17382, 0.02436, 265.199],
+      "--imp-shell-surface-2": [0.19747, 0.02745, 267.726],
+      "--imp-shell-surface-3": [0.21159, 0.03312, 267.837],
+      "--imp-shell-scrim": [0.14867, 0.01682, 259.921],
+      "--imp-shell-nav-bg": [0.15421, 0.01854, 263.232],
+      "--imp-shell-pill-bg": [0.15963, 0.02033, 265.576],
+      "--imp-shell-portal-mid": [0.16927, 0.02452, 265.157],
+      "--imp-shell-ink-white": [1, 0, 0],
+      "--imp-shell-ink-black": [0, 0, 0],
+      "--imp-shell-slate-100": [0.96826, 0.00685, 247.896],
+      "--imp-shell-slate-200": [0.92876, 0.01262, 255.508],
+      "--imp-shell-slate-300": [0.86855, 0.02161, 252.514],
+      "--imp-shell-slate-400": [0.70382, 0.04017, 256.993],
+      "--imp-blue-300": [0.80907, 0.0956, 251.813]
+    },
+    "dark": {
+      "--imp-shell-header-bg": [0.1404, 0.01383, 268.455],
+      "--imp-shell-rail-bg": [0.1404, 0.01383, 268.455],
+      "--imp-shell-border": [0.21585, 0.02642, 270.894],
+      "--imp-shell-text": [0.96772, 0.00265, 286.35]
+    }
   }
 }

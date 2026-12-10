@@ -49,6 +49,7 @@ export const MARKERS = {
   dark: ':root,\n:root[data-theme="dark"]',
   media: '@media (prefers-color-scheme: dark)',
   osDark: ':root:not([data-theme])',
+  surfaceDark: ':root[data-theme="light"] [data-surface="dark"]',
 };
 
 /** Range of one theme block; osDark is the :root:not([data-theme]) inside the media query. */
@@ -66,7 +67,18 @@ export function fileBlocks(source, optional = false) {
     const r = themeBlockRange(source, key, optional);
     return r ? extractVars(source.slice(r.start, r.end)) : {};
   };
-  return { root: get('root'), light: get('light'), dark: get('dark'), osDark: get('osDark') };
+  const blocks = { root: get('root'), light: get('light'), dark: get('dark'), osDark: get('osDark') };
+  // a fixed-dark island inside a light page (presets/site.css); only an optional preset has it
+  if (optional) blocks.surfaceDark = get('surfaceDark');
+  return blocks;
+}
+
+/** The light theme with a preset's [data-surface="dark"] island applied (null when the preset has none). */
+export function surfaceDarkMap(baseCss, presetCss) {
+  const p = fileBlocks(presetCss, true);
+  if (!p.surfaceDark || !Object.keys(p.surfaceDark).length) return null;
+  const base = fileBlocks(baseCss);
+  return { ...base.root, ...base.light, ...p.root, ...p.light, ...p.surfaceDark };
 }
 
 /** Theme maps for tokens.css alone, or tokens.css + one preset. */

@@ -21,6 +21,11 @@
  *      every preset x light/dark: 0 violations.
  *  11. Names: every name declared by v0.4.2 tokens.css still exists, and every
  *      var(--imp-*) without a fallback points at a declared name.
+ *  12. Zero raw hex literals across all published CSS files (tokens.css,
+ *      semantic-utilities.css, theme-bridge.css, index.css, presets/*.css).
+ *  13. v0.4.2 baseline parity: every primitive scale token and presets/site.css
+ *      shell/brand colour stays within ΔE_OK <= 0.02 of v0.4.2 (scripts/v042-baseline.json).
+ *  14. Site preset shell contrast across light, dark, osDark and [data-surface="dark"].
  * Prints the weakest pair of every preset x theme.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -28,7 +33,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contrast, deltaEOK, ratioOfLums, rgb8ToHex } from './lib/color.mjs';
 import {
-  extractVars, fileBlocks, findBlock, MARKERS, parseColorToRgb, resolveToken, stripComments, themeMaps, tokenRgb,
+  extractVars, fileBlocks, findBlock, MARKERS, parseColorToRgb, resolveToken, stripComments, surfaceDarkMap, themeMaps, tokenRgb,
 } from './lib/css.mjs';
 import { generateAll } from './lib/generate.mjs';
 import {
@@ -166,6 +171,18 @@ const PRESET_ALLOWED_TOKENS = new Set([
   '--imp-shell-slate-200',
   '--imp-shell-slate-300',
   '--imp-shell-slate-400',
+  '--imp-safe-top',
+  '--imp-safe-right',
+  '--imp-safe-bottom',
+  '--imp-safe-left',
+  '--imp-mobile-header-height',
+  '--imp-mobile-tabbar-height',
+  '--imp-touch-target-min',
+  '--imp-sheet-radius',
+  '--imp-sheet-handle-w',
+  '--imp-sheet-handle-h',
+  '--imp-sheet-backdrop',
+  '--imp-sheet-shadow',
   ...['yellow', 'green', 'blue', 'red'].flatMap((hue) =>
     [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => `--imp-${hue}-${step}`),
   ),
@@ -384,11 +401,111 @@ if (existsSync(presetsDir)) {
   }
 }
 let refsChecked = 0;
-for (const rel of ['tokens.css', 'semantic-utilities.css', 'theme-bridge.css', ...(existsSync(presetsDir) ? readdirSync(presetsDir).filter((x) => x.endsWith('.css')).map((x) => `presets/${x}`) : [])]) {
+const publishedCss = [
+  'tokens.css',
+  'semantic-utilities.css',
+  'theme-bridge.css',
+  'index.css',
+  ...(existsSync(presetsDir) ? readdirSync(presetsDir).filter((x) => x.endsWith('.css')).sort().map((x) => `presets/${x}`) : []),
+];
+for (const rel of publishedCss) {
   const text = stripComments(readFileSync(resolve(root, rel), 'utf8'));
   for (const m of text.matchAll(/var\(\s*(--imp-[a-z0-9-]+)\s*\)/gi)) {
     refsChecked++;
     if (!declared.has(m[1]) && !presetDeclared.has(m[1])) fail(`names: ${rel} uses var(${m[1]}) and nothing declares it`);
+  }
+}
+
+// 12. Zero raw hex literals across all published CSS files
+let hexCheckedFiles = 0;
+let hexFound = 0;
+for (const rel of publishedCss) {
+  const text = stripComments(readFileSync(resolve(root, rel), 'utf8'));
+  hexCheckedFiles++;
+  for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    hexFound++;
+    fail(`zero-hex: ${rel} contains raw hex literal "${m[0]}"`);
+  }
+}
+
+// 13. v0.4.2 baseline parity (ΔE_OK <= 0.02 for primitives and presets/site.css)
+const baselinePath = resolve(root, 'scripts/v042-baseline.json');
+let baselineChecked = 0;
+let baselineMaxDE = { d: 0, label: 'none' };
+const baselineSummary = {};
+const recordDE = (group, label, d, limit) => {
+  baselineChecked++;
+  if (!baselineSummary[group] || d > baselineSummary[group].d) baselineSummary[group] = { d, label };
+  if (d > baselineMaxDE.d) baselineMaxDE = { d, label };
+  if (d > limit) fail(`v042-parity/${group}: ${label} ΔE_OK ${d.toFixed(4)} > ${limit}`);
+};
+if (!existsSync(baselinePath)) {
+  fail('v042-parity: scripts/v042-baseline.json is missing');
+} else {
+  const baseline = JSON.parse(readFileSync(baselinePath, 'utf8'));
+  const maxDE = baseline.maxDeltaEOK ?? 0.02;
+  for (const [token, baseRgb] of Object.entries(baseline.primitives || {})) {
+    const actualRgb = tokenRgb(baseThemes.light, token);
+    recordDE('primitives', token, deltaEOK(actualRgb, baseRgb), maxDE);
+  }
+  const sitePath = resolve(presetsDir, 'site.css');
+  if (existsSync(sitePath) && baseline.site) {
+    const siteCss = readFileSync(sitePath, 'utf8');
+    const siteMaps = themeMaps(css, siteCss);
+    const siteSurface = surfaceDarkMap(css, siteCss);
+    for (const [themeKey, map] of [
+      ['light', siteMaps.light],
+      ['dark', siteMaps.dark],
+      ['osDark', siteMaps.osDark],
+      ['surfaceDark', siteSurface],
+    ]) {
+      const refMap = baseline.site[themeKey === 'osDark' ? 'dark' : themeKey];
+      if (!refMap || !map) continue;
+      for (const [token, baseRgb] of Object.entries(refMap)) {
+        const actualRgb = tokenRgb(map, token);
+        recordDE(`site/${themeKey}`, `${themeKey}:${token}`, deltaEOK(actualRgb, baseRgb), maxDE);
+      }
+    }
+  }
+}
+
+// 14. Site preset shell contrast across light, dark, osDark and [data-surface="dark"]
+const SITE_SHELL_PAIRS = [
+  ['--imp-shell-text', '--imp-shell-header-bg', 4.5],
+  ['--imp-shell-text', '--imp-shell-rail-bg', 4.5],
+  ['--imp-shell-text', '--imp-shell-surface-0', 4.5],
+  ['--imp-shell-text', '--imp-shell-surface-1', 4.5],
+  ['--imp-shell-text', '--imp-shell-surface-2', 4.5],
+  ['--imp-shell-text', '--imp-shell-surface-3', 4.5],
+  ['--imp-shell-ink-white', '--imp-shell-surface-0', 4.5],
+  ['--imp-shell-ink-white', '--imp-shell-surface-1', 4.5],
+  ['--imp-shell-slate-100', '--imp-shell-surface-0', 4.5],
+  ['--imp-shell-slate-200', '--imp-shell-surface-1', 4.5],
+  ['--imp-shell-slate-300', '--imp-shell-surface-1', 4.5],
+  ['--imp-shell-slate-400', '--imp-shell-surface-0', 4.5],
+];
+let siteShellChecked = 0;
+const siteCssPath = resolve(presetsDir, 'site.css');
+if (existsSync(siteCssPath)) {
+  const siteCss = readFileSync(siteCssPath, 'utf8');
+  const siteMaps = themeMaps(css, siteCss);
+  const siteSurface = surfaceDarkMap(css, siteCss);
+  for (const [mode, map] of [
+    ['light', siteMaps.light],
+    ['dark', siteMaps.dark],
+    ['osDark', siteMaps.osDark],
+    ['surfaceDark', siteSurface],
+  ]) {
+    if (!map) {
+      fail(`site-shell/${mode}: missing theme map`);
+      continue;
+    }
+    for (const [fg, bg, minRatio] of SITE_SHELL_PAIRS) {
+      const ratio = contrast(tokenRgb(map, fg), tokenRgb(map, bg));
+      siteShellChecked++;
+      noteWeak('site-shell', mode, ratio, minRatio, `${fg} on ${bg}`);
+      if (ratio < minRatio) fail(`site-shell/${mode}: ${fg} on ${bg} = ${ratio.toFixed(2)}:1 < ${minRatio}:1`);
+    }
   }
 }
 
@@ -397,6 +514,8 @@ console.log('Weakest pair per target x theme (ratio / required):');
 for (const [k, v] of [...weakest].sort()) console.log(`  ${k.padEnd(14)} x${v.margin.toFixed(3)}  ${v.text}`);
 console.log('Categorical distinctness (min ΔE_OK):');
 for (const [k, v] of Object.entries(distinctMin).sort()) console.log(`  ${k.padEnd(14)} ${v.d.toFixed(3)}  ${v.pair}`);
+console.log('v0.4.2 baseline parity (max ΔE_OK):');
+for (const [k, v] of Object.entries(baselineSummary).sort()) console.log(`  ${k.padEnd(18)} ${v.d.toFixed(4)}  ${v.label}`);
 if (accentWorst) console.log(`Stress: weakest accent role x${accentWorst.m.toFixed(3)} (${accentWorst.text})`);
 
 if (failures.length > 0) {
@@ -409,5 +528,7 @@ if (failures.length > 0) {
 console.log(
   `WCAG gate OK: ${checked} matrix pairs, ${exactTokensVerified} exact tint=0 tokens, ${sweepChecked} 360° pairs, ` +
     `${targets.length - 1} preset(s), ${roleChecked} role pairs over hue x tint, ${accentRuns} stress accents (${ACCENTS.length} x presets x themes), ` +
-    `${refsChecked} var() references, ${Object.keys(darkOwn).length} dark parity tokens`,
+    `${refsChecked} var() references, ${Object.keys(darkOwn).length} dark parity tokens, ` +
+    `0 hex in ${hexCheckedFiles} CSS files, ${baselineChecked} v0.4.2 parity checks (max ΔE_OK ${baselineMaxDE.d.toFixed(4)}), ` +
+    `${siteShellChecked} site-shell pairs`,
 );

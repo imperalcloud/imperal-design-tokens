@@ -8,7 +8,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { themeBlockRange, themeMaps } from './css.mjs';
+import { splitTopLevelArgs, themeBlockRange, themeMaps } from './css.mjs';
 import { solveTheme, sweepCache } from './roles.mjs';
 
 const BEGIN = '/* @generated begin';
@@ -53,6 +53,37 @@ export function writeRegion(css, key, decls, inputRel) {
   return css.slice(0, r.start) + newBody + css.slice(r.end);
 }
 
+/**
+ * Pinned colours: calibrated values that are not solved (primitive scales, neutral
+ * bases, status/board/diff palettes, brand shell surfaces) live in the input as
+ * OKLCH numbers and are written in place, where the token is declared in the
+ * block. A plain value is replaced whole; in color-mix(in srgb, <base>, ...) only
+ * <base> is replaced, so the surface-tint lever stays as written. "dark" pins
+ * both the explicit dark block and its prefers-color-scheme twin.
+ */
+export const pinnedCss = ([l, c, h]) => `oklch(${l} ${c} ${h})`;
+
+export function writePinned(css, key, token, lch) {
+  const r = themeBlockRange(css, key, true);
+  if (!r) throw new Error(`pinned ${token}: no ${key} block`);
+  const body = css.slice(r.start, r.end);
+  const re = new RegExp(`(^|\\n)([ \\t]*${token}\\s*:\\s*)([^;]+);`);
+  const m = re.exec(body);
+  if (!m) throw new Error(`pinned ${token}: not declared in the ${key} block`);
+  const value = m[3].trim();
+  let next;
+  if (value.startsWith('color-mix(')) {
+    const args = splitTopLevelArgs(value.slice('color-mix('.length, -1));
+    args[1] = pinnedCss(lch);
+    next = `color-mix(${args.join(', ')})`;
+  } else {
+    next = pinnedCss(lch);
+  }
+  const at = m.index + m[1].length + m[2].length;
+  const newBody = body.slice(0, at) + next + body.slice(at + m[3].length);
+  return css.slice(0, r.start) + newBody + css.slice(r.end);
+}
+
 /** In memory: [{ rel, input, before, after, report, failures }] for every input file. */
 export function generateAll(root) {
   const files = new Map();
@@ -61,10 +92,22 @@ export function generateAll(root) {
   for (const { rel: inputRel, input } of loadInputs(root)) {
     const target = input.target;
     const before = read(target);
-    const maps = target === 'tokens.css' ? themeMaps(before) : themeMaps(read('tokens.css'), before);
     let after = before;
     const report = {};
     const failures = [];
+    for (const [block, pins] of Object.entries(input.pinned || {})) {
+      const keys = block === 'dark' ? ['dark', 'osDark'] : [block];
+      for (const key of keys) {
+        for (const [token, lch] of Object.entries(pins)) {
+          try {
+            after = writePinned(after, key, token, lch);
+          } catch (e) {
+            if (!(key === 'osDark' && /not declared|no osDark/.test(e.message))) failures.push(`${target}/${key}: ${e.message}`);
+          }
+        }
+      }
+    }
+    const maps = target === 'tokens.css' ? themeMaps(after) : themeMaps(read('tokens.css'), after);
     for (const theme of ['light', 'dark']) {
       const spec = input.themes && input.themes[theme];
       if (!spec) continue;
