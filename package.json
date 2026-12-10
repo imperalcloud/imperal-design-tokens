@@ -11,7 +11,8 @@
     "./index.css": "./index.css",
     "./presets/panel.css": "./presets/panel.css",
     "./presets/desktop.css": "./presets/desktop.css",
-    "./presets/site.css": "./presets/site.css"
+    "./presets/site.css": "./presets/site.css",
+    "./presets/mobile.css": "./presets/mobile.css"
   },
   "files": [
     "index.css",

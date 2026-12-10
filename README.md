@@ -4,7 +4,7 @@
 
 ### Part of Imperal - The Ecosystem for AI, Agents, and People
 
-**One source of colors, type, spacing, motion and themes for every Imperal surface: the web workspace, the UI kit, the site, the docs and the desktop.**
+**One source of colors, type, spacing, motion and themes for every Imperal surface: the web workspace, the UI kit, the site, the docs, the desktop and mobile.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![CSS](https://img.shields.io/badge/CSS-custom%20properties-264de4?logo=css3&logoColor=white)](tokens.css)
@@ -28,7 +28,7 @@ This repository is the single source of truth for Imperal's look. The [Imperal w
 Install a tagged release straight from this repository:
 
 ```bash
-npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.4.2"
+npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.5.0"
 ```
 
 ---
@@ -56,20 +56,23 @@ Or import single layers:
 | `tokens.css` | Primitive, semantic, theme, density, motion, surface-tint, terminal (`--imp-term-*`) and component tokens |
 | `semantic-utilities.css` | Shared semantic utility classes used by the UI kit components |
 | `theme-bridge.css` | A compatibility bridge for host-surface variables |
-| `presets/panel.css`, `presets/desktop.css`, `presets/site.css` | Starter presets for each surface |
+| `presets/panel.css`, `presets/desktop.css`, `presets/mobile.css`, `presets/site.css` | Starter presets for each surface |
+| `inputs/base.json`, `inputs/site.json` | OKLCH / primitive seeds used by `npm run generate` to solve role colours |
 | `index.css` | Imports `tokens.css`, `semantic-utilities.css` and `theme-bridge.css` |
 
 ---
 
 ## 🎨 Presets: five levers
 
-A preset may set only five levers (checked by `npm test`, which runs `scripts/check-contrast.mjs`):
+A preset may set only five levers (checked by `npm test`, which runs `npm run check:generated && npm run check:contrast`):
 
-1. **Accent:** `--imp-color-primary`, `--imp-color-primary-hover`, `--imp-color-accent`, `--imp-color-text-on-primary`, `--imp-color-text-on-primary-hover`
+1. **Accent:** `--imp-color-primary`, `--imp-color-primary-hover`, `--imp-color-accent`, `--imp-color-info`, `--imp-color-focus-ring`, `--imp-color-text-on-primary`, `--imp-color-text-on-primary-hover`
 2. **Density:** `--imp-density-factor` (`0.80..1.20`)
 3. **Radius:** `--imp-radius-scale` (`0.50..1.50`)
 4. **Heading font:** `--imp-font-heading`
 5. **Surface tint:** `--imp-surface-hue` (`0..360`), `--imp-surface-tint` (`0..1`), mixed with `color-mix(in srgb, <base>, oklch(L Cmax hue) calc(clamp(0, tint, 1) * 100%))`, so `tint = 0` keeps every base color exactly and `tint = 1` keeps WCAG AA contrast across all 360° hues.
+
+Edit numeric seeds in `inputs/*.json` and run `npm run generate` to regenerate the `@generated` role blocks; `npm test` fails if generated blocks are stale, any contrast/ΔE_OK/focus-offset/stress-accent check fails, or a public token name disappears.
 
 Import a preset after the base tokens:
 

@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * @imperal/design-tokens — Preset: webbee-mobile (iOS & Android Tauri v2)
+ * ───────────────────────────────────────────────────────────────────────────
+ * Shared visual grammar with Imperal Panel & Webbee Desktop, tuned for
+ * mobile touch ergonomics (44px+ touch targets, comfortable card rhythm,
+ * crisp rounded surfaces) using ONLY the 5 canonical preset levers.
+ *
+ * Allowed levers only (enforced by scripts/check-contrast.mjs):
+ *   1. Accent       — inherited from canonical tokens.css (Imperal blue)
+ *   2. Density      — 1.08 (touch-comfortable spacing within [0.80, 1.20])
+ *   3. Radius       — 1.15 (tactile mobile corners within [0.50, 1.50])
+ *   4. Heading font — var(--imp-font-sans) (Geist)
+ *   5. Surface tint — hue 285.8, tint 0 (exact neutral parity with Desktop)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --imp-density-factor: 1.08;
+  --imp-radius-scale: 1.15;
+  --imp-font-heading: var(--imp-font-sans);
+  --imp-surface-hue: 285.8;
+  --imp-surface-tint: 0;
+}
