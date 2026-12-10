@@ -1,0 +1,24 @@
+{
+  "target": "presets/site.css",
+  "about": "imperal.io accent lever: signature blue primary with Imperal gold hover/accent. OKLCH seeds of the calibrated prod colours; the solver keeps them where they already pass.",
+  "themes": {
+    "light": {
+      "primary": [0.5461, 0.2152, 262.88],
+      "primaryHover": [0.5538, 0.1207, 66.44],
+      "accent": [0.5538, 0.1207, 66.44],
+      "info": [0.5461, 0.2152, 262.88],
+      "success": [0.5273, 0.1371, 150.07],
+      "warning": [0.5538, 0.1207, 66.44],
+      "focusRing": "@primary"
+    },
+    "dark": {
+      "primary": [0.5461, 0.2152, 262.88],
+      "primaryHover": [0.7952, 0.1617, 86.05],
+      "accent": [0.7952, 0.1617, 86.05],
+      "info": [0.8091, 0.0956, 251.81],
+      "success": [0.8003, 0.1821, 151.71],
+      "warning": [0.8606, 0.1731, 91.94],
+      "focusRing": "@primary"
+    }
+  }
+}

@@ -77,14 +77,17 @@
 }
 
 :root[data-theme="light"] {
-  --imp-color-primary:               #2563eb;
-  --imp-color-primary-hover:         #a16207;
-  --imp-color-accent:                #a16207;
-  --imp-color-success:               #15803d;
-  --imp-color-warning:               #a16207;
-  --imp-color-info:                  #2563eb;
-  --imp-color-text-on-primary:       #ffffff;
-  --imp-color-text-on-primary-hover: #ffffff;
+  /* @generated begin: scripts/generate-tokens.mjs <- inputs/site.json (edit the input, not these lines) */
+  --imp-color-primary:               oklch(0.5461 0.2152 262.88);
+  --imp-color-text-on-primary:       oklch(1 0 0);
+  --imp-color-primary-hover:         oklch(0.5538 0.1207 66.44);
+  --imp-color-text-on-primary-hover: oklch(1 0 0);
+  --imp-color-accent:                oklch(0.5538 0.1207 66.44);
+  --imp-color-info:                  oklch(0.5461 0.2152 262.88);
+  --imp-color-success:               oklch(0.5273 0.1371 150.07);
+  --imp-color-warning:               oklch(0.5538 0.1207 66.44);
+  --imp-color-focus-ring:            oklch(0.5461 0.2152 262.88);
+  /* @generated end */
 
   /* Light-mode shell chrome & stage surfaces (header, rail, hero/panel chrome).
    * --imp-shell-text switches to dark ink for WCAG AA on light header/rail;
@@ -156,14 +159,18 @@
 
 :root,
 :root[data-theme="dark"] {
-  --imp-color-primary:               #2563eb;
-  --imp-color-primary-hover:         #eab308;
-  --imp-color-accent:                #eab308;
-  --imp-color-success:               #4ade80;
-  --imp-color-warning:               #facc15;
-  --imp-color-info:                  #93c5fd;
-  --imp-color-text-on-primary:       #ffffff;
-  --imp-color-text-on-primary-hover: #09090b;
+  /* @generated begin: scripts/generate-tokens.mjs <- inputs/site.json (edit the input, not these lines) */
+  --imp-color-primary:               oklch(0.5461 0.2152 262.88);
+  --imp-color-text-on-primary:       oklch(1 0 0);
+  --imp-color-primary-hover:         oklch(0.7952 0.1617 86.05);
+  --imp-color-text-on-primary-hover: var(--imp-gray-950);
+  --imp-color-accent:                oklch(0.7952 0.1617 86.05);
+  --imp-color-info:                  oklch(0.8091 0.0956 251.81);
+  --imp-color-success:               oklch(0.8003 0.1821 151.71);
+  --imp-color-warning:               oklch(0.8606 0.1731 91.94);
+  --imp-color-focus-ring:            oklch(0.5599 0.2152 262.88);
+  /* @generated end */
+
   --imp-shell-header-bg:             #07090f;
   --imp-shell-rail-bg:               #07090f;
   --imp-shell-border:                #151926;
@@ -172,14 +179,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --imp-color-primary:               #2563eb;
-    --imp-color-primary-hover:         #eab308;
-    --imp-color-accent:                #eab308;
-    --imp-color-success:               #4ade80;
-    --imp-color-warning:               #facc15;
-    --imp-color-info:                  #93c5fd;
-    --imp-color-text-on-primary:       #ffffff;
-    --imp-color-text-on-primary-hover: #09090b;
+    /* @generated begin: scripts/generate-tokens.mjs <- inputs/site.json (edit the input, not these lines) */
+    --imp-color-primary:               oklch(0.5461 0.2152 262.88);
+    --imp-color-text-on-primary:       oklch(1 0 0);
+    --imp-color-primary-hover:         oklch(0.7952 0.1617 86.05);
+    --imp-color-text-on-primary-hover: var(--imp-gray-950);
+    --imp-color-accent:                oklch(0.7952 0.1617 86.05);
+    --imp-color-info:                  oklch(0.8091 0.0956 251.81);
+    --imp-color-success:               oklch(0.8003 0.1821 151.71);
+    --imp-color-warning:               oklch(0.8606 0.1731 91.94);
+    --imp-color-focus-ring:            oklch(0.5599 0.2152 262.88);
+    /* @generated end */
+
     --imp-shell-header-bg:             #07090f;
     --imp-shell-rail-bg:               #07090f;
     --imp-shell-border:                #151926;

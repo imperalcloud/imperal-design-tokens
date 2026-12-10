@@ -152,7 +152,7 @@
   --imp-z-toast:    1060;
 
   /* Opacity */
-  --imp-opacity-disabled: 0.5;
+  --imp-opacity-disabled: 0.5;   /* disabled controls are exempt from the 4.5:1 / 3:1 contrast minimums (WCAG 1.4.3, 1.4.11: "part of an inactive user interface component"); the gate does not check them */
   --imp-opacity-hover:    0.08;
   --imp-opacity-overlay:  0.6;
 
@@ -341,13 +341,34 @@
 
 /* ─── Tier 2 — Semantic (LIGHT — explicit opt-in via data-theme="light") ──── */
 :root[data-theme="light"] {
-  --imp-color-primary:       var(--imp-blue-600);
-  --imp-color-primary-hover: var(--imp-blue-700);
-  --imp-color-accent:        var(--imp-blue-600);
-  --imp-color-success:       var(--imp-green-700);
-  --imp-color-warning:       #a16207;
-  --imp-color-danger:        var(--imp-red-600);
-  --imp-color-info:          var(--imp-blue-600);
+  /* @generated begin: scripts/generate-tokens.mjs <- inputs/base.json (edit the input, not these lines) */
+  --imp-color-primary:               var(--imp-blue-600);
+  --imp-color-text-on-primary:       oklch(1 0 0);
+  --imp-color-primary-hover:         var(--imp-blue-700);
+  --imp-color-text-on-primary-hover: oklch(1 0 0);
+  --imp-color-accent:                var(--imp-blue-600);
+  --imp-color-info:                  var(--imp-blue-600);
+  --imp-color-success:               var(--imp-green-700);
+  --imp-color-warning:               oklch(0.5538 0.1207 66.44);
+  --imp-color-danger:                oklch(0.5756 0.2152 27.33);
+  --imp-color-focus-ring:            oklch(0.5461 0.2152 262.88);
+  --imp-color-border-input:          color-mix(in srgb, oklch(0.6493 0.0082 278.63), oklch(0.6396 0.0260 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-input-hover:    color-mix(in srgb, oklch(0.5693 0.0082 278.63), oklch(0.5596 0.0320 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-board-blue-ink:              oklch(0.4244 0.1809 265.64);
+  --imp-board-violet-ink:            oklch(0.4320 0.2106 292.76);
+  --imp-board-green-ink:             oklch(0.4479 0.1083 151.33);
+  --imp-board-amber-ink:             oklch(0.4732 0.1247 46.20);
+  --imp-board-red-ink:               oklch(0.4199 0.1613 26.90);
+  --imp-board-gray-ink:              oklch(0.3703 0.0119 285.81);
+  --imp-chart-series-1:              var(--imp-blue-500);
+  --imp-chart-series-2:              oklch(0.6293 0.1750 149.58);
+  --imp-chart-series-3:              var(--imp-red-500);
+  --imp-chart-series-4:              oklch(0.6514 0.1333 86.05);
+  --imp-chart-series-5:              var(--imp-blue-700);
+  --imp-chart-series-6:              var(--imp-green-700);
+  --imp-chart-series-7:              var(--imp-red-700);
+  --imp-chart-series-8:              var(--imp-yellow-700);
+  /* @generated end */
 
   /* Day theme — mirrors the dark theme's logic instead of inverting it.
    * The PAGE is the tinted layer and CARDS are pure white, so a card reads as
@@ -369,8 +390,6 @@
   --imp-color-text:                  #18181b;
   --imp-color-text-muted:            #4b4b56;
   --imp-color-text-subtle:           #62626f;
-  --imp-color-text-on-primary:       #ffffff;
-  --imp-color-text-on-primary-hover: #ffffff;
 
   --imp-color-border-subtle: color-mix(in srgb, #e6e7ea, oklch(0.9281 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
@@ -382,8 +401,6 @@
 
   /* Day mirror: the well is faintly tinted against the white card. */
   --imp-color-surface-input:      color-mix(in srgb, #fbfbfc, oklch(0.9884 0.008 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-input:       color-mix(in srgb, #dcdde3, oklch(0.8980 0.026 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-input-hover: color-mix(in srgb, #c9cad2, oklch(0.8406 0.032 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-text-placeholder:   #666673;
   --imp-color-border:        color-mix(in srgb, #d7d8de, oklch(0.8832 0.028 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-border-strong: color-mix(in srgb, #b6b7c0, oklch(0.7814 0.036 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
@@ -391,7 +408,6 @@
   /* Light surfaces need far less ambient darkness, and a bright inner edge. */
   --imp-elevation-overlay: 0 12px 32px -12px rgb(9 9 11 / 0.16);
 
-  --imp-color-focus-ring: rgb(from var(--imp-color-primary) r g b / 0.4);
 
   /* WorkspaceShell surfaces */
   --imp-shell-header-bg: color-mix(in srgb, #ffffff, oklch(0.9960 0.004 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
@@ -439,22 +455,16 @@
 
   --imp-board-blue-bg:       #eff6ff;
   --imp-board-blue-border:   #93c5fd;
-  --imp-board-blue-ink:      #1e40af;
   --imp-board-violet-bg:     #f5f3ff;
   --imp-board-violet-border: #c4b5fd;
-  --imp-board-violet-ink:    #5b21b6;
   --imp-board-green-bg:      #f0fdf4;
   --imp-board-green-border:  #86efac;
-  --imp-board-green-ink:     #166534;
   --imp-board-amber-bg:      #fffbeb;
   --imp-board-amber-border:  #fcd34d;
-  --imp-board-amber-ink:     #92400e;
   --imp-board-red-bg:        #fef2f2;
   --imp-board-red-border:    #fca5a5;
-  --imp-board-red-ink:       #991b1b;
   --imp-board-gray-bg:       #f4f4f5;
   --imp-board-gray-border:   #d4d4d8;
-  --imp-board-gray-ink:      #3f3f46;
 
   /* DiffView */
   --imp-diff-add-bg:   #ecfdf3;
@@ -471,16 +481,6 @@
   --imp-msg-agent-border:#e2e3e8;
   --imp-msg-tool-bg:     #f4f5f7;
   --imp-msg-tool-border: #e2e3e8;
-
-  /* Chart palette (agency-overridable) */
-  --imp-chart-series-1: var(--imp-blue-500);
-  --imp-chart-series-2: var(--imp-green-500);
-  --imp-chart-series-3: var(--imp-red-500);
-  --imp-chart-series-4: var(--imp-yellow-500);
-  --imp-chart-series-5: var(--imp-blue-700);
-  --imp-chart-series-6: var(--imp-green-700);
-  --imp-chart-series-7: var(--imp-red-700);
-  --imp-chart-series-8: var(--imp-yellow-700);
 
   /* Tier 3 — Component escape hatches */
   --imp-progress-track: rgb(from var(--imp-color-surface-2) r g b / 0.6);
@@ -507,13 +507,34 @@
 /* ─── Dark — DEFAULT theme (also explicit data-theme="dark") ──────────── */
 :root,
 :root[data-theme="dark"] {
-  --imp-color-primary:       var(--imp-blue-600);
-  --imp-color-primary-hover: var(--imp-blue-700);
-  --imp-color-accent:        var(--imp-blue-400);
-  --imp-color-success:       var(--imp-green-400);
-  --imp-color-warning:       var(--imp-yellow-400);
-  --imp-color-danger:        var(--imp-red-400);
-  --imp-color-info:          var(--imp-blue-300);
+  /* @generated begin: scripts/generate-tokens.mjs <- inputs/base.json (edit the input, not these lines) */
+  --imp-color-primary:               var(--imp-blue-600);
+  --imp-color-text-on-primary:       oklch(1 0 0);
+  --imp-color-primary-hover:         oklch(0.5196 0.2172 264.38);
+  --imp-color-text-on-primary-hover: oklch(1 0 0);
+  --imp-color-accent:                var(--imp-blue-400);
+  --imp-color-info:                  var(--imp-blue-300);
+  --imp-color-success:               var(--imp-green-400);
+  --imp-color-warning:               var(--imp-yellow-400);
+  --imp-color-danger:                var(--imp-red-400);
+  --imp-color-focus-ring:            oklch(0.5599 0.2152 262.88);
+  --imp-color-border-input:          color-mix(in srgb, oklch(0.5071 0.0096 285.62), oklch(0.5162 0.0350 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-color-border-input-hover:    color-mix(in srgb, oklch(0.5871 0.0096 285.62), oklch(0.5962 0.0450 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+  --imp-board-blue-ink:              oklch(0.8091 0.0956 251.81);
+  --imp-board-violet-ink:            oklch(0.7717 0.1013 293.57);
+  --imp-board-green-ink:             oklch(0.8712 0.1363 154.45);
+  --imp-board-amber-ink:             oklch(0.8790 0.1534 91.61);
+  --imp-board-red-ink:               oklch(0.8077 0.1035 19.57);
+  --imp-board-gray-ink:              oklch(0.8711 0.0055 286.29);
+  --imp-chart-series-1:              var(--imp-blue-500);
+  --imp-chart-series-2:              var(--imp-green-500);
+  --imp-chart-series-3:              var(--imp-red-500);
+  --imp-chart-series-4:              var(--imp-yellow-500);
+  --imp-chart-series-5:              oklch(0.5196 0.2172 264.38);
+  --imp-chart-series-6:              var(--imp-green-700);
+  --imp-chart-series-7:              oklch(0.5294 0.1905 27.52);
+  --imp-chart-series-8:              var(--imp-yellow-700);
+  /* @generated end */
 
   --imp-color-surface-0: color-mix(in srgb, var(--imp-gray-950), oklch(0.1408 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-surface-1: color-mix(in srgb, var(--imp-gray-900), oklch(0.2103 0.026 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
@@ -523,8 +544,6 @@
   --imp-color-text:                  var(--imp-gray-50);
   --imp-color-text-muted:            var(--imp-gray-400);
   --imp-color-text-subtle:           #8e8e98;
-  --imp-color-text-on-primary:       #ffffff;
-  --imp-color-text-on-primary-hover: #ffffff;
 
   /* border-subtle MUST stay lighter than surface-2 (--imp-gray-800), otherwise
    * a card's hairline is the same colour as the card and disappears. */
@@ -540,8 +559,6 @@
 
   /* Fields read as wells sunk into the card. */
   --imp-color-surface-input:      color-mix(in srgb, hsl(240 6% 5% / 1), oklch(0.1553 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-input:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-  --imp-color-border-input-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
   --imp-color-text-placeholder:   hsl(240 5% 50% / 1);
 
   /* WorkspaceShell surfaces */
@@ -590,22 +607,16 @@
 
   --imp-board-blue-bg:       #0f1b2e;
   --imp-board-blue-border:   #254878;
-  --imp-board-blue-ink:      #93c5fd;
   --imp-board-violet-bg:     #1c152e;
   --imp-board-violet-border: #463278;
-  --imp-board-violet-ink:    #c4b5fd;
   --imp-board-green-bg:      #0d2419;
   --imp-board-green-border:  #1e5237;
-  --imp-board-green-ink:     #86efac;
   --imp-board-amber-bg:      #261c0b;
   --imp-board-amber-border:  #594115;
-  --imp-board-amber-ink:     #fcd34d;
   --imp-board-red-bg:        #291114;
   --imp-board-red-border:    #63242a;
-  --imp-board-red-ink:       #fca5a5;
   --imp-board-gray-bg:       #18181c;
   --imp-board-gray-border:   #32323a;
-  --imp-board-gray-ink:      #d4d4d8;
 
   /* DiffView */
   --imp-diff-add-bg:   #0d261a;
@@ -633,13 +644,34 @@
 /* ─── Auto mode — respect OS preference when no data-theme attribute ─────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --imp-color-primary:       var(--imp-blue-600);
-    --imp-color-primary-hover: var(--imp-blue-700);
-    --imp-color-accent:        var(--imp-blue-400);
-    --imp-color-success:       var(--imp-green-400);
-    --imp-color-warning:       var(--imp-yellow-400);
-    --imp-color-danger:        var(--imp-red-400);
-    --imp-color-info:          var(--imp-blue-300);
+    /* @generated begin: scripts/generate-tokens.mjs <- inputs/base.json (edit the input, not these lines) */
+    --imp-color-primary:               var(--imp-blue-600);
+    --imp-color-text-on-primary:       oklch(1 0 0);
+    --imp-color-primary-hover:         oklch(0.5196 0.2172 264.38);
+    --imp-color-text-on-primary-hover: oklch(1 0 0);
+    --imp-color-accent:                var(--imp-blue-400);
+    --imp-color-info:                  var(--imp-blue-300);
+    --imp-color-success:               var(--imp-green-400);
+    --imp-color-warning:               var(--imp-yellow-400);
+    --imp-color-danger:                var(--imp-red-400);
+    --imp-color-focus-ring:            oklch(0.5599 0.2152 262.88);
+    --imp-color-border-input:          color-mix(in srgb, oklch(0.5071 0.0096 285.62), oklch(0.5162 0.0350 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-color-border-input-hover:    color-mix(in srgb, oklch(0.5871 0.0096 285.62), oklch(0.5962 0.0450 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
+    --imp-board-blue-ink:              oklch(0.8091 0.0956 251.81);
+    --imp-board-violet-ink:            oklch(0.7717 0.1013 293.57);
+    --imp-board-green-ink:             oklch(0.8712 0.1363 154.45);
+    --imp-board-amber-ink:             oklch(0.8790 0.1534 91.61);
+    --imp-board-red-ink:               oklch(0.8077 0.1035 19.57);
+    --imp-board-gray-ink:              oklch(0.8711 0.0055 286.29);
+    --imp-chart-series-1:              var(--imp-blue-500);
+    --imp-chart-series-2:              var(--imp-green-500);
+    --imp-chart-series-3:              var(--imp-red-500);
+    --imp-chart-series-4:              var(--imp-yellow-500);
+    --imp-chart-series-5:              oklch(0.5196 0.2172 264.38);
+    --imp-chart-series-6:              var(--imp-green-700);
+    --imp-chart-series-7:              oklch(0.5294 0.1905 27.52);
+    --imp-chart-series-8:              var(--imp-yellow-700);
+    /* @generated end */
 
     --imp-color-surface-0: color-mix(in srgb, var(--imp-gray-950), oklch(0.1408 0.018 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
     --imp-color-surface-1: color-mix(in srgb, var(--imp-gray-900), oklch(0.2103 0.026 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
@@ -649,8 +681,6 @@
     --imp-color-text:                  var(--imp-gray-50);
     --imp-color-text-muted:            var(--imp-gray-400);
     --imp-color-text-subtle:           #8e8e98;
-    --imp-color-text-on-primary:       #ffffff;
-    --imp-color-text-on-primary-hover: #ffffff;
 
     /* Must match the explicit dark block exactly: border-subtle stays lighter
      * than surface-2, otherwise card hairlines vanish in OS-dark mode. */
@@ -663,8 +693,6 @@
     --imp-color-border-card-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
 
     --imp-color-surface-input:      color-mix(in srgb, hsl(240 6% 5% / 1), oklch(0.1553 0.020 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-color-border-input:       color-mix(in srgb, #1c1c21, oklch(0.2286 0.035 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
-    --imp-color-border-input-hover: color-mix(in srgb, #2a2a32, oklch(0.2883 0.045 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
     --imp-color-text-placeholder:   hsl(240 5% 50% / 1);
 
     --imp-shell-header-bg: color-mix(in srgb, #111113, oklch(0.1785 0.022 var(--imp-surface-hue, 285.8)) calc(clamp(0, var(--imp-surface-tint, 0), 1) * 100%));
@@ -709,22 +737,16 @@
 
     --imp-board-blue-bg:       #0f1b2e;
     --imp-board-blue-border:   #254878;
-    --imp-board-blue-ink:      #93c5fd;
     --imp-board-violet-bg:     #1c152e;
     --imp-board-violet-border: #463278;
-    --imp-board-violet-ink:    #c4b5fd;
     --imp-board-green-bg:      #0d2419;
     --imp-board-green-border:  #1e5237;
-    --imp-board-green-ink:     #86efac;
     --imp-board-amber-bg:      #261c0b;
     --imp-board-amber-border:  #594115;
-    --imp-board-amber-ink:     #fcd34d;
     --imp-board-red-bg:        #291114;
     --imp-board-red-border:    #63242a;
-    --imp-board-red-ink:       #fca5a5;
     --imp-board-gray-bg:       #18181c;
     --imp-board-gray-border:   #32323a;
-    --imp-board-gray-ink:      #d4d4d8;
 
     --imp-diff-add-bg:   #0d261a;
     --imp-diff-add-ink:  #86efac;

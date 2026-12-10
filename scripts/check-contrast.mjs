@@ -1,330 +1,59 @@
 #!/usr/bin/env node
 /**
- * WCAG AA contrast, exactness-at-tint-0, 360° surface-tint sweep, and preset
- * allowlist gate for @imperal/design-tokens (v0.4.0+).
+ * WCAG gate for @imperal/design-tokens (v0.5.0+). Exit 1 on any violation.
  *
  * Parses tokens.css + every presets/*.css, evaluates var(), clamp(), calc(),
- * oklch(), hsl(), and color-mix(in srgb, ...), and verifies:
- *   1. Exactness at tint=0: all 16 surface/border tokens in light, dark, osDark
- *      resolve bit-for-bit to the canonical v0.3.0 HEX literals (0/255 delta).
- *   2. Base tokens WCAG AA: every ink/surface pair across light, dark, osDark
- *      (including --imp-color-text-on-primary-hover and --imp-term-*).
- *   3. Dark/osDark parity: explicit dark and prefers-color-scheme:dark match.
- *   4. 5th lever 360° sweep at tint=1.0 (0°..355° step 5°): 0 WCAG AA failures.
- *   5. Presets allowlist & contrast: every presets/*.css only declares the 5
- *      canonical levers within safe bounds, keeps dark==osDark parity, and
- *      passes every WCAG AA pair in all 3 themes.
+ * oklch(), hsl() and color-mix(in srgb, ...), and verifies:
+ *   1. Base WCAG AA matrix (light, dark, osDark).
+ *   2. Exactness at tint=0: the neutral surfaces and decorative hairlines resolve
+ *      bit-for-bit to the v0.3.0 literals (0/255 delta).
+ *   3. dark == prefers-color-scheme:dark parity.
+ *   4. 360° hue sweep at tint 1 for the surface/ink pairs.
+ *   5. Presets: allowlist, lever bounds, parity, full matrix at their tint and tint 1.
+ *   6. The @generated regions are what inputs/*.json produce (not stale, not hand-edited).
+ *   7. The role contract (scripts/lib/roles.mjs) on the CSS as written, for every
+ *      target x light/dark/osDark x hue 0..355 (5°) x surface-tint 0..1 (0.01):
+ *      text 4.5, fills/ring/input borders/charts 3, boards 4.5 + 3, text on fills 4.5.
+ *   8. Categorical colours: 6 board inks and chart series 1..6 pairwise ΔE_OK >= 0.08.
+ *   9. Focus geometry: the ring sits >= 1px off the control (the gap is the surface).
+ *  10. Formula stress: 500 seeded random accents + yellow, lime, cyan, near-white and
+ *      near-black, through the generator, re-read from the emitted CSS text, on
+ *      every preset x light/dark: 0 violations.
+ *  11. Names: every name declared by v0.4.2 tokens.css still exists, and every
+ *      var(--imp-*) without a fallback points at a declared name.
+ * Prints the weakest pair of every preset x theme.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contrast, deltaEOK, ratioOfLums, rgb8ToHex } from './lib/color.mjs';
+import {
+  extractVars, fileBlocks, findBlock, MARKERS, parseColorToRgb, resolveToken, stripComments, themeMaps, tokenRgb,
+} from './lib/css.mjs';
+import { generateAll } from './lib/generate.mjs';
+import {
+  ACCENT_KEYS, accentSeeds, DISTINCT_MIN, GENERATED_TOKENS, lumMargin, lumOf, ROLES, solveTheme, sweepCache, TEXT,
+} from './lib/roles.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(resolve(root, 'tokens.css'), 'utf8');
+const baseBlocks = fileBlocks(css);
+const baseThemes = themeMaps(css);
 
-function stripComments(source) {
-  return source.replace(/\/\*[\s\S]*?\*\//g, '');
+const failures = [];
+const fail = (msg) => failures.push(msg);
+let checked = 0;
+
+/* weakest pair per target x theme, as ratio / required */
+const weakest = new Map();
+function noteWeak(target, theme, ratio, min, text) {
+  const k = `${target} ${theme}`;
+  const margin = ratio / min;
+  const cur = weakest.get(k);
+  if (!cur || margin < cur.margin) weakest.set(k, { margin, text: `${text} = ${ratio.toFixed(2)}:1 (min ${min})` });
 }
 
-function extractVars(block) {
-  const vars = {};
-  const clean = stripComments(block);
-  const re = /(--[a-z0-9-]+)\s*:\s*([^;]+);/gi;
-  let m;
-  while ((m = re.exec(clean)) !== null) {
-    vars[m[1]] = m[2].trim();
-  }
-  return vars;
-}
-
-function findBlock(source, marker, optional = false) {
-  const idx = source.indexOf(marker);
-  if (idx === -1) {
-    if (optional) return '';
-    throw new Error(`Missing CSS block: ${marker}`);
-  }
-  const open = source.indexOf('{', idx);
-  let depth = 0;
-  for (let i = open; i < source.length; i++) {
-    if (source[i] === '{') depth++;
-    else if (source[i] === '}') {
-      depth--;
-      if (depth === 0) return source.slice(open + 1, i);
-    }
-  }
-  throw new Error(`Unclosed CSS block: ${marker}`);
-}
-
-const primitiveBlock = findBlock(css, ':root {');
-const lightBlock = findBlock(css, ':root[data-theme="light"]');
-const darkBlock = findBlock(css, ':root,\n:root[data-theme="dark"]');
-const mediaDarkOuter = findBlock(css, '@media (prefers-color-scheme: dark)');
-const mediaDarkBlock = findBlock(mediaDarkOuter, ':root:not([data-theme])');
-
-const primitives = extractVars(primitiveBlock);
-const baseThemes = {
-  light: { ...primitives, ...extractVars(lightBlock) },
-  dark: { ...primitives, ...extractVars(darkBlock) },
-  osDark: { ...primitives, ...extractVars(mediaDarkBlock) },
-};
-
-function splitTopLevelArgs(str) {
-  const parts = [];
-  let depth = 0;
-  let start = 0;
-  for (let i = 0; i < str.length; i++) {
-    const ch = str[i];
-    if (ch === '(') depth++;
-    else if (ch === ')') depth--;
-    else if (ch === ',' && depth === 0) {
-      parts.push(str.slice(start, i).trim());
-      start = i + 1;
-    }
-  }
-  parts.push(str.slice(start).trim());
-  return parts;
-}
-
-function findMatchingParen(str, openIdx) {
-  let depth = 0;
-  for (let i = openIdx; i < str.length; i++) {
-    if (str[i] === '(') depth++;
-    else if (str[i] === ')') {
-      depth--;
-      if (depth === 0) return i;
-    }
-  }
-  throw new Error(`Unclosed parenthesis in CSS expression: ${str}`);
-}
-
-function resolveVarsInExpr(map, expr, seen = new Set()) {
-  let out = expr.trim();
-  let guard = 0;
-  while (out.includes('var(')) {
-    if (++guard > 32) throw new Error(`Too many var() substitutions in: ${expr}`);
-    const idx = out.indexOf('var(');
-    const close = findMatchingParen(out, idx + 3);
-    const inner = out.slice(idx + 4, close);
-    const [varNameRaw, ...fallbackParts] = splitTopLevelArgs(inner);
-    const varName = varNameRaw.trim();
-    const fallback = fallbackParts.join(',').trim();
-    if (seen.has(varName)) throw new Error(`Circular token reference: ${varName}`);
-    let replacement = map[varName];
-    if (replacement === undefined) {
-      if (fallback) {
-        replacement = fallback;
-      } else {
-        throw new Error(`Missing token: ${varName}`);
-      }
-    } else {
-      const nextSeen = new Set(seen);
-      nextSeen.add(varName);
-      replacement = resolveVarsInExpr(map, replacement, nextSeen);
-    }
-    out = out.slice(0, idx) + replacement + out.slice(close + 1);
-  }
-  return out.trim();
-}
-
-function resolveToken(map, name, seen = new Set()) {
-  if (seen.has(name)) throw new Error(`Circular token reference: ${name}`);
-  const val = map[name];
-  if (val === undefined) throw new Error(`Missing token: ${name}`);
-  const nextSeen = new Set(seen);
-  nextSeen.add(name);
-  return resolveVarsInExpr(map, val, nextSeen);
-}
-
-function evalNumericExpr(raw) {
-  let s = raw.trim();
-  // Resolve clamp(a, b, c) recursively
-  while (s.includes('clamp(')) {
-    const idx = s.indexOf('clamp(');
-    const close = findMatchingParen(s, idx + 5);
-    const args = splitTopLevelArgs(s.slice(idx + 6, close)).map((a) => evalNumericExpr(a));
-    if (args.length !== 3) throw new Error(`Invalid clamp() in: ${raw}`);
-    const val = Math.min(Math.max(args[1], args[0]), args[2]);
-    s = s.slice(0, idx) + String(val) + s.slice(close + 1);
-  }
-  // Unwrap calc(...)
-  while (s.includes('calc(')) {
-    const idx = s.indexOf('calc(');
-    const close = findMatchingParen(s, idx + 4);
-    const inner = evalNumericExpr(s.slice(idx + 5, close));
-    s = s.slice(0, idx) + String(inner) + s.slice(close + 1);
-  }
-  const hasPercent = s.includes('%');
-  const cleaned = s.replace(/%/g, '').trim();
-  if (!/^[\d.+\-*/()\s]+$/.test(cleaned)) {
-    throw new Error(`Unsupported numeric expression: ${raw}`);
-  }
-  const value = Function(`"use strict"; return (${cleaned});`)();
-  if (typeof value !== 'number' || Number.isNaN(value)) {
-    throw new Error(`NaN numeric expression: ${raw}`);
-  }
-  return hasPercent ? value : value;
-}
-
-function linearToSrgb(c) {
-  const clamped = Math.max(0, Math.min(1, c));
-  return clamped <= 0.0031308
-    ? 12.92 * clamped
-    : 1.055 * (clamped ** (1 / 2.4)) - 0.055;
-}
-
-function oklchToRgbFloat(L, C, Hdeg) {
-  const h = (Hdeg * Math.PI) / 180;
-  const a = C * Math.cos(h);
-  const b = C * Math.sin(h);
-
-  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
-
-  const l = l_ * l_ * l_;
-  const m = m_ * m_ * m_;
-  const s = s_ * s_ * s_;
-
-  const rLin = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
-  const gLin = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
-  const bLin = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
-
-  return [
-    linearToSrgb(rLin) * 255,
-    linearToSrgb(gLin) * 255,
-    linearToSrgb(bLin) * 255,
-  ];
-}
-
-function parseColorToRgbFloat(raw) {
-  const s = raw.trim().toLowerCase();
-
-  // color-mix(in srgb, <c1> [p1%], <c2> [p2%])
-  if (s.startsWith('color-mix(')) {
-    const close = findMatchingParen(s, 9);
-    const args = splitTopLevelArgs(s.slice(10, close));
-    if (args.length !== 3) throw new Error(`Unsupported color-mix(): ${raw}`);
-    if (args[0].replace(/\s+/g, ' ') !== 'in srgb') {
-      throw new Error(`Unsupported color-mix color space "${args[0]}" in: ${raw}`);
-    }
-    const parseSide = (part) => {
-      const trimmed = part.trim();
-      // Check if trailing percentage or calc(...%) expression exists at top level
-      let depth = 0;
-      let lastSpace = -1;
-      for (let i = 0; i < trimmed.length; i++) {
-        if (trimmed[i] === '(') depth++;
-        else if (trimmed[i] === ')') depth--;
-        else if (/\s/.test(trimmed[i]) && depth === 0) lastSpace = i;
-      }
-      if (lastSpace !== -1) {
-        const tail = trimmed.slice(lastSpace + 1).trim();
-        if (tail.endsWith('%') || tail.startsWith('calc(')) {
-          const pct = evalNumericExpr(tail);
-          return { color: parseColorToRgbFloat(trimmed.slice(0, lastSpace)), pct };
-        }
-      }
-      return { color: parseColorToRgbFloat(trimmed), pct: null };
-    };
-
-    const left = parseSide(args[1]);
-    const right = parseSide(args[2]);
-    let p1;
-    let p2;
-    if (left.pct === null && right.pct === null) {
-      p1 = 50;
-      p2 = 50;
-    } else if (left.pct !== null && right.pct === null) {
-      p1 = left.pct;
-      p2 = 100 - p1;
-    } else if (left.pct === null && right.pct !== null) {
-      p2 = right.pct;
-      p1 = 100 - p2;
-    } else {
-      const sum = left.pct + right.pct;
-      p1 = sum > 0 ? (left.pct / sum) * 100 : 50;
-      p2 = sum > 0 ? (right.pct / sum) * 100 : 50;
-    }
-    const w1 = p1 / 100;
-    const w2 = p2 / 100;
-    return [
-      left.color[0] * w1 + right.color[0] * w2,
-      left.color[1] * w1 + right.color[1] * w2,
-      left.color[2] * w1 + right.color[2] * w2,
-    ];
-  }
-
-  if (s.startsWith('#')) {
-    const h = s.slice(1);
-    const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
-    if (full.length !== 6) throw new Error(`Unsupported hex color: ${raw}`);
-    const n = parseInt(full, 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-
-  const oklch = s.match(/^oklch\(\s*([^\s/]+)\s+([^\s/]+)\s+([^\s/)]+)(?:\s*\/\s*[^)]+)?\s*\)$/);
-  if (oklch) {
-    const L = oklch[1].endsWith('%') ? parseFloat(oklch[1]) / 100 : evalNumericExpr(oklch[1]);
-    const C = evalNumericExpr(oklch[2]);
-    const H = evalNumericExpr(oklch[3].replace(/deg$/, ''));
-    return oklchToRgbFloat(L, C, H);
-  }
-
-  const hsl = s.match(/^hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%(?:\s*\/\s*([\d.]+))?\s*\)$/);
-  if (hsl) {
-    const h = Number(hsl[1]) / 360;
-    const sat = Number(hsl[2]) / 100;
-    const l = Number(hsl[3]) / 100;
-    const hue2rgb = (p, q, t) => {
-      let tt = t;
-      if (tt < 0) tt += 1;
-      if (tt > 1) tt -= 1;
-      if (tt < 1 / 6) return p + (q - p) * 6 * tt;
-      if (tt < 1 / 2) return q;
-      if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
-      return p;
-    };
-    let r;
-    let g;
-    let b;
-    if (sat === 0) {
-      r = g = b = l;
-    } else {
-      const q = l < 0.5 ? l * (1 + sat) : l + sat - l * sat;
-      const p = 2 * l - q;
-      r = hue2rgb(p, q, h + 1 / 3);
-      g = hue2rgb(p, q, h);
-      b = hue2rgb(p, q, h - 1 / 3);
-    }
-    return [r * 255, g * 255, b * 255];
-  }
-
-  throw new Error(`Cannot parse color: ${raw}`);
-}
-
-function parseColorToRgb(raw) {
-  return parseColorToRgbFloat(raw).map((v) => Math.round(v));
-}
-
-function rgbToHex([r, g, b]) {
-  return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
-}
-
-function relLum([r, g, b]) {
-  return [r, g, b]
-    .map((v) => v / 255)
-    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    .reduce((acc, v, i) => acc + [0.2126, 0.7152, 0.0722][i] * v, 0);
-}
-
-function contrastRatio(rgb1, rgb2) {
-  const l1 = relLum(rgb1);
-  const l2 = relLum(rgb2);
-  const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-// Required ink/background pairs checked in EVERY theme (minRatio = 4.5 for WCAG AA normal text)
+// Required ink/background pairs checked in EVERY theme
 const PAIRS = [
   ['--imp-color-text', '--imp-color-surface-0', 4.5],
   ['--imp-color-text', '--imp-color-surface-card', 4.5],
@@ -346,16 +75,13 @@ const PAIRS = [
   ['--imp-color-success', '--imp-color-surface-card', 4.5],
   ['--imp-color-warning', '--imp-color-surface-card', 4.5],
   ['--imp-color-danger', '--imp-color-surface-card', 4.5],
-  // Agent states
   ['--imp-status-work-ink', '--imp-status-work-bg', 4.5],
   ['--imp-status-wait-ink', '--imp-status-wait-bg', 4.5],
   ['--imp-status-fail-ink', '--imp-status-fail-bg', 4.5],
   ['--imp-status-idle-ink', '--imp-status-idle-bg', 4.5],
-  // Gates
   ['--imp-color-text', '--imp-gate-bg', 4.5],
   ['--imp-gate-accent', '--imp-gate-bg', 4.5],
   ['--imp-gate-money-ink', '--imp-gate-money-bg', 4.5],
-  // Canvas & 6 board colors
   ['--imp-canvas-link-label-ink', '--imp-canvas-link-label-bg', 4.5],
   ['--imp-board-blue-ink', '--imp-board-blue-bg', 4.5],
   ['--imp-board-violet-ink', '--imp-board-violet-bg', 4.5],
@@ -363,21 +89,19 @@ const PAIRS = [
   ['--imp-board-amber-ink', '--imp-board-amber-bg', 4.5],
   ['--imp-board-red-ink', '--imp-board-red-bg', 4.5],
   ['--imp-board-gray-ink', '--imp-board-gray-bg', 4.5],
-  // Diff
   ['--imp-diff-add-ink', '--imp-diff-add-bg', 4.5],
   ['--imp-diff-del-ink', '--imp-diff-del-bg', 4.5],
   ['--imp-diff-hunk-ink', '--imp-diff-hunk-bg', 4.5],
-  // Messages
   ['--imp-color-text', '--imp-msg-user-bg', 4.5],
   ['--imp-color-text', '--imp-msg-agent-bg', 4.5],
   ['--imp-color-text', '--imp-msg-tool-bg', 4.5],
   ['--imp-color-text-muted', '--imp-msg-tool-bg', 4.5],
-  // Terminal (Tier 3)
   ['--imp-term-fg', '--imp-term-bg', 4.5],
   ['--imp-term-cursor', '--imp-term-bg', 3.0],
 ];
 
-// Canonical v0.3.0 surface & border literals — MUST match bit-for-bit at tint=0
+// v0.3.0 literals that MUST match bit-for-bit at tint=0. border-input and
+// border-input-hover left this list in v0.5.0: the solver owns them (WCAG 1.4.11).
 const EXACT_TINT0_LITERALS = {
   light: {
     '--imp-color-surface-0': '#f6f7f9',
@@ -392,8 +116,6 @@ const EXACT_TINT0_LITERALS = {
     '--imp-color-border-subtle': '#e6e7ea',
     '--imp-color-border-card': '#e2e3e8',
     '--imp-color-border-card-hover': '#c9cad2',
-    '--imp-color-border-input': '#dcdde3',
-    '--imp-color-border-input-hover': '#c9cad2',
     '--imp-color-border': '#d7d8de',
     '--imp-color-border-strong': '#b6b7c0',
   },
@@ -410,34 +132,18 @@ const EXACT_TINT0_LITERALS = {
     '--imp-color-border-subtle': '#32323a',
     '--imp-color-border-card': '#1c1c21',
     '--imp-color-border-card-hover': '#2a2a32',
-    '--imp-color-border-input': '#1c1c21',
-    '--imp-color-border-input-hover': '#2a2a32',
     '--imp-color-border': '#3f3f46',
     '--imp-color-border-strong': '#56565f',
   },
 };
 
-// Allowlist for presets/*.css (5 canonical levers + project palette/shell overrides)
 const PRESET_ALLOWED_TOKENS = new Set([
-  // Lever 1: Accent
-  '--imp-color-primary',
-  '--imp-color-primary-hover',
-  '--imp-color-accent',
-  '--imp-color-success',
-  '--imp-color-warning',
-  '--imp-color-info',
-  '--imp-color-text-on-primary',
-  '--imp-color-text-on-primary-hover',
-  // Lever 2: Density
+  ...GENERATED_TOKENS,
   '--imp-density-factor',
-  // Lever 3: Radius
   '--imp-radius-scale',
-  // Lever 4: Heading font
   '--imp-font-heading',
-  // Lever 5: Surface tint
   '--imp-surface-hue',
   '--imp-surface-tint',
-  // Shell chrome & dark stage overrides (site/panel header, rail & dark stage chrome)
   '--imp-shell-header-bg',
   '--imp-shell-rail-bg',
   '--imp-shell-dock-bg',
@@ -460,33 +166,30 @@ const PRESET_ALLOWED_TOKENS = new Set([
   '--imp-shell-slate-200',
   '--imp-shell-slate-300',
   '--imp-shell-slate-400',
-  // Project accent palette overrides (amber / emerald / blue / rose calibration, WCAG-checked below)
   ...['yellow', 'green', 'blue', 'red'].flatMap((hue) =>
     [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => `--imp-${hue}-${step}`),
   ),
 ]);
 
-const failures = [];
-let checked = 0;
-
-function checkThemeMatrix(label, themes) {
+function checkThemeMatrix(label, themes, target) {
   for (const [themeName, map] of Object.entries(themes)) {
     for (const [fg, bg, minRatio] of PAIRS) {
       const fgRaw = resolveToken(map, fg);
       const bgRaw = resolveToken(map, bg);
-      const ratio = contrastRatio(parseColorToRgb(fgRaw), parseColorToRgb(bgRaw));
+      const ratio = contrast(parseColorToRgb(fgRaw), parseColorToRgb(bgRaw));
       checked++;
+      if (target) noteWeak(target, themeName, ratio, minRatio, `${fg} on ${bg}`);
       if (ratio < minRatio) {
-        failures.push(`${label}/${themeName}: ${fg} (${fgRaw}) on ${bg} (${bgRaw}) = ${ratio.toFixed(2)}:1 < ${minRatio}:1`);
+        fail(`${label}/${themeName}: ${fg} (${fgRaw}) on ${bg} (${bgRaw}) = ${ratio.toFixed(2)}:1 < ${minRatio}:1`);
       }
     }
   }
 }
 
-// 1. Base tokens WCAG AA check
-checkThemeMatrix('base', baseThemes);
+// 1. Base matrix
+checkThemeMatrix('base', baseThemes, 'base');
 
-// 2. Exactness check at tint=0 (must match v0.3.0 HEX literals with 0/255 error)
+// 2. Exactness at tint=0 (also at a non-default hue, to prove the hue has no effect at tint 0)
 let exactTokensVerified = 0;
 for (const [themeName, expectedMap] of [
   ['light', EXACT_TINT0_LITERALS.light],
@@ -494,133 +197,217 @@ for (const [themeName, expectedMap] of [
   ['osDark', EXACT_TINT0_LITERALS.dark],
 ]) {
   for (const [token, expectedHex] of Object.entries(expectedMap)) {
-    // Also verify with a non-default hue (e.g. 265) while tint=0 to prove hue has zero drift at tint=0
     const map = { ...baseThemes[themeName], '--imp-surface-hue': '265', '--imp-surface-tint': '0' };
-    const resolved = resolveToken(map, token);
-    const actualHex = rgbToHex(parseColorToRgb(resolved));
+    const actualHex = rgb8ToHex(tokenRgb(map, token));
     exactTokensVerified++;
-    if (actualHex !== expectedHex) {
-      failures.push(`exact-tint0/${themeName}: ${token} resolved to ${actualHex}, expected ${expectedHex}`);
-    }
+    if (actualHex !== expectedHex) fail(`exact-tint0/${themeName}: ${token} resolved to ${actualHex}, expected ${expectedHex}`);
   }
 }
 
-// 3. Base parity check: explicit dark and prefers-color-scheme:dark must define identical token values
-const darkOwn = extractVars(darkBlock);
-const osDarkOwn = extractVars(mediaDarkBlock);
+// 3. dark == prefers-color-scheme:dark
+const darkOwn = baseBlocks.dark;
+const osDarkOwn = baseBlocks.osDark;
 for (const [key, val] of Object.entries(darkOwn)) {
-  if (osDarkOwn[key] !== val) {
-    failures.push(`parity: ${key} differs between dark (${val}) and prefers-color-scheme:dark (${osDarkOwn[key]})`);
-  }
+  if (osDarkOwn[key] !== val) fail(`parity: ${key} differs between dark (${val}) and prefers-color-scheme:dark (${osDarkOwn[key]})`);
 }
 for (const key of Object.keys(osDarkOwn)) {
-  if (!(key in darkOwn)) {
-    failures.push(`parity: ${key} exists in prefers-color-scheme:dark but missing in explicit dark`);
-  }
+  if (!(key in darkOwn)) fail(`parity: ${key} exists in prefers-color-scheme:dark but missing in explicit dark`);
 }
 
-// 4. 360° hue sweep at tint=1.0 across all 72 hues (0..355 step 5°) for surface/ink pairs
+// 4. 360° hue sweep at tint 1 for the surface/ink pairs
 const SURFACE_SWEEP_PAIRS = PAIRS.slice(0, 20);
 let sweepChecked = 0;
-let worstDarkSweep = Infinity;
-let worstLightSweep = Infinity;
 for (let hue = 0; hue < 360; hue += 5) {
   for (const themeName of ['light', 'dark']) {
     const map = { ...baseThemes[themeName], '--imp-surface-hue': String(hue), '--imp-surface-tint': '1' };
     for (const [fg, bg, minRatio] of SURFACE_SWEEP_PAIRS) {
-      const ratio = contrastRatio(parseColorToRgb(resolveToken(map, fg)), parseColorToRgb(resolveToken(map, bg)));
+      const ratio = contrast(tokenRgb(map, fg), tokenRgb(map, bg));
       sweepChecked++;
-      if (themeName === 'dark' && ratio < worstDarkSweep) worstDarkSweep = ratio;
-      if (themeName === 'light' && ratio < worstLightSweep) worstLightSweep = ratio;
-      if (ratio < minRatio) {
-        failures.push(`sweep-360/${themeName}/hue=${hue}: ${fg} on ${bg} = ${ratio.toFixed(2)}:1 < ${minRatio}:1`);
-      }
+      if (ratio < minRatio) fail(`sweep-360/${themeName}/hue=${hue}: ${fg} on ${bg} = ${ratio.toFixed(2)}:1 < ${minRatio}:1`);
     }
   }
 }
 
-// 5. Presets validation: allowlist, scalar bounds, dark/osDark parity, and full WCAG AA matrix
+// 5. Presets
 const presetsDir = resolve(root, 'presets');
-let presetsChecked = 0;
+const targets = [{ name: 'base', maps: baseThemes }];
 if (existsSync(presetsDir)) {
-  const presetFiles = readdirSync(presetsDir).filter((f) => f.endsWith('.css')).sort();
-  for (const file of presetFiles) {
-    presetsChecked++;
+  for (const file of readdirSync(presetsDir).filter((f) => f.endsWith('.css')).sort()) {
     const pCss = readFileSync(resolve(presetsDir, file), 'utf8');
-    const allDeclared = extractVars(pCss);
-    for (const [token, val] of Object.entries(allDeclared)) {
-      if (!PRESET_ALLOWED_TOKENS.has(token)) {
-        failures.push(`preset/${file}: forbidden token "${token}" (presets may only configure the 5 canonical levers)`);
-      }
-      if (token === '--imp-density-factor') {
+    for (const [token, val] of Object.entries(extractVars(pCss))) {
+      if (!PRESET_ALLOWED_TOKENS.has(token)) fail(`preset/${file}: forbidden token "${token}" (presets may only configure the canonical levers)`);
+      const bound = { '--imp-density-factor': [0.8, 1.2], '--imp-radius-scale': [0.5, 1.5], '--imp-surface-hue': [0, 360], '--imp-surface-tint': [0, 1] }[token];
+      if (bound) {
         const n = Number(val);
-        if (Number.isNaN(n) || n < 0.8 || n > 1.2) {
-          failures.push(`preset/${file}: --imp-density-factor=${val} outside [0.80, 1.20]`);
-        }
-      }
-      if (token === '--imp-radius-scale') {
-        const n = Number(val);
-        if (Number.isNaN(n) || n < 0.5 || n > 1.5) {
-          failures.push(`preset/${file}: --imp-radius-scale=${val} outside [0.50, 1.50]`);
-        }
-      }
-      if (token === '--imp-surface-hue') {
-        const n = Number(val);
-        if (Number.isNaN(n) || n < 0 || n > 360) {
-          failures.push(`preset/${file}: --imp-surface-hue=${val} outside [0, 360]`);
-        }
-      }
-      if (token === '--imp-surface-tint') {
-        const n = Number(val);
-        if (Number.isNaN(n) || n < 0 || n > 1) {
-          failures.push(`preset/${file}: --imp-surface-tint=${val} outside [0, 1]`);
-        }
+        if (Number.isNaN(n) || n < bound[0] || n > bound[1]) fail(`preset/${file}: ${token}=${val} outside [${bound[0]}, ${bound[1]}]`);
       }
     }
-
-    const pRoot = extractVars(findBlock(pCss, ':root {', true));
-    const pLight = extractVars(findBlock(pCss, ':root[data-theme="light"]', true));
-    const pDark = extractVars(findBlock(pCss, ':root,\n:root[data-theme="dark"]', true));
-    const pMediaOuter = findBlock(pCss, '@media (prefers-color-scheme: dark)', true);
-    const pOsDark = pMediaOuter ? extractVars(findBlock(pMediaOuter, ':root:not([data-theme])', true)) : {};
-
-    for (const [k, v] of Object.entries(pDark)) {
-      if (pOsDark[k] !== v) {
-        failures.push(`preset/${file} parity: ${k} differs between dark (${v}) and prefers-color-scheme:dark (${pOsDark[k]})`);
-      }
+    const p = fileBlocks(pCss, true);
+    for (const [k, v] of Object.entries(p.dark)) {
+      if (p.osDark[k] !== v) fail(`preset/${file} parity: ${k} differs between dark (${v}) and prefers-color-scheme:dark (${p.osDark[k]})`);
     }
-    for (const k of Object.keys(pOsDark)) {
-      if (!(k in pDark)) {
-        failures.push(`preset/${file} parity: ${k} exists in prefers-color-scheme:dark but missing in explicit dark`);
-      }
+    for (const k of Object.keys(p.osDark)) {
+      if (!(k in p.dark)) fail(`preset/${file} parity: ${k} exists in prefers-color-scheme:dark but missing in explicit dark`);
     }
-
-    const presetThemes = {
-      light: { ...baseThemes.light, ...pRoot, ...pLight },
-      dark: { ...baseThemes.dark, ...pRoot, ...pDark },
-      osDark: { ...baseThemes.osDark, ...pRoot, ...pOsDark },
-    };
-    checkThemeMatrix(`preset/${file}`, presetThemes);
-
-    // Also verify preset with tint=1.0 (upper bound of 5th lever)
-    const presetMaxTintThemes = {
-      light: { ...presetThemes.light, '--imp-surface-tint': '1' },
-      dark: { ...presetThemes.dark, '--imp-surface-tint': '1' },
-      osDark: { ...presetThemes.osDark, '--imp-surface-tint': '1' },
-    };
-    checkThemeMatrix(`preset/${file}@tint=1`, presetMaxTintThemes);
+    const maps = themeMaps(css, pCss);
+    const name = file.replace(/\.css$/, '');
+    targets.push({ name, maps });
+    checkThemeMatrix(`preset/${file}`, maps, name);
+    const atMax = Object.fromEntries(Object.entries(maps).map(([t, m]) => [t, { ...m, '--imp-surface-tint': '1' }]));
+    checkThemeMatrix(`preset/${file}@tint=1`, atMax, name);
   }
 }
+
+// 6. Generated regions are current
+const generated = generateAll(root);
+for (const g of generated) {
+  for (const f of g.failures) fail(`generate: ${f}`);
+  if (g.before !== g.after) fail(`generate: ${g.rel} differs from what ${g.input} produces (stale or hand-edited) -- run npm run generate`);
+}
+
+// 7 + 8. Role contract over the live levers, categorical distinctness
+let roleChecked = 0;
+const distinctMin = {};
+for (const t of targets) {
+  for (const theme of ['light', 'dark', 'osDark']) {
+    const map = t.maps[theme];
+    const sweep = sweepCache(map);
+    for (const role of ROLES) {
+      if (!(role.token in map)) {
+        fail(`roles/${t.name}/${theme}: ${role.token} is not declared`);
+        continue;
+      }
+      const fg = sweep(role.token);
+      for (const [bg, min] of role.bgs) {
+        const b = sweep(bg);
+        let low = null;
+        let bad = 0;
+        for (let i = 0; i < fg.length; i++) {
+          const r = ratioOfLums(lumOf(fg[i].rgb), lumOf(b[i].rgb));
+          roleChecked++;
+          if (!low || r < low.r) low = { r, i };
+          if (r < min) bad++;
+        }
+        const at = fg[low.i];
+        noteWeak(t.name, theme, low.r, min, `${role.token} on ${bg} @hue=${at.hue},tint=${at.tint}`);
+        if (bad) fail(`roles/${t.name}/${theme}: ${role.token} on ${bg} below ${min}:1 at ${bad} lever settings (worst ${low.r.toFixed(2)}:1 @hue=${at.hue},tint=${at.tint})`);
+      }
+      if (role.on) {
+        const r = contrast(tokenRgb(map, role.on), tokenRgb(map, role.token));
+        roleChecked++;
+        noteWeak(t.name, theme, r, TEXT, `${role.on} on ${role.token}`);
+        if (r < TEXT) fail(`roles/${t.name}/${theme}: ${role.on} on ${role.token} = ${r.toFixed(2)}:1 < ${TEXT}:1`);
+      }
+    }
+    for (const group of ['boards', 'chart']) {
+      const members = ROLES.filter((r) => r.group === group && r.token in map);
+      const rgbs = members.map((m) => tokenRgb(map, m.token));
+      for (let i = 0; i < rgbs.length; i++) {
+        for (let j = i + 1; j < rgbs.length; j++) {
+          const d = deltaEOK(rgbs[i], rgbs[j]);
+          const k = `${group} ${theme}`;
+          if (distinctMin[k] === undefined || d < distinctMin[k].d) distinctMin[k] = { d, pair: `${members[i].token}/${members[j].token}` };
+          if (d < DISTINCT_MIN) fail(`distinct/${t.name}/${theme}: ${members[i].token} and ${members[j].token} ΔE_OK ${d.toFixed(3)} < ${DISTINCT_MIN}`);
+        }
+      }
+    }
+  }
+}
+
+// 9. Focus geometry
+const offset = resolveToken(baseThemes.light, '--imp-focus-ring-offset');
+if (!/^\d+(\.\d+)?px$/.test(offset) || parseFloat(offset) < 1) {
+  fail(`focus: --imp-focus-ring-offset is ${offset}; the ring must sit >= 1px off the control so the gap shows the surface`);
+}
+
+// 10. Formula stress: 500 seeded random accents + the hard ones
+function mulberry32(a) {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = mulberry32(0x1e3a8a);
+const HARD = [
+  { name: 'yellow', lch: [0.88, 0.18, 95] },
+  { name: 'lime', lch: [0.88, 0.22, 130] },
+  { name: 'cyan', lch: [0.85, 0.14, 200] },
+  { name: 'near-white', lch: [0.98, 0.01, 270] },
+  { name: 'near-black', lch: [0.12, 0.01, 270] },
+];
+const ACCENTS = [...HARD, ...Array.from({ length: 500 }, (_, i) => ({ name: `random#${i}`, lch: [0.05 + rand() * 0.93, rand() * 0.32, rand() * 360] }))];
+const accentRoles = ROLES.filter((r) => ACCENT_KEYS.includes(r.key));
+let accentRuns = 0;
+let accentWorst = null;
+for (const t of targets.filter((x) => x.name !== 'base')) {
+  for (const theme of ['light', 'dark']) {
+    const sweep = sweepCache(t.maps[theme]);
+    for (const a of ACCENTS) {
+      const out = solveTheme(accentSeeds(theme, a.lch), sweep);
+      accentRuns++;
+      if (out.failures.length) {
+        fail(`stress/${t.name}/${theme}/${a.name} oklch(${a.lch.map((v) => v.toFixed(3)).join(' ')}): ${out.failures.join('; ')}`);
+        continue;
+      }
+      // re-read the colours from the emitted CSS text, not from the solver's numbers
+      const emitted = { ...t.maps[theme], ...extractVars(out.decls.map(([n, v]) => `${n}: ${v};`).join('\n')) };
+      for (const role of accentRoles) {
+        const rgb = tokenRgb(emitted, role.token);
+        const m = lumMargin(lumOf(rgb), sweep.groups(role.bgs));
+        if (!accentWorst || m < accentWorst.m) accentWorst = { m, text: `${t.name}/${theme}/${a.name}: ${role.token}` };
+        if (m < 1) fail(`stress/${t.name}/${theme}/${a.name}: ${role.token} ${rgb8ToHex(rgb)} misses its contract (x${m.toFixed(3)})`);
+        if (role.on) {
+          const r = contrast(tokenRgb(emitted, role.on), rgb);
+          if (r < TEXT) fail(`stress/${t.name}/${theme}/${a.name}: ${role.on} on ${role.token} = ${r.toFixed(2)}:1`);
+        }
+      }
+    }
+  }
+}
+
+// 11. Names
+const manifestPath = resolve(root, 'scripts/token-names.json');
+const declared = new Set([...stripComments(css).matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+if (existsSync(manifestPath)) {
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  for (const n of manifest.names) if (!declared.has(n)) fail(`names: ${n} (declared in v${manifest.version}) is gone from tokens.css`);
+} else {
+  fail('names: scripts/token-names.json is missing');
+}
+const presetDeclared = new Set();
+if (existsSync(presetsDir)) {
+  for (const f of readdirSync(presetsDir).filter((x) => x.endsWith('.css'))) {
+    for (const m of stripComments(readFileSync(resolve(presetsDir, f), 'utf8')).matchAll(/(--[a-z0-9-]+)\s*:/gi)) presetDeclared.add(m[1]);
+  }
+}
+let refsChecked = 0;
+for (const rel of ['tokens.css', 'semantic-utilities.css', 'theme-bridge.css', ...(existsSync(presetsDir) ? readdirSync(presetsDir).filter((x) => x.endsWith('.css')).map((x) => `presets/${x}`) : [])]) {
+  const text = stripComments(readFileSync(resolve(root, rel), 'utf8'));
+  for (const m of text.matchAll(/var\(\s*(--imp-[a-z0-9-]+)\s*\)/gi)) {
+    refsChecked++;
+    if (!declared.has(m[1]) && !presetDeclared.has(m[1])) fail(`names: ${rel} uses var(${m[1]}) and nothing declares it`);
+  }
+}
+
+// Report
+console.log('Weakest pair per target x theme (ratio / required):');
+for (const [k, v] of [...weakest].sort()) console.log(`  ${k.padEnd(14)} x${v.margin.toFixed(3)}  ${v.text}`);
+console.log('Categorical distinctness (min ΔE_OK):');
+for (const [k, v] of Object.entries(distinctMin).sort()) console.log(`  ${k.padEnd(14)} ${v.d.toFixed(3)}  ${v.pair}`);
+if (accentWorst) console.log(`Stress: weakest accent role x${accentWorst.m.toFixed(3)} (${accentWorst.text})`);
 
 if (failures.length > 0) {
-  console.error(`WCAG contrast / exactness / preset gate FAILED (${failures.length} issue(s)):`);
-  for (const f of failures) console.error(`  - ${f}`);
+  console.error(`WCAG gate FAILED (${failures.length} issue(s)):`);
+  for (const f of failures.slice(0, 200)) console.error(`  - ${f}`);
+  if (failures.length > 200) console.error(`  ... and ${failures.length - 200} more`);
   process.exit(1);
 }
 
 console.log(
-  `WCAG AA contrast, exactness-at-tint-0 & preset gate OK: ` +
-    `${checked} theme pairs, ${exactTokensVerified} exact tint=0 tokens (0/255 delta), ` +
-    `${sweepChecked} 360° tint=1 sweep pairs (min dark ${worstDarkSweep.toFixed(2)}:1, min light ${worstLightSweep.toFixed(2)}:1), ` +
-    `${presetsChecked} preset(s) verified, ${Object.keys(darkOwn).length} dark parity tokens`,
+  `WCAG gate OK: ${checked} matrix pairs, ${exactTokensVerified} exact tint=0 tokens, ${sweepChecked} 360° pairs, ` +
+    `${targets.length - 1} preset(s), ${roleChecked} role pairs over hue x tint, ${accentRuns} stress accents (${ACCENTS.length} x presets x themes), ` +
+    `${refsChecked} var() references, ${Object.keys(darkOwn).length} dark parity tokens`,
 );

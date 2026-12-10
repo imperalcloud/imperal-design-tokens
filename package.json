@@ -1,6 +1,6 @@
 {
   "name": "@imperal/design-tokens",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Canonical Imperal DUI design tokens, semantic utilities, presets, and theme bridge.",
   "exports": {
     ".": "./index.css",
@@ -23,8 +23,10 @@
     "NOTICE"
   ],
   "scripts": {
+    "generate": "node scripts/generate-tokens.mjs",
+    "check:generated": "node scripts/generate-tokens.mjs --check",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "test": "npm run check:contrast"
+    "test": "npm run check:generated && npm run check:contrast"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/",
