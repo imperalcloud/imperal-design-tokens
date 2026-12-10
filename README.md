@@ -28,7 +28,7 @@ This repository is the single source of truth for Imperal's look. The [Imperal w
 Install a tagged release straight from this repository:
 
 ```bash
-npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.5.0"
+npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.5.1"
 ```
 
 ---
@@ -71,6 +71,8 @@ A preset may set only five levers (checked by `npm test`, which runs `npm run ch
 3. **Radius:** `--imp-radius-scale` (`0.50..1.50`)
 4. **Heading font:** `--imp-font-heading`
 5. **Surface tint:** `--imp-surface-hue` (`0..360`), `--imp-surface-tint` (`0..1`), mixed with `color-mix(in srgb, <base>, oklch(L Cmax hue) calc(clamp(0, tint, 1) * 100%))`, so `tint = 0` keeps every base color exactly and `tint = 1` keeps WCAG AA contrast across all 360° hues.
+
+Semantic fills: `.bg-{danger,success,warning,info,accent}` (and `.bg-*-fill`) pair each role's solved `--imp-color-<role>-fill` with its own `--imp-color-text-on-<role>-fill` ink, so a filled button stays readable in every theme; `.button-danger` text uses `--imp-color-danger-soft-ink`, solved against its 16% tint.
 
 Edit numeric seeds in `inputs/*.json` and run `npm run generate` to regenerate the `@generated` role blocks; `npm test` fails if generated blocks are stale, any contrast/ΔE_OK/focus-offset/stress-accent check fails, or a public token name disappears.
 

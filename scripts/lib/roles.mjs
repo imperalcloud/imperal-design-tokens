@@ -24,6 +24,7 @@ export const DISTINCT_MIN = 0.08;
 export const HUE_STEP = 5;
 export const TINT_STEP = 0.01;
 const TINT_MARGIN = 1.02;     // a tinted endpoint keeps 2% in hand: the sRGB mix between endpoints may dip slightly
+const SOLVE_MARGIN = 1.01;    // a moved colour stops 1% inside its contract, not on the boundary (the gate still demands 1.0)
 
 const S0 = '--imp-color-surface-0';
 const S1 = '--imp-color-surface-1';
@@ -44,6 +45,21 @@ export const BG_SETS = {
 const set = (names, min) => names.map((t) => [t, min]);
 
 export const BOARDS = ['blue', 'violet', 'green', 'amber', 'red', 'gray'];
+export const FILL_ROLES = ['danger', 'success', 'warning', 'info', 'accent'];
+export const SOFT_TINT_PCT = 0.16;
+
+/**
+ * A background that is a role colour laid over a surface at pct (CSS:
+ * color-mix(in srgb, <role> pct%, transparent) painted on the surface), one entry
+ * per surface it can sit on. The tint follows the role as solved in the same run.
+ */
+function softTint(roleKey, roleToken, pct) {
+  return [S0, S1, S2, CARD, DOCK].map((over) => [{ mixRole: roleKey, token: roleToken, pct, over }, TEXT]);
+}
+
+export function bgLabel(spec) {
+  return typeof spec === 'string' ? spec : `${Math.round(spec.pct * 100)}% ${spec.token} over ${spec.over}`;
+}
 
 export const ROLES = [
   { key: 'primary', token: '--imp-color-primary', bgs: set(BG_SETS.fill, UI), on: '--imp-color-text-on-primary' },
@@ -53,6 +69,17 @@ export const ROLES = [
   { key: 'success', token: '--imp-color-success', bgs: set(BG_SETS.text, TEXT) },
   { key: 'warning', token: '--imp-color-warning', bgs: set(BG_SETS.text, TEXT) },
   { key: 'danger', token: '--imp-color-danger', bgs: set(BG_SETS.text, TEXT) },
+  // Fills: the semantic roles as a button/badge background, each with its own ink.
+  // The text roles above are solved against the page; a fill is solved like primary:
+  // >= 3:1 to the page and an ink (white or near-black, chosen) >= 4.5:1 on it.
+  ...FILL_ROLES.map((r) => ({
+    key: `${r}Fill`,
+    token: `--imp-color-${r}-fill`,
+    bgs: set(BG_SETS.fill, UI),
+    on: `--imp-color-text-on-${r}-fill`,
+  })),
+  // Text on the soft danger tint (.button-danger: danger at 16% over the surface).
+  { key: 'dangerSoftInk', token: '--imp-color-danger-soft-ink', bgs: softTint('danger', '--imp-color-danger', SOFT_TINT_PCT) },
   { key: 'focusRing', token: '--imp-color-focus-ring', bgs: set(BG_SETS.ring, UI) },
   { key: 'borderInput', token: '--imp-color-border-input', bgs: set(BG_SETS.inputBorder, UI), tinted: true },
   { key: 'borderInputHover', token: '--imp-color-border-input-hover', bgs: set(BG_SETS.inputBorder, UI), tinted: true },
@@ -70,7 +97,7 @@ export const ROLES = [
   })),
 ];
 
-export const ACCENT_KEYS = ['primary', 'primaryHover', 'accent', 'info', 'focusRing'];
+export const ACCENT_KEYS = ['primary', 'primaryHover', 'accent', 'info', 'accentFill', 'infoFill', 'focusRing'];
 export const GENERATED_TOKENS = new Set(ROLES.flatMap((r) => (r.on ? [r.token, r.on] : [r.token])));
 
 const WHITE = [255, 255, 255];
@@ -96,13 +123,13 @@ export function sweepCache(map) {
     if (!sweeps.has(name)) sweeps.set(name, sweepToken(map, name, { hueStep: HUE_STEP, tintStep: TINT_STEP }));
     return sweeps.get(name);
   };
-  sweep.groups = (bgs) => {
-    const key = JSON.stringify(bgs);
+  sweep.groups = (bgs, tints = {}) => {
+    const key = JSON.stringify(bgs) + JSON.stringify(tints);
     if (!groups.has(key)) {
       const by = new Map();
       for (const [t, min] of bgs) {
         if (!by.has(min)) by.set(min, new Set());
-        for (const e of sweep(t)) by.get(min).add(lumOf(e.rgb));
+        for (const e of bgSweep(sweep, t, tints)) by.get(min).add(lumOf(e.rgb));
       }
       groups.set(key, [...by].map(([min, s]) => ({ min, lums: Float64Array.from([...s]).sort() })));
     }
@@ -110,6 +137,13 @@ export function sweepCache(map) {
   };
   sweep.map = map;
   return sweep;
+}
+
+/** The colours a background takes over the levers: a token, or a role tint laid over a surface. */
+export function bgSweep(sweep, spec, tints = {}) {
+  if (typeof spec === 'string') return sweep(spec);
+  const tint = tints[spec.mixRole] || parseColorToRgb(resolveToken(sweep.map, spec.token));
+  return sweep(spec.over).map((e) => ({ ...e, rgb: e.rgb.map((v, i) => Math.round(tint[i] * spec.pct + v * (1 - spec.pct))) }));
 }
 
 /** Lowest ratio of luminance Y against a group, divided by the group's minimum. (>= 1 passes.) */
@@ -158,10 +192,12 @@ function seedOf(spec, map, solved) {
   throw new Error(`unreadable seed: ${JSON.stringify(spec)}`);
 }
 
-function solveRole(role, seed, sweep, extra) {
-  const groups = sweep.groups(role.bgs);
+function solveRole(role, seed, sweep, extra, tints = {}) {
+  const groups = sweep.groups(role.bgs, tints);
   const ok = (rgb, scale = 1) => lumMargin(lumOf(rgb), groups, scale) >= 1 && extra.every((f) => f(rgb));
-  const neutral = solveLightness(seed, (rgb) => ok(rgb));
+  // a seed that already passes stays put; one that must move stops SOLVE_MARGIN inside
+  const seedOk = ok(serialize(seed.l, seed.c, seed.h).rgb);
+  const neutral = solveLightness(seed, (rgb) => ok(rgb, seedOk ? 1 : SOLVE_MARGIN));
   if (!neutral) return null;
   if (!role.tinted) {
     const same = seed.token && seed.rgb && seed.rgb.every((v, i) => v === neutral.rgb[i]);
@@ -209,7 +245,8 @@ export function solveTheme(spec, sweep) {
       const prior = groupDone[role.group] || [];
       extra.push((rgb) => prior.every((p) => deltaEOK(rgb, p) >= DISTINCT_MIN));
     }
-    const res = solveRole(role, seed, sweep, extra);
+    const tints = Object.fromEntries(Object.entries(solved).map(([k, v]) => [k, v.rgb]));
+    const res = solveRole(role, seed, sweep, extra, tints);
     if (!res) {
       failures.push(`${role.token}: no lightness at hue ${seed.h.toFixed(1)} meets the contract`);
       continue;
@@ -231,6 +268,6 @@ export function solveTheme(spec, sweep) {
 export function accentSeeds(theme, [l, c, h]) {
   const cl = (x) => Math.min(0.98, Math.max(0.05, x));
   return theme === 'light'
-    ? { primary: [l, c, h], primaryHover: [cl(l - 0.07), c, h], accent: [l, c, h], info: [l, c, h], focusRing: '@primary' }
-    : { primary: [l, c, h], primaryHover: [cl(l - 0.07), c, h], accent: [cl(l + 0.12), c, h], info: [cl(l + 0.18), c * 0.8, h], focusRing: '@primary' };
+    ? { primary: [l, c, h], primaryHover: [cl(l - 0.07), c, h], accent: [l, c, h], info: [l, c, h], accentFill: '@accent', infoFill: '@info', focusRing: '@primary' }
+    : { primary: [l, c, h], primaryHover: [cl(l - 0.07), c, h], accent: [cl(l + 0.12), c, h], info: [cl(l + 0.18), c * 0.8, h], accentFill: '@accent', infoFill: '@info', focusRing: '@primary' };
 }

@@ -87,6 +87,14 @@
   --imp-color-info:                  oklch(0.5461 0.2152 262.88);
   --imp-color-success:               oklch(0.5273 0.1371 150.07);
   --imp-color-warning:               oklch(0.5538 0.1207 66.44);
+  --imp-color-success-fill:          oklch(0.5273 0.1371 150.07);
+  --imp-color-text-on-success-fill:  oklch(1 0 0);
+  --imp-color-warning-fill:          oklch(0.5538 0.1207 66.44);
+  --imp-color-text-on-warning-fill:  oklch(1 0 0);
+  --imp-color-info-fill:             oklch(0.5461 0.2152 262.88);
+  --imp-color-text-on-info-fill:     oklch(1 0 0);
+  --imp-color-accent-fill:           oklch(0.5538 0.1207 66.44);
+  --imp-color-text-on-accent-fill:   oklch(1 0 0);
   --imp-color-focus-ring:            oklch(0.5461 0.2152 262.88);
   /* @generated end */
 
@@ -169,7 +177,15 @@
   --imp-color-info:                  oklch(0.8091 0.0956 251.81);
   --imp-color-success:               oklch(0.8003 0.1821 151.71);
   --imp-color-warning:               oklch(0.8606 0.1731 91.94);
-  --imp-color-focus-ring:            oklch(0.5599 0.2152 262.88);
+  --imp-color-success-fill:          oklch(0.8003 0.1821 151.71);
+  --imp-color-text-on-success-fill:  var(--imp-gray-950);
+  --imp-color-warning-fill:          oklch(0.8606 0.1731 91.94);
+  --imp-color-text-on-warning-fill:  var(--imp-gray-950);
+  --imp-color-info-fill:             oklch(0.8091 0.0956 251.81);
+  --imp-color-text-on-info-fill:     var(--imp-gray-950);
+  --imp-color-accent-fill:           oklch(0.7952 0.1617 86.05);
+  --imp-color-text-on-accent-fill:   var(--imp-gray-950);
+  --imp-color-focus-ring:            oklch(0.5619 0.2152 262.88);
   /* @generated end */
 
   --imp-shell-header-bg:             oklch(0.1404 0.01383 268.455);
@@ -189,7 +205,15 @@
     --imp-color-info:                  oklch(0.8091 0.0956 251.81);
     --imp-color-success:               oklch(0.8003 0.1821 151.71);
     --imp-color-warning:               oklch(0.8606 0.1731 91.94);
-    --imp-color-focus-ring:            oklch(0.5599 0.2152 262.88);
+    --imp-color-success-fill:          oklch(0.8003 0.1821 151.71);
+    --imp-color-text-on-success-fill:  var(--imp-gray-950);
+    --imp-color-warning-fill:          oklch(0.8606 0.1731 91.94);
+    --imp-color-text-on-warning-fill:  var(--imp-gray-950);
+    --imp-color-info-fill:             oklch(0.8091 0.0956 251.81);
+    --imp-color-text-on-info-fill:     var(--imp-gray-950);
+    --imp-color-accent-fill:           oklch(0.7952 0.1617 86.05);
+    --imp-color-text-on-accent-fill:   var(--imp-gray-950);
+    --imp-color-focus-ring:            oklch(0.5619 0.2152 262.88);
     /* @generated end */
 
     --imp-shell-header-bg:             oklch(0.1404 0.01383 268.455);

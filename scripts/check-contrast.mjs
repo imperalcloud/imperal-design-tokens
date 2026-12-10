@@ -37,7 +37,7 @@ import {
 } from './lib/css.mjs';
 import { generateAll } from './lib/generate.mjs';
 import {
-  ACCENT_KEYS, accentSeeds, DISTINCT_MIN, GENERATED_TOKENS, lumMargin, lumOf, ROLES, solveTheme, sweepCache, TEXT,
+  ACCENT_KEYS, accentSeeds, bgLabel, bgSweep, DISTINCT_MIN, GENERATED_TOKENS, lumMargin, lumOf, ROLES, solveTheme, sweepCache, TEXT,
 } from './lib/roles.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -296,7 +296,7 @@ for (const t of targets) {
       }
       const fg = sweep(role.token);
       for (const [bg, min] of role.bgs) {
-        const b = sweep(bg);
+        const b = bgSweep(sweep, bg);
         let low = null;
         let bad = 0;
         for (let i = 0; i < fg.length; i++) {
@@ -306,8 +306,8 @@ for (const t of targets) {
           if (r < min) bad++;
         }
         const at = fg[low.i];
-        noteWeak(t.name, theme, low.r, min, `${role.token} on ${bg} @hue=${at.hue},tint=${at.tint}`);
-        if (bad) fail(`roles/${t.name}/${theme}: ${role.token} on ${bg} below ${min}:1 at ${bad} lever settings (worst ${low.r.toFixed(2)}:1 @hue=${at.hue},tint=${at.tint})`);
+        noteWeak(t.name, theme, low.r, min, `${role.token} on ${bgLabel(bg)} @hue=${at.hue},tint=${at.tint}`);
+        if (bad) fail(`roles/${t.name}/${theme}: ${role.token} on ${bgLabel(bg)} below ${min}:1 at ${bad} lever settings (worst ${low.r.toFixed(2)}:1 @hue=${at.hue},tint=${at.tint})`);
       }
       if (role.on) {
         const r = contrast(tokenRgb(map, role.on), tokenRgb(map, role.token));

@@ -33,7 +33,13 @@
       "chart.5": "blue-700",
       "chart.6": "green-700",
       "chart.7": "red-700",
-      "chart.8": "yellow-700"
+      "chart.8": "yellow-700",
+      "dangerFill": "@danger",
+      "successFill": "@success",
+      "warningFill": "@warning",
+      "infoFill": "@info",
+      "accentFill": "@accent",
+      "dangerSoftInk": "@danger"
     },
     "dark": {
       "primary": "blue-600",
@@ -66,7 +72,13 @@
       "chart.5": "blue-700",
       "chart.6": "green-700",
       "chart.7": "red-700",
-      "chart.8": "yellow-700"
+      "chart.8": "yellow-700",
+      "dangerFill": "@danger",
+      "successFill": "@success",
+      "warningFill": "@warning",
+      "infoFill": "@info",
+      "accentFill": "@accent",
+      "dangerSoftInk": "@danger"
     }
   },
   "pinned": {

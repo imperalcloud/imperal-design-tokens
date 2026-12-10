@@ -39,13 +39,31 @@
   /* Focus ring */
   .ring-focus { --tw-ring-color: var(--imp-color-focus-ring); }
 
-  /* Semantic button/pill fills (background + on-primary text colour as a pair) */
+  /* Semantic button/pill fills: background + the ink solved for THAT fill, as a pair.
+   * --imp-color-<role> is the role as text on the page; --imp-color-<role>-fill is the
+   * role as a surface (>= 3:1 to the page) and --imp-color-text-on-<role>-fill its ink
+   * (>= 4.5:1, white or near-black as the solver picks per theme). */
   .bg-primary { background-color: var(--imp-color-primary); color: var(--imp-color-text-on-primary); }
-  .bg-accent  { background-color: var(--imp-color-accent);  color: var(--imp-color-text-on-primary); }
-  .bg-success { background-color: var(--imp-color-success); color: var(--imp-color-text-on-primary); }
-  .bg-warning { background-color: var(--imp-color-warning); color: var(--imp-color-text); }
-  .bg-danger  { background-color: var(--imp-color-danger);  color: var(--imp-color-text-on-primary); }
-  .bg-info    { background-color: var(--imp-color-info);    color: var(--imp-color-text-on-primary); }
+  .bg-accent  { background-color: var(--imp-color-accent-fill); color: var(--imp-color-text-on-accent-fill); }
+  .bg-success { background-color: var(--imp-color-success-fill); color: var(--imp-color-text-on-success-fill); }
+  .bg-warning { background-color: var(--imp-color-warning-fill); color: var(--imp-color-text-on-warning-fill); }
+  .bg-danger  { background-color: var(--imp-color-danger-fill); color: var(--imp-color-text-on-danger-fill); }
+  .bg-info    { background-color: var(--imp-color-info-fill); color: var(--imp-color-text-on-info-fill); }
+  .bg-accent-fill  { background-color: var(--imp-color-accent-fill); color: var(--imp-color-text-on-accent-fill); }
+  .bg-success-fill { background-color: var(--imp-color-success-fill); color: var(--imp-color-text-on-success-fill); }
+  .bg-warning-fill { background-color: var(--imp-color-warning-fill); color: var(--imp-color-text-on-warning-fill); }
+  .bg-danger-fill  { background-color: var(--imp-color-danger-fill); color: var(--imp-color-text-on-danger-fill); }
+  .bg-info-fill    { background-color: var(--imp-color-info-fill); color: var(--imp-color-text-on-info-fill); }
+  .text-on-accent-fill  { color: var(--imp-color-text-on-accent-fill); }
+  .text-on-success-fill { color: var(--imp-color-text-on-success-fill); }
+  .text-on-warning-fill { color: var(--imp-color-text-on-warning-fill); }
+  .text-on-danger-fill  { color: var(--imp-color-text-on-danger-fill); }
+  .text-on-info-fill    { color: var(--imp-color-text-on-info-fill); }
+  .border-accent-fill  { border-color: var(--imp-color-accent-fill); }
+  .border-success-fill { border-color: var(--imp-color-success-fill); }
+  .border-warning-fill { border-color: var(--imp-color-warning-fill); }
+  .border-danger-fill  { border-color: var(--imp-color-danger-fill); }
+  .border-info-fill    { border-color: var(--imp-color-info-fill); }
 
   /* Primary hover pair — used by Pill / button wrappers */
   .hover\:bg-primary-hover:hover {
@@ -254,7 +272,7 @@
   .button-secondary { background: var(--imp-color-surface-3); border: 1px solid var(--imp-color-border); color: var(--imp-color-text); }
   .button-ghost { background: transparent; border: 1px solid transparent; color: var(--imp-color-text-muted); }
   .button-ghost:hover:not(:disabled) { background: var(--imp-color-surface-2); color: var(--imp-color-text); }
-  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border: 1px solid color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger); }
+  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border: 1px solid color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger-soft-ink); }
 
   .icon-btn-sm { min-width: 2.75rem; min-height: 2.75rem; border-radius: var(--imp-radius-md); }
   .overflow-wrap-anywhere { overflow-wrap: anywhere; }
