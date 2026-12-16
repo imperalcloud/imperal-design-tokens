@@ -103,6 +103,7 @@
   --imp-font-heading: var(--imp-font-sans);
   --imp-font-mono:    'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --imp-text-2xs:  0.6875rem; /* 11px - dense meta (timestamps, counters) */
   --imp-text-xs:   0.75rem;   /* 12px */
   --imp-text-sm:   0.875rem;  /* 14px */
   --imp-text-base: 1rem;      /* 16px */
@@ -213,10 +214,33 @@
                           border-color     var(--imp-duration-fast) var(--imp-ease-out);
 
   /* Icon button (square) */
+  --imp-icon-btn-size-xs: calc(1.5rem  * var(--imp-density-factor));
   --imp-icon-btn-size-sm: calc(1.75rem * var(--imp-density-factor));
   --imp-icon-btn-size-md: calc(2.25rem * var(--imp-density-factor));
   --imp-icon-btn-size-lg: calc(2.75rem * var(--imp-density-factor));
   --imp-icon-btn-radius:  var(--imp-radius-md);
+
+  /* Control scale - one height, padding, gap and type size per size step, shared
+   * by buttons and fields, so an app picks a size and never writes px.
+   * xs 28 / sm 32 / md 36 / lg 44. On a touch pointer every control keeps the
+   * 44px target (semantic-utilities.css, pointer: coarse). */
+  --imp-control-h-xs:    calc(1.75rem   * var(--imp-density-factor));
+  --imp-control-h-sm:    calc(2rem      * var(--imp-density-factor));
+  --imp-control-h-md:    calc(2.25rem   * var(--imp-density-factor));
+  --imp-control-h-lg:    calc(2.75rem   * var(--imp-density-factor));
+  --imp-control-h-touch: 2.75rem;
+  --imp-control-px-xs:   calc(0.5rem    * var(--imp-density-factor));
+  --imp-control-px-sm:   calc(0.75rem   * var(--imp-density-factor));
+  --imp-control-px-md:   calc(0.875rem  * var(--imp-density-factor));
+  --imp-control-px-lg:   calc(1.25rem   * var(--imp-density-factor));
+  --imp-control-gap-xs:  0.25rem;
+  --imp-control-gap-sm:  0.375rem;
+  --imp-control-gap-md:  0.5rem;
+  --imp-control-gap-lg:  0.5rem;
+  --imp-control-font-xs: var(--imp-text-xs);
+  --imp-control-font-sm: var(--imp-text-xs);
+  --imp-control-font-md: var(--imp-text-sm);
+  --imp-control-font-lg: var(--imp-text-base);
 
   /* Card */
   --imp-card-padding:     calc(1.5rem * var(--imp-density-factor));

@@ -222,8 +222,28 @@
    * as a real character too, so it never depends on colour alone. */
   .field-required { color: var(--imp-color-danger); }
 
+  .overflow-wrap-anywhere { overflow-wrap: anywhere; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Component bases - @layer components.
+ *
+ * Fields, buttons, icon buttons and surfaces are BASES an app builds on, so
+ * they live one layer below utilities: an app's own utility (`px-2`,
+ * `min-h-0`, `hover:text-danger`, `bg-transparent`) always wins over a kit
+ * base, whatever the specificity or the import order. Until 0.6.0 they sat in
+ * `@layer utilities`, where they landed after the app's own utilities and
+ * beat them (a kit button or field could not be resized).
+ *
+ * Sizes come from the control scale in tokens.css (`--imp-control-*`):
+ * `data-size="xs|sm|md|lg"` on the element; no size = md. On a touch pointer
+ * every control keeps the 44px target.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Fields ─────────────────────────────────────────────────────────────── */
   .control-base {
-    min-height: 2.75rem;
+    --_control-h: var(--imp-control-h-md);
+    min-height: var(--_control-h);
     width: 100%;
     /* A field is a RECESSED well, not another card: it sits a step darker than
      * the surface it lives on, with the same hairline as the card edge. */
@@ -231,17 +251,22 @@
     border-radius: var(--imp-radius-md);
     background: var(--imp-color-surface-input);
     color: var(--imp-color-text);
-    padding: .625rem .75rem;
-    font-size: .875rem;
+    /* Text box is one 1.25rem line; the block padding centres it in the height. */
+    padding-block: max(0px, calc((var(--_control-h) - 1.25rem - 2 * var(--imp-input-border-w)) / 2));
+    padding-inline: var(--imp-control-px-sm);
+    font-size: var(--imp-text-sm);
     line-height: 1.25rem;
     transition: border-color var(--imp-duration-fast), box-shadow var(--imp-duration-fast), background-color var(--imp-duration-fast);
   }
+  .control-base[data-size="sm"] { --_control-h: var(--imp-control-h-sm); padding-inline: var(--imp-control-px-xs); }
+  .control-base[data-size="lg"] { --_control-h: var(--imp-control-h-lg); }
   /* Mid-grey: legible as a hint, unmistakably not a real value. */
   .control-base::placeholder { color: var(--imp-color-text-placeholder); opacity: 1; }
   .control-base:hover:not(:disabled) { border-color: var(--imp-color-border-input-hover); }
-  .control-base:focus-visible { outline: 2px solid var(--imp-color-focus-ring); outline-offset: 2px; }
+  .control-base:focus-visible { outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring); outline-offset: var(--imp-focus-ring-offset); }
   .control-base:disabled { cursor: not-allowed; opacity: .55; }
-  .control-error { border-color: var(--imp-color-danger); }
+  .control-error,
+  .control-base[aria-invalid="true"] { border-color: var(--imp-color-danger); }
 
   /* Field chrome WITHOUT geometry — for compact or bespoke controls (toolbar
    * search boxes, inline table editors, tag-input wells) that need the SAME
@@ -255,27 +280,74 @@
   .field-chrome::placeholder,
   .field-chrome ::placeholder { color: var(--imp-color-text-placeholder); opacity: 1; }
 
+  /* ── Buttons ────────────────────────────────────────────────────────────── */
   .button-base {
-    min-height: 2.75rem;
+    --_control-h: var(--imp-control-h-md);
+    min-height: var(--_control-h);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .5rem;
+    gap: var(--imp-control-gap-md);
+    border: 1px solid transparent;
     border-radius: var(--imp-radius-md);
-    padding-inline: 1rem;
+    padding-inline: var(--imp-control-px-md);
+    font-size: var(--imp-control-font-md);
     font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
     transition: filter var(--imp-duration-fast), background-color var(--imp-duration-fast), border-color var(--imp-duration-fast), color var(--imp-duration-fast);
   }
-  .button-base:hover:not(:disabled) { filter: brightness(1.08); }
-  .button-base:focus-visible { outline: 2px solid var(--imp-color-focus-ring); outline-offset: 2px; }
-  .button-base:disabled { cursor: not-allowed; opacity: .55; }
-  .button-secondary { background: var(--imp-color-surface-3); border: 1px solid var(--imp-color-border); color: var(--imp-color-text); }
-  .button-ghost { background: transparent; border: 1px solid transparent; color: var(--imp-color-text-muted); }
-  .button-ghost:hover:not(:disabled) { background: var(--imp-color-surface-2); color: var(--imp-color-text); }
-  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border: 1px solid color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger-soft-ink); }
+  .button-base[data-size="xs"] { --_control-h: var(--imp-control-h-xs); padding-inline: var(--imp-control-px-xs); gap: var(--imp-control-gap-xs); font-size: var(--imp-control-font-xs); }
+  .button-base[data-size="sm"] { --_control-h: var(--imp-control-h-sm); padding-inline: var(--imp-control-px-sm); gap: var(--imp-control-gap-sm); font-size: var(--imp-control-font-sm); }
+  .button-base[data-size="lg"] { --_control-h: var(--imp-control-h-lg); padding-inline: var(--imp-control-px-lg); gap: var(--imp-control-gap-lg); font-size: var(--imp-control-font-lg); }
+  .button-base:focus-visible { outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring); outline-offset: var(--imp-focus-ring-offset); }
+  .button-base:disabled,
+  .button-base[aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
 
-  .icon-btn-sm { min-width: 2.75rem; min-height: 2.75rem; border-radius: var(--imp-radius-md); }
-  .overflow-wrap-anywhere { overflow-wrap: anywhere; }
+  /* Variants. Fill buttons brighten on hover; outline and ghost buttons tint. */
+  .button-primary { background: var(--imp-color-primary); border-color: var(--imp-color-primary); color: var(--imp-color-text-on-primary); }
+  .button-primary:hover:not(:disabled) { filter: brightness(1.08); }
+  /* Secondary = outline: no grey block, a hairline that warms to the accent. */
+  .button-secondary { background: transparent; border-color: var(--imp-color-border); color: var(--imp-color-text); }
+  .button-secondary:hover:not(:disabled) {
+    background: var(--imp-color-surface-2);
+    border-color: color-mix(in srgb, var(--imp-color-primary) 55%, var(--imp-color-border));
+  }
+  .button-ghost { background: transparent; border-color: transparent; color: var(--imp-color-text-muted); }
+  .button-ghost:hover:not(:disabled) { background: var(--imp-color-surface-2); color: var(--imp-color-text); }
+  /* A quiet row action that turns red on hover (delete in a list row). */
+  .button-ghost-danger { background: transparent; border-color: transparent; color: var(--imp-color-text-muted); }
+  .button-ghost-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--imp-color-danger) 10%, transparent); color: var(--imp-color-danger-soft-ink); }
+  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border-color: color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger-soft-ink); }
+  .button-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--imp-color-danger) 24%, transparent); }
+  /* The destructive confirm: solid, for the one button that really deletes. */
+  .button-danger-solid { background: var(--imp-color-danger-fill); border-color: var(--imp-color-danger-fill); color: var(--imp-color-text-on-danger-fill); }
+  .button-danger-solid:hover:not(:disabled) { filter: brightness(1.08); }
+  .button-link { background: transparent; border-color: transparent; color: var(--imp-color-primary); padding-inline: 0; min-height: 0; font-weight: 500; }
+  .button-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ── Icon buttons (square) ──────────────────────────────────────────────── */
+  .icon-btn {
+    --_icon-btn: var(--imp-icon-btn-size-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--_icon-btn);
+    height: var(--_icon-btn);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--imp-icon-btn-radius);
+    transition: background-color var(--imp-duration-fast), border-color var(--imp-duration-fast), color var(--imp-duration-fast);
+  }
+  .icon-btn[data-size="xs"] { --_icon-btn: var(--imp-icon-btn-size-xs); }
+  .icon-btn[data-size="sm"] { --_icon-btn: var(--imp-icon-btn-size-sm); }
+  .icon-btn[data-size="lg"] { --_icon-btn: var(--imp-icon-btn-size-lg); }
+  .icon-btn:focus-visible { outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring); outline-offset: var(--imp-focus-ring-offset); }
+  .icon-btn:disabled,
+  .icon-btn[aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
+  /* Legacy square kept for 0.5.x call sites: 44px, 32px on a fine pointer. */
+  .icon-btn-sm { min-width: var(--imp-control-h-touch); min-height: var(--imp-control-h-touch); border-radius: var(--imp-radius-md); }
 
   /* ═══ Surfaces — the canonical container treatment ════════════════════════
    * ONE definition of what a "card" looks like: fill + hairline + radius.
@@ -329,11 +401,22 @@
   @media (prefers-reduced-motion: reduce) {
     .surface-interactive { transition: none; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .button-base, .control-base, .icon-btn { transition: none; }
+  }
 }
 
+/* Touch: every control keeps the 44px target, whatever size was asked for.
+ * Fine pointers (mouse, trackpad) get the dense scale above. */
+@media (pointer: coarse) {
+  @layer components {
+    .button-base:not(.button-link), .control-base:not(textarea) { min-height: var(--imp-control-h-touch); }
+    .icon-btn { min-width: var(--imp-control-h-touch); min-height: var(--imp-control-h-touch); }
+  }
+}
 @media (pointer: fine) {
-  @layer utilities {
-    .button-base[data-size="sm"], .icon-btn-sm { min-height: 2rem; min-width: 2rem; }
+  @layer components {
+    .icon-btn-sm { min-height: 2rem; min-width: 2rem; }
   }
 }
 
