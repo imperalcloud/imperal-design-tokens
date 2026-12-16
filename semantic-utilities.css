@@ -441,7 +441,12 @@
     border: var(--imp-input-border-w) solid var(--imp-color-border-input);
     border-radius: var(--imp-radius-md);
     background: var(--imp-color-surface-input);
+    max-width: 100%;
+    min-width: 0;
   }
+  /* An option never pushes the track past its box: it shrinks and its label truncates. */
+  .segmented > .button-base { min-width: 0; flex-shrink: 1; white-space: nowrap; }
+  .segmented > .button-base > .segmented-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   /* Chip: a small pill for a filter or a tag; pressed = selected. */
   .chip {
     display: inline-flex;
@@ -497,6 +502,9 @@
 @media (pointer: fine) {
   @layer components {
     .icon-btn-sm { min-height: 2rem; min-width: 2rem; }
+    /* A segmented control of size X stands as tall as a button of size X: its options sit
+     * inside the track's 2px padding and edge (touch keeps the 44px option target). */
+    .segmented > .button-base { min-height: calc(var(--_control-h) - 4px - 2 * var(--imp-input-border-w)); }
   }
 }
 
