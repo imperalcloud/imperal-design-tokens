@@ -929,4 +929,31 @@
   --font-sans:    var(--imp-font-sans);
   --font-heading: var(--imp-font-heading);
   --font-mono:    var(--imp-font-mono);
+
+  /* The surface vocabulary every Imperal surface writes in (moved here from the desktop's own @theme, 12-16, so the
+   * desktop, the panel, mobile and the kit's shell/work pieces share one set of names): bg-app/panel/card/raised,
+   * text-body/muted/subtle, border-hair, ring-focus, with opacity modifiers (bg-app/60). */
+  --color-app:    var(--imp-color-surface-0);
+  --color-panel:  var(--imp-color-surface-1);
+  --color-card:   var(--imp-color-surface-2);
+  --color-raised: var(--imp-color-surface-3);
+  --color-body:   var(--imp-color-text);
+  --color-muted:  var(--imp-color-text-muted);
+  --color-subtle: var(--imp-color-text-subtle);
+  --color-hair:   var(--imp-color-border-subtle);
+  --color-focus:  var(--imp-color-primary);
+  /* solid status fills and the text that sits on them, always as a pair (white on a fill is wrong in one theme) */
+  --color-danger-fill:     var(--imp-color-danger-fill);
+  --color-on-danger-fill:  var(--imp-color-text-on-danger-fill);
+  --color-success-fill:    var(--imp-color-success-fill);
+  --color-on-success-fill: var(--imp-color-text-on-success-fill);
+  --color-warning-fill:    var(--imp-color-warning-fill);
+  --color-on-warning-fill: var(--imp-color-text-on-warning-fill);
+  --color-on-primary:      var(--imp-color-text-on-primary);
+  --color-surface-card:    var(--imp-color-surface-card);
+  --color-surface-input:   var(--imp-color-surface-input);
+  --color-placeholder:     var(--imp-color-text-placeholder);
+  /* the smallest readable text (badges, counters, meta lines): one step below text-xs; nothing goes smaller */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
 }
