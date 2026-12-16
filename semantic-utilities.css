@@ -294,9 +294,13 @@
     font-size: var(--imp-control-font-md);
     font-weight: 600;
     line-height: 1.25rem;
-    white-space: nowrap;
+    /* A long label wraps inside its box (narrow columns); dense sizes stay one line. */
+    text-align: center;
+    text-wrap: balance;
     transition: filter var(--imp-duration-fast), background-color var(--imp-duration-fast), border-color var(--imp-duration-fast), color var(--imp-duration-fast);
   }
+  .button-base[data-size="xs"],
+  .button-base[data-size="sm"] { white-space: nowrap; }
   .button-base[data-size="xs"] { --_control-h: var(--imp-control-h-xs); padding-inline: var(--imp-control-px-xs); gap: var(--imp-control-gap-xs); font-size: var(--imp-control-font-xs); }
   .button-base[data-size="sm"] { --_control-h: var(--imp-control-h-sm); padding-inline: var(--imp-control-px-sm); gap: var(--imp-control-gap-sm); font-size: var(--imp-control-font-sm); }
   .button-base[data-size="lg"] { --_control-h: var(--imp-control-h-lg); padding-inline: var(--imp-control-px-lg); gap: var(--imp-control-gap-lg); font-size: var(--imp-control-font-lg); }
