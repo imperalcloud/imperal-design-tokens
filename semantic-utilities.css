@@ -405,8 +405,84 @@
   @media (prefers-reduced-motion: reduce) {
     .surface-interactive { transition: none; }
   }
+  /* ── Roles for lists, choices and placeholders (0.7.0) ──────────────────
+   * Names kept from Webbee Desktop, so its markup moves in unchanged. */
+  /* A primary fill that is not a button: the chosen segment, a count dot. */
+  .fill-primary {
+    background-color: var(--imp-color-primary);
+    border-color: var(--imp-color-primary);
+    color: var(--imp-color-text-on-primary);
+  }
+  /* A row in a list or a menu: no frame until the pointer is on it. */
+  .item-interactive {
+    border-radius: var(--imp-radius-md);
+    transition: background-color var(--imp-duration-fast);
+  }
+  .item-interactive:hover { background-color: var(--imp-color-surface-2); }
+  /* The chosen one of several: a soft primary tint and a primary edge. */
+  .state-selected {
+    background-color: color-mix(in srgb, var(--imp-color-primary) 12%, transparent);
+    border-color: var(--imp-color-primary);
+  }
+  /* A place that is still empty and offers to fill it: dashed, quiet until hovered. */
+  .empty-slot {
+    background: transparent;
+    border: 1px dashed var(--imp-color-border);
+    color: var(--imp-color-text-muted);
+    font-weight: 500;
+  }
+  .empty-slot:hover:not(:disabled) { border-color: var(--imp-color-primary); color: var(--imp-color-primary); }
+  /* Segmented control: a recessed track; the chosen option takes a fill. */
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: var(--imp-input-border-w) solid var(--imp-color-border-input);
+    border-radius: var(--imp-radius-md);
+    background: var(--imp-color-surface-input);
+  }
+  /* Chip: a small pill for a filter or a tag; pressed = selected. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--imp-control-gap-xs);
+    min-height: var(--imp-control-h-xs);
+    padding-inline: var(--imp-control-px-sm);
+    border: 1px solid var(--imp-color-border);
+    border-radius: var(--imp-pill-radius);
+    background: transparent;
+    color: var(--imp-color-text-muted);
+    font-size: var(--imp-text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color var(--imp-duration-fast), border-color var(--imp-duration-fast), color var(--imp-duration-fast);
+  }
+  .chip:hover { border-color: color-mix(in srgb, var(--imp-color-primary) 55%, var(--imp-color-border)); color: var(--imp-color-text); }
+  .chip[aria-pressed="true"],
+  .chip[data-selected] {
+    background-color: color-mix(in srgb, var(--imp-color-primary) 12%, transparent);
+    border-color: var(--imp-color-primary);
+    color: var(--imp-color-text);
+  }
+  /* Count badge: a small number on a tab, a nav item or an icon. */
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding-inline: 0.3125rem;
+    border-radius: var(--imp-pill-radius);
+    font-size: var(--imp-text-2xs);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .count-badge-quiet { background-color: var(--imp-color-surface-2); color: var(--imp-color-text-muted); }
+
   @media (prefers-reduced-motion: reduce) {
-    .button-base, .control-base, .icon-btn { transition: none; }
+    .button-base, .control-base, .icon-btn, .item-interactive, .chip { transition: none; }
   }
 }
 
