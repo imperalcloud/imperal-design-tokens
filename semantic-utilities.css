@@ -554,6 +554,14 @@
     background-color: rgb(0 0 0 / var(--imp-opacity-overlay));
     backdrop-filter: blur(var(--imp-blur-sm));
   }
+  /* The same veil inside a positioned box (a pane, a card) instead of over the whole window. */
+  .scrim-inline {
+    position: absolute;
+    inset: 0;
+    z-index: var(--imp-z-modal);
+    background-color: rgb(0 0 0 / var(--imp-opacity-overlay));
+    backdrop-filter: blur(var(--imp-blur-sm));
+  }
 
   /* Panes: full-bleed fills of a window part -- no edge, no radius (surface* is a card). */
   .pane-app   { background-color: var(--imp-color-surface-0); }
