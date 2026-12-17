@@ -486,8 +486,158 @@
   }
   .count-badge-quiet { background-color: var(--imp-color-surface-2); color: var(--imp-color-text-muted); }
 
+  /* ── Notices, badges, veils, panes, tiles (0.9.0) ───────────────────────
+   * The last looks Webbee Desktop still wrote by hand. A tone class only sets
+   * --tone and --tone-ink; the base class draws with them, so every
+   * tone has one shape. */
+  .tone-primary { --tone: var(--imp-color-primary);  --tone-ink: var(--imp-color-primary); }
+  .tone-accent  { --tone: var(--imp-color-accent);   --tone-ink: var(--imp-color-accent); }
+  .tone-success { --tone: var(--imp-color-success);  --tone-ink: var(--imp-color-success); }
+  .tone-warning { --tone: var(--imp-color-warning);  --tone-ink: var(--imp-color-warning); }
+  .tone-danger  { --tone: var(--imp-color-danger);   --tone-ink: var(--imp-color-danger-soft-ink); }
+  .tone-info    { --tone: var(--imp-color-info);     --tone-ink: var(--imp-color-info); }
+  .tone-neutral { --tone: var(--imp-color-text-muted); --tone-ink: var(--imp-color-text-muted); }
+
+  /* Notice: a tinted box with a tone edge (an error under a form, a warning above a list). */
+  .notice {
+    --tone: var(--imp-color-info);
+    --tone-ink: var(--imp-color-info);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--imp-space-2);
+    padding: var(--imp-space-2) var(--imp-space-3);
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+    border-radius: var(--imp-radius-lg);
+    background-color: color-mix(in srgb, var(--tone) 10%, transparent);
+    color: var(--imp-color-text);
+    font-size: var(--imp-text-xs);
+    min-width: 0;
+  }
+  .notice-danger  { --tone: var(--imp-color-danger);  --tone-ink: var(--imp-color-danger-soft-ink); }
+  .notice-warning { --tone: var(--imp-color-warning); --tone-ink: var(--imp-color-warning); }
+  .notice-success { --tone: var(--imp-color-success); --tone-ink: var(--imp-color-success); }
+  .notice-info    { --tone: var(--imp-color-info);    --tone-ink: var(--imp-color-info); }
+  .notice-icon    { flex-shrink: 0; color: var(--tone-ink); }
+  .notice-title   { font-weight: 600; color: var(--tone-ink); }
+
+  /* Badge: a word that is not a button (a plan name, a state). Numbers use .count-badge. */
+  .badge {
+    --tone: var(--imp-color-text-muted);
+    --tone-ink: var(--imp-color-text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--imp-control-gap-xs);
+    height: 1.25rem;
+    padding-inline: 0.4375rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+    border-radius: var(--imp-pill-radius);
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+    color: var(--tone-ink);
+    font-size: var(--imp-text-2xs);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .badge-primary { --tone: var(--imp-color-primary); --tone-ink: var(--imp-color-primary); }
+  .badge-accent  { --tone: var(--imp-color-accent);  --tone-ink: var(--imp-color-accent); }
+  .badge-success { --tone: var(--imp-color-success); --tone-ink: var(--imp-color-success); }
+  .badge-warning { --tone: var(--imp-color-warning); --tone-ink: var(--imp-color-warning); }
+  .badge-danger  { --tone: var(--imp-color-danger);  --tone-ink: var(--imp-color-danger-soft-ink); }
+  .badge-info    { --tone: var(--imp-color-info);    --tone-ink: var(--imp-color-info); }
+  .badge-neutral { --tone: var(--imp-color-text-muted); --tone-ink: var(--imp-color-text-muted); }
+
+  /* Scrim: the veil behind a dialog. */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--imp-z-modal);
+    background-color: rgb(0 0 0 / var(--imp-opacity-overlay));
+    backdrop-filter: blur(var(--imp-blur-sm));
+  }
+
+  /* Panes: full-bleed fills of a window part -- no edge, no radius (surface* is a card). */
+  .pane-app   { background-color: var(--imp-color-surface-0); }
+  .pane-panel { background-color: var(--imp-color-surface-1); }
+  /* A bar that stays on top of scrolling content (title bars, sticky bars). */
+  .pane-glass {
+    background-color: color-mix(in srgb, var(--imp-color-surface-1) 85%, transparent);
+    backdrop-filter: blur(var(--imp-blur-md));
+  }
+
+  /* Icon tile: an icon on a square tinted tile (dialog headers, app cards, empty states). */
+  .icon-tile {
+    --tone: var(--imp-color-primary);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+    border-radius: var(--imp-radius-xl);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--tone-ink, var(--tone));
+  }
+  .icon-tile-sm { width: 1.75rem; height: 1.75rem; border-radius: var(--imp-radius-lg); }
+  .icon-tile-lg { width: 3rem; height: 3rem; }
+  .icon-tile-primary { --tone: var(--imp-color-primary); --tone-ink: var(--imp-color-primary); }
+  .icon-tile-success { --tone: var(--imp-color-success); --tone-ink: var(--imp-color-success); }
+  .icon-tile-warning { --tone: var(--imp-color-warning); --tone-ink: var(--imp-color-warning); }
+  .icon-tile-danger  { --tone: var(--imp-color-danger);  --tone-ink: var(--imp-color-danger-soft-ink); }
+  .icon-tile-neutral { --tone: var(--imp-color-text-muted); --tone-ink: var(--imp-color-text-muted); }
+
+  /* Swatch: one colour to choose; the colour comes in --swatch-color. */
+  .swatch {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--imp-color-text) 18%, transparent);
+    border-radius: var(--imp-radius-full);
+    background-color: var(--swatch-color, var(--imp-color-surface-2));
+    transition: box-shadow var(--imp-duration-fast) var(--imp-ease-out);
+  }
+  .swatch[aria-checked="true"],
+  .swatch[data-selected] {
+    box-shadow: 0 0 0 2px var(--imp-color-surface-1), 0 0 0 4px var(--imp-color-primary);
+  }
+  .swatch:focus-visible {
+    outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring);
+    outline-offset: calc(var(--imp-focus-ring-offset) + 2px);
+  }
+
+  /* Disclosure: a header that folds what is under it; the chevron turns when open. */
+  .disclosure-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: var(--imp-space-2);
+    padding: var(--imp-space-1) var(--imp-space-2);
+    border-radius: var(--imp-radius-md);
+    text-align: start;
+    color: var(--imp-color-text);
+    transition: background-color var(--imp-duration-fast) var(--imp-ease-out);
+  }
+  .disclosure-trigger:hover { background-color: color-mix(in srgb, var(--imp-color-text) calc(var(--imp-opacity-hover) * 100%), transparent); }
+  .disclosure-trigger:focus-visible {
+    outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring);
+    outline-offset: var(--imp-focus-ring-offset);
+  }
+  .disclosure-chevron { flex-shrink: 0; color: var(--imp-color-text-muted); transition: transform var(--imp-duration-fast) var(--imp-ease-out); }
+  .disclosure-trigger[aria-expanded="true"] .disclosure-chevron { transform: rotate(90deg); }
+
+  /* A place a dragged item can drop into, while the item is over it. */
+  .drop-target {
+    outline: 2px solid var(--imp-color-primary);
+    outline-offset: -2px;
+    background-color: color-mix(in srgb, var(--imp-color-primary) 6%, transparent);
+  }
+
+  /* A tone hairline (above a delete confirmation). */
+  .divide-danger  { border-color: color-mix(in srgb, var(--imp-color-danger) 40%, transparent); }
+  .divide-warning { border-color: color-mix(in srgb, var(--imp-color-warning) 40%, transparent); }
+
   @media (prefers-reduced-motion: reduce) {
-    .button-base, .control-base, .icon-btn, .item-interactive, .chip { transition: none; }
+    .button-base, .control-base, .icon-btn, .item-interactive, .chip, .swatch, .disclosure-trigger, .disclosure-chevron { transition: none; }
   }
 }
 
