@@ -1,6 +1,6 @@
 {
   "name": "@imperal/design-tokens",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Canonical Imperal DUI design tokens, semantic utilities, presets, and theme bridge.",
   "exports": {
     ".": "./index.css",

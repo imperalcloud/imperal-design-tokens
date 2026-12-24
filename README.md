@@ -28,7 +28,7 @@ This repository is the single source of truth for Imperal's look. The [Imperal w
 Install a tagged release straight from this repository:
 
 ```bash
-npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.10.0"
+npm install "git+https://github.com/imperalcloud/imperal-design-tokens.git#v0.11.0"
 ```
 
 ---

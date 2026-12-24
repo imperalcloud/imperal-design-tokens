@@ -164,6 +164,15 @@
   --imp-blue-300:                    oklch(0.80907 0.0956 251.813);
   --imp-blue-400:                    oklch(70.7% 0.165 254.624);
   --imp-red-400:                     oklch(71.2% 0.194 13.428);
+  --imp-tier-smart:                  oklch(0.79953 0.12345 168.434);
+  --imp-tier-supersmart:             oklch(0.65428 0.18322 267.337);
+  --imp-tier-ultrasmart:             oklch(0.73066 0.23108 338.933);
+  --imp-tier-smart-soft:             oklch(0.9364 0.04777 171.57);
+  --imp-tier-supersmart-soft:        oklch(0.90663 0.04478 267.424);
+  --imp-tier-ultrasmart-soft:        oklch(0.93324 0.05039 334.166);
+  --imp-tier-smart-glow:             oklch(0.79953 0.12345 168.434 / 0.72);
+  --imp-tier-supersmart-glow:        oklch(0.65428 0.18322 267.337 / 0.75);
+  --imp-tier-ultrasmart-glow:        oklch(0.73066 0.23108 338.933 / 0.72);
 }
 
 :root,
