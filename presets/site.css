@@ -176,7 +176,8 @@
 }
 
 :root,
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   /* @generated begin: scripts/generate-tokens.mjs <- inputs/site.json (edit the input, not these lines) */
   --imp-color-primary:               oklch(0.5461 0.2152 262.88);
   --imp-color-text-on-primary:       oklch(1 0 0);

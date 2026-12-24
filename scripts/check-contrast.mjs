@@ -599,6 +599,52 @@ if (existsSync(siteCssPath)) {
   }
 }
 
+// 15. Nested [data-theme="dark"] inside :root[data-theme="light"] cascade completeness
+let nestedDarkChecked = 0;
+if (!MARKERS.dark.split(',').map((s) => s.trim()).includes('[data-theme="dark"]')) {
+  fail('nested-dark: MARKERS.dark must include standalone [data-theme="dark"] for nested dark scopes');
+}
+for (const key of Object.keys(baseBlocks.light)) {
+  nestedDarkChecked++;
+  if (!(key in baseBlocks.dark)) {
+    fail(`nested-dark: ${key} is declared in :root[data-theme="light"] but missing from [data-theme="dark"] (would leak light value into nested dark scope)`);
+  }
+}
+const themedNames = new Set([...Object.keys(baseBlocks.light), ...Object.keys(baseBlocks.dark)]);
+const dependsOnThemed = (name, seen = new Set()) => {
+  if (seen.has(name)) return false;
+  const val = baseBlocks.root[name];
+  if (!val) return false;
+  seen.add(name);
+  for (const m of val.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)) {
+    const ref = m[1];
+    if (themedNames.has(ref) || dependsOnThemed(ref, seen)) return true;
+  }
+  return false;
+};
+for (const key of Object.keys(baseBlocks.root)) {
+  if (dependsOnThemed(key)) {
+    nestedDarkChecked++;
+    if (!(key in baseBlocks.dark)) {
+      fail(`nested-dark: :root token ${key} references a themed token but is not rebound in [data-theme="dark"] (would inherit light-computed value)`);
+    }
+  }
+}
+// Simulate real CSS custom-property inheritance: <html> resolves light values, then <div data-theme="dark"> overrides only darkOwn
+const lightResolvedOnRoot = {};
+for (const key of Object.keys(baseThemes.light)) {
+  lightResolvedOnRoot[key] = resolveToken(baseThemes.light, key);
+}
+const nestedDarkMap = { ...lightResolvedOnRoot, ...baseBlocks.dark };
+for (const key of new Set([...Object.keys(baseBlocks.root), ...Object.keys(baseBlocks.light), ...Object.keys(baseBlocks.dark)])) {
+  const actual = resolveToken(nestedDarkMap, key);
+  const expected = resolveToken(baseThemes.dark, key);
+  nestedDarkChecked++;
+  if (actual !== expected) {
+    fail(`nested-dark: ${key} inside :root[data-theme="light"] [data-theme="dark"] resolved to "${actual}", expected dark "${expected}"`);
+  }
+}
+
 // Report
 console.log('Weakest pair per target x theme (ratio / required):');
 for (const [k, v] of [...weakest].sort()) console.log(`  ${k.padEnd(14)} x${v.margin.toFixed(3)}  ${v.text}`);
@@ -620,5 +666,5 @@ console.log(
     `${targets.length - 1} preset(s), ${roleChecked} role pairs over hue x tint, ${accentRuns} stress accents (${ACCENTS.length} x presets x themes), ` +
     `${refsChecked} var() references, ${Object.keys(darkOwn).length} dark parity tokens, ` +
     `0 hex in ${hexCheckedFiles} CSS files, ${baselineChecked} v0.4.2 parity checks (max ΔE_OK ${baselineMaxDE.d.toFixed(4)}), ` +
-    `${siteShellChecked} site-shell pairs`,
+    `${siteShellChecked} site-shell pairs, ${nestedDarkChecked} nested-dark checks`,
 );

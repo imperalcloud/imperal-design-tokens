@@ -653,9 +653,10 @@
   --imp-tier-ultrasmart-glow:    oklch(0.5573 0.2311 338.93 / 0.45);
 }
 
-/* ─── Dark — DEFAULT theme (also explicit data-theme="dark") ──────────── */
+/* ─── Dark — DEFAULT theme (also explicit or nested data-theme="dark") ── */
 :root,
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   /* @generated begin: scripts/generate-tokens.mjs <- inputs/base.json (edit the input, not these lines) */
   --imp-color-primary:               var(--imp-blue-600);
   --imp-color-text-on-primary:       oklch(1 0 0);
@@ -793,6 +794,29 @@
   --imp-msg-agent-border:oklch(0.25913 0.01302 285.456);
   --imp-msg-tool-bg:     oklch(0.17442 0.00615 285.745);
   --imp-msg-tool-border: oklch(0.25913 0.01302 285.456);
+
+  /* Tier 3 — Component escape hatches & Tier-2-bound aliases (rebound here so
+   * nested [data-theme="dark"] inside :root[data-theme="light"] never inherits
+   * light-computed values for cards, labels, dividers, overlays or code blocks) */
+  --imp-card-bg:                  var(--imp-color-surface-card);
+  --imp-card-border-color:        var(--imp-color-border-card);
+  --imp-card-border-color-hover:  var(--imp-color-border-card-hover);
+  --imp-label-color:              var(--imp-color-text-muted);
+  --imp-elevation-overlay:        0 12px 32px -12px rgb(0 0 0 / 0.45);
+
+  --imp-progress-track: rgb(from var(--imp-color-surface-2) r g b / 0.6);
+  --imp-progress-fill:  var(--imp-color-primary);
+
+  --imp-scrollbar-thumb:       rgb(from var(--imp-color-text) r g b / 0.08);
+  --imp-scrollbar-thumb-hover: rgb(from var(--imp-color-text) r g b / 0.15);
+
+  --imp-chart-axis: var(--imp-color-text-muted);
+  --imp-chart-grid: var(--imp-color-border-subtle);
+
+  --imp-graph-node-default: var(--imp-color-surface-2);
+  --imp-graph-edge-default: var(--imp-color-border);
+
+  --imp-code-bg: rgb(from var(--imp-color-surface-2) r g b / 0.5);
 
   /* Terminal palette (xterm / PTY surfaces) */
   --imp-term-bg:        var(--imp-color-surface-0);
@@ -1026,6 +1050,27 @@
     --imp-msg-agent-border:oklch(0.25913 0.01302 285.456);
     --imp-msg-tool-bg:     oklch(0.17442 0.00615 285.745);
     --imp-msg-tool-border: oklch(0.25913 0.01302 285.456);
+
+    /* Tier 3 — Component escape hatches & Tier-2-bound aliases (parity with dark) */
+    --imp-card-bg:                  var(--imp-color-surface-card);
+    --imp-card-border-color:        var(--imp-color-border-card);
+    --imp-card-border-color-hover:  var(--imp-color-border-card-hover);
+    --imp-label-color:              var(--imp-color-text-muted);
+    --imp-elevation-overlay:        0 12px 32px -12px rgb(0 0 0 / 0.45);
+
+    --imp-progress-track: rgb(from var(--imp-color-surface-2) r g b / 0.6);
+    --imp-progress-fill:  var(--imp-color-primary);
+
+    --imp-scrollbar-thumb:       rgb(from var(--imp-color-text) r g b / 0.08);
+    --imp-scrollbar-thumb-hover: rgb(from var(--imp-color-text) r g b / 0.15);
+
+    --imp-chart-axis: var(--imp-color-text-muted);
+    --imp-chart-grid: var(--imp-color-border-subtle);
+
+    --imp-graph-node-default: var(--imp-color-surface-2);
+    --imp-graph-edge-default: var(--imp-color-border);
+
+    --imp-code-bg: rgb(from var(--imp-color-surface-2) r g b / 0.5);
 
     --imp-term-bg:        var(--imp-color-surface-0);
     --imp-term-fg:        oklch(0.96743 0.00133 286.375);

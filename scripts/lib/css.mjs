@@ -46,7 +46,7 @@ export function findBlock(source, marker, optional = false) {
 export const MARKERS = {
   root: ':root {',
   light: ':root[data-theme="light"]',
-  dark: ':root,\n:root[data-theme="dark"]',
+  dark: ':root,\n:root[data-theme="dark"],\n[data-theme="dark"]',
   media: '@media (prefers-color-scheme: dark)',
   osDark: ':root:not([data-theme])',
   surfaceDark: ':root[data-theme="light"] [data-surface="dark"]',
