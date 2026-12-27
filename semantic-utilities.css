@@ -10,6 +10,8 @@
  * of the primitive wrappers in src/components/primitives/.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
+@layer theme, base, components, utilities;
+
 @layer utilities {
   /* Surfaces (backgrounds) */
   .bg-app     { background-color: var(--imp-color-surface-0); }
@@ -247,36 +249,35 @@
     width: 100%;
     /* A field is a RECESSED well, not another card: it sits a step darker than
      * the surface it lives on, with the same hairline as the card edge. */
-    border: var(--imp-input-border-w) solid var(--imp-color-border-input);
+    border: 0;
     border-radius: var(--imp-radius-md);
     background: var(--imp-color-surface-input);
     color: var(--imp-color-text);
     /* Text box is one 1.25rem line; the block padding centres it in the height. */
-    padding-block: max(0px, calc((var(--_control-h) - 1.25rem - 2 * var(--imp-input-border-w)) / 2));
+    padding-block: max(0px, calc((var(--_control-h) - 1.25rem) / 2));
     padding-inline: var(--imp-control-px-sm);
     font-size: var(--imp-text-sm);
     line-height: 1.25rem;
-    transition: border-color var(--imp-duration-fast), box-shadow var(--imp-duration-fast), background-color var(--imp-duration-fast);
+    transition: box-shadow var(--imp-duration-fast), background-color var(--imp-duration-fast);
   }
   .control-base[data-size="sm"] { --_control-h: var(--imp-control-h-sm); padding-inline: var(--imp-control-px-xs); }
   .control-base[data-size="lg"] { --_control-h: var(--imp-control-h-lg); }
   /* Mid-grey: legible as a hint, unmistakably not a real value. */
   .control-base::placeholder { color: var(--imp-color-text-placeholder); opacity: 1; }
-  .control-base:hover:not(:disabled) { border-color: var(--imp-color-border-input-hover); }
+  .control-base:hover:not(:disabled) { background-color: color-mix(in srgb, var(--imp-color-surface-2) 55%, var(--imp-color-surface-input)); }
   .control-base:focus-visible { outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring); outline-offset: var(--imp-focus-ring-offset); }
   .control-base:disabled { cursor: not-allowed; opacity: .55; }
   .control-error,
-  .control-base[aria-invalid="true"] { border-color: var(--imp-color-danger); }
+  .control-base[aria-invalid="true"] { outline: 1px solid var(--imp-color-danger); }
 
   /* Field chrome WITHOUT geometry — for compact or bespoke controls (toolbar
    * search boxes, inline table editors, tag-input wells) that need the SAME
-   * recessed fill, hairline and placeholder as .control-base but must keep
-   * their own size. Covers the element itself and any nested bare input. */
+   * recessed fill and placeholder as .control-base without a perimeter border. */
   .field-chrome {
     background-color: var(--imp-color-surface-input);
-    border-color: var(--imp-color-border-input);
+    border-color: transparent;
   }
-  .field-chrome:hover:not(:disabled) { border-color: var(--imp-color-border-input-hover); }
+  .field-chrome:hover:not(:disabled) { background-color: color-mix(in srgb, var(--imp-color-surface-2) 55%, var(--imp-color-surface-input)); }
   .field-chrome::placeholder,
   .field-chrome ::placeholder { color: var(--imp-color-text-placeholder); opacity: 1; }
 
@@ -308,24 +309,24 @@
   .button-base:disabled,
   .button-base[aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
 
-  /* Variants. Fill buttons brighten on hover; outline and ghost buttons tint. */
-  .button-primary { background: var(--imp-color-primary); border-color: var(--imp-color-primary); color: var(--imp-color-text-on-primary); }
-  .button-primary:hover:not(:disabled) { filter: brightness(1.08); }
-  /* Secondary = outline: no grey block, a hairline that warms to the accent. */
-  .button-secondary { background: transparent; border-color: var(--imp-color-border); color: var(--imp-color-text); }
+  /* Variants. Quiet-by-default & surface-first: no perimeter borders. */
+  .button-primary { background: var(--imp-color-primary); border-color: transparent; color: var(--imp-color-text-on-primary); }
+  .button-primary:hover:not(:disabled) { background: var(--imp-color-primary-hover); }
+  /* Secondary = quiet surface button (elevated fill, no border). */
+  .button-secondary { background: var(--imp-color-surface-2); border-color: transparent; color: var(--imp-color-text); }
   .button-secondary:hover:not(:disabled) {
-    background: var(--imp-color-surface-2);
-    border-color: color-mix(in srgb, var(--imp-color-primary) 55%, var(--imp-color-border));
+    background: var(--imp-color-surface-3);
+    border-color: transparent;
   }
   .button-ghost { background: transparent; border-color: transparent; color: var(--imp-color-text-muted); }
   .button-ghost:hover:not(:disabled) { background: var(--imp-color-surface-2); color: var(--imp-color-text); }
   /* A quiet row action that turns red on hover (delete in a list row). */
   .button-ghost-danger { background: transparent; border-color: transparent; color: var(--imp-color-text-muted); }
-  .button-ghost-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--imp-color-danger) 10%, transparent); color: var(--imp-color-danger-soft-ink); }
-  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border-color: color-mix(in srgb, var(--imp-color-danger) 40%, transparent); color: var(--imp-color-danger-soft-ink); }
+  .button-ghost-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--imp-color-danger) 12%, transparent); color: var(--imp-color-danger-soft-ink); }
+  .button-danger { background: color-mix(in srgb, var(--imp-color-danger) 16%, transparent); border-color: transparent; color: var(--imp-color-danger-soft-ink); }
   .button-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--imp-color-danger) 24%, transparent); }
   /* The destructive confirm: solid, for the one button that really deletes. */
-  .button-danger-solid { background: var(--imp-color-danger-fill); border-color: var(--imp-color-danger-fill); color: var(--imp-color-text-on-danger-fill); }
+  .button-danger-solid { background: var(--imp-color-danger-fill); border-color: transparent; color: var(--imp-color-text-on-danger-fill); }
   .button-danger-solid:hover:not(:disabled) { filter: brightness(1.08); }
   .button-link { background: transparent; border-color: transparent; color: var(--imp-color-primary); padding-inline: 0; min-height: 0; font-weight: 500; }
   .button-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
@@ -368,39 +369,38 @@
   .surface-raised,
   .surface-overlay {
     background-color: var(--imp-color-surface-card);
-    border: var(--imp-card-border-w) solid var(--imp-card-border-color);
+    border: 0;
     border-radius: var(--imp-card-radius);
   }
 
   .surface,
   .surface-raised {
-    /* Contain children: nothing can paint outside the rounded hairline. */
+    /* Contain children: nothing can paint outside the rounded container. */
     min-width: 0;
     max-width: 100%;
     box-shadow: var(--imp-elevation-0);
   }
 
-  /* Floating layers earn depth — they must detach from the page behind them,
-   * and must NOT inherit max-width: 100% from a narrow relative trigger. */
+  /* Floating layers earn depth via shadow & surface elevation, no border. */
   .surface-overlay {
+    background-color: var(--imp-color-surface-2);
     box-shadow: var(--imp-elevation-overlay);
   }
 
-  /* Interactive containers: the BORDER responds, never the fill. No lift, no
-   * shadow bloom — the edge simply brightens. Calm at any density. */
+  /* Interactive containers: soft surface fill transition, no border bloom. */
   .surface-interactive {
-    transition: border-color var(--imp-duration-normal) var(--imp-ease-out);
+    transition: background-color var(--imp-duration-fast) var(--imp-ease-out);
   }
   .surface-interactive:hover {
-    border-color: var(--imp-card-border-color-hover);
+    background-color: var(--imp-color-surface-2);
   }
   .surface-interactive:focus-visible {
     outline: var(--imp-focus-ring-width) solid var(--imp-color-focus-ring);
     outline-offset: var(--imp-focus-ring-offset);
   }
 
-  /* Hairline divider that matches the container border exactly. */
-  .divide-hairline { border-color: var(--imp-card-border-color); }
+  /* Subtle 5% structural divider for explicit internal section breaks. */
+  .divide-hairline { border-color: color-mix(in srgb, var(--imp-color-text) 5%, transparent); }
 
   @media (prefers-reduced-motion: reduce) {
     .surface-interactive { transition: none; }
@@ -419,26 +419,26 @@
     transition: background-color var(--imp-duration-fast);
   }
   .item-interactive:hover { background-color: var(--imp-color-surface-2); }
-  /* The chosen one of several: a soft primary tint and a primary edge. */
+  /* The chosen one of several: a soft primary tint, borderless. */
   .state-selected {
-    background-color: color-mix(in srgb, var(--imp-color-primary) 12%, transparent);
-    border-color: var(--imp-color-primary);
+    background-color: color-mix(in srgb, var(--imp-color-primary) 16%, transparent);
+    border-color: transparent;
   }
-  /* A place that is still empty and offers to fill it: dashed, quiet until hovered. */
+  /* A place that is still empty and offers to fill it: subtle tonal well. */
   .empty-slot {
-    background: transparent;
-    border: 1px dashed var(--imp-color-border);
+    background: color-mix(in srgb, var(--imp-color-text) 3%, transparent);
+    border: 0;
     color: var(--imp-color-text-muted);
     font-weight: 500;
   }
-  .empty-slot:hover:not(:disabled) { border-color: var(--imp-color-primary); color: var(--imp-color-primary); }
+  .empty-slot:hover:not(:disabled) { background: color-mix(in srgb, var(--imp-color-primary) 10%, transparent); color: var(--imp-color-primary); }
   /* Segmented control: a recessed track; the chosen option takes a fill. */
   .segmented {
     display: inline-flex;
     align-items: center;
     gap: 2px;
     padding: 2px;
-    border: var(--imp-input-border-w) solid var(--imp-color-border-input);
+    border: 0;
     border-radius: var(--imp-radius-md);
     background: var(--imp-color-surface-input);
     max-width: 100%;
@@ -447,27 +447,26 @@
   /* An option never pushes the track past its box: it shrinks and its label truncates. */
   .segmented > .button-base { min-width: 0; flex-shrink: 1; white-space: nowrap; }
   .segmented > .button-base > .segmented-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  /* Chip: a small pill for a filter or a tag; pressed = selected. */
+  /* Chip: a quiet pill for a filter or a tag; pressed = selected, borderless. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: var(--imp-control-gap-xs);
     min-height: var(--imp-control-h-xs);
     padding-inline: var(--imp-control-px-sm);
-    border: 1px solid var(--imp-color-border);
+    border: 0;
     border-radius: var(--imp-pill-radius);
     background: transparent;
     color: var(--imp-color-text-muted);
     font-size: var(--imp-text-xs);
     font-weight: 500;
     white-space: nowrap;
-    transition: background-color var(--imp-duration-fast), border-color var(--imp-duration-fast), color var(--imp-duration-fast);
+    transition: background-color var(--imp-duration-fast), color var(--imp-duration-fast);
   }
-  .chip:hover { border-color: color-mix(in srgb, var(--imp-color-primary) 55%, var(--imp-color-border)); color: var(--imp-color-text); }
+  .chip:hover { background-color: var(--imp-color-surface-2); color: var(--imp-color-text); }
   .chip[aria-pressed="true"],
   .chip[data-selected] {
-    background-color: color-mix(in srgb, var(--imp-color-primary) 12%, transparent);
-    border-color: var(--imp-color-primary);
+    background-color: color-mix(in srgb, var(--imp-color-primary) 16%, transparent);
     color: var(--imp-color-text);
   }
   /* Count badge: a small number on a tab, a nav item or an icon. */
@@ -498,7 +497,7 @@
   .tone-info    { --tone: var(--imp-color-info);     --tone-ink: var(--imp-color-info); }
   .tone-neutral { --tone: var(--imp-color-text-muted); --tone-ink: var(--imp-color-text-muted); }
 
-  /* Notice: a tinted box with a tone edge (an error under a form, a warning above a list). */
+  /* Notice: a softly tinted box without perimeter border. */
   .notice {
     --tone: var(--imp-color-info);
     --tone-ink: var(--imp-color-info);
@@ -506,9 +505,9 @@
     align-items: flex-start;
     gap: var(--imp-space-2);
     padding: var(--imp-space-2) var(--imp-space-3);
-    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+    border: 0;
     border-radius: var(--imp-radius-lg);
-    background-color: color-mix(in srgb, var(--tone) 10%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
     color: var(--imp-color-text);
     font-size: var(--imp-text-xs);
     min-width: 0;
@@ -520,7 +519,7 @@
   .notice-icon    { flex-shrink: 0; color: var(--tone-ink); }
   .notice-title   { font-weight: 600; color: var(--tone-ink); }
 
-  /* Badge: a word that is not a button (a plan name, a state). Numbers use .count-badge. */
+  /* Badge: a word that is not a button (a plan name, a state), borderless. */
   .badge {
     --tone: var(--imp-color-text-muted);
     --tone-ink: var(--imp-color-text-muted);
@@ -529,9 +528,9 @@
     gap: var(--imp-control-gap-xs);
     height: 1.25rem;
     padding-inline: 0.4375rem;
-    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+    border: 0;
     border-radius: var(--imp-pill-radius);
-    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
     color: var(--tone-ink);
     font-size: var(--imp-text-2xs);
     font-weight: 600;
@@ -572,7 +571,7 @@
     backdrop-filter: blur(var(--imp-blur-md));
   }
 
-  /* Icon tile: an icon on a square tinted tile (dialog headers, app cards, empty states). */
+  /* Icon tile: an icon on a square tinted tile, borderless. */
   .icon-tile {
     --tone: var(--imp-color-primary);
     display: inline-flex;
@@ -581,7 +580,7 @@
     justify-content: center;
     width: 2.25rem;
     height: 2.25rem;
-    border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+    border: 0;
     border-radius: var(--imp-radius-xl);
     background-color: color-mix(in srgb, var(--tone) 14%, transparent);
     color: var(--tone-ink, var(--tone));
@@ -599,7 +598,7 @@
     width: 1.5rem;
     height: 1.5rem;
     flex-shrink: 0;
-    border: 1px solid color-mix(in srgb, var(--imp-color-text) 18%, transparent);
+    border: 0;
     border-radius: var(--imp-radius-full);
     background-color: var(--swatch-color, var(--imp-color-surface-2));
     transition: box-shadow var(--imp-duration-fast) var(--imp-ease-out);
